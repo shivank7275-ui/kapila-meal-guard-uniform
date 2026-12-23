@@ -56,12 +56,17 @@ body.sidebar-hidden .app{margin-left:0}
 .top-search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted);pointer-events:none}
 .top-search input[type=search]{width:100%;border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px 10px 44px;font-size:13.5px;box-shadow:var(--shadow);outline:none;min-height:44px}
 .top-search input:focus{border-color:#c4b0f2;box-shadow:0 0 0 3px rgba(124,58,237,.15)}
-.search-results{position:absolute;top:calc(100% + 8px);left:0;right:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-lg);overflow:hidden;display:none;z-index:80;max-height:340px;overflow-y:auto}
+.search-results{position:absolute;top:calc(100% + 8px);left:0;right:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-lg);overflow:hidden;display:none;z-index:80;max-height:min(60vh,380px);overflow-y:auto}
 .search-results.open{display:block}
 .search-results button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:0;padding:11px 14px;font-size:13.5px;font-weight:600}
-.search-results button:hover{background:var(--violet-soft)}
-.search-results .sr-sub{color:var(--muted);font-weight:500;font-size:12px}
-.search-results .sr-empty{padding:14px;color:var(--muted);font-size:13px}
+.search-results button:hover,.search-results button.active{background:var(--violet-soft)}
+.search-results button.active{box-shadow:inset 3px 0 0 var(--violet)}
+.search-results .sr-main{display:flex;flex-direction:column;min-width:0;line-height:1.35}
+.search-results .sr-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.search-results .sr-sub{color:var(--muted);font-weight:500;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.search-results .sr-tag{margin-left:auto;flex:0 0 auto;font-size:11px;font-weight:800;color:var(--violet);background:var(--violet-soft);border-radius:999px;padding:2px 9px}
+.search-results .sr-empty{padding:14px;color:var(--muted);font-size:13px;line-height:1.5}
+.search-results .sr-empty b{display:block;color:var(--ink);font-size:13.5px}
 .icon-btn{position:relative;flex:0 0 auto;width:44px;height:44px;border-radius:13px;background:#fff;border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;color:var(--ink2);box-shadow:var(--shadow)}
 .icon-btn svg{width:20px;height:20px}
 .icon-btn:hover{color:var(--violet);border-color:#c4b0f2}
@@ -234,7 +239,8 @@ td .who{white-space:nowrap}
 .selected-guard{font-size:13px;font-weight:700;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;white-space:nowrap;max-width:280px;overflow:hidden;text-overflow:ellipsis}
 .selected-guard.has{color:var(--violet);background:var(--violet-soft);border-color:#c4b0f2}
 #guardTable tbody tr{cursor:pointer}
-#guardTable tbody tr.selected td{background:#f0eafd !important}
+#guardTable tbody tr{scroll-margin-top:130px}
+#guardTable tbody tr.selected td{background:#e9e2fd !important;box-shadow:inset 0 1px 0 #c4b0f2,inset 0 -1px 0 #c4b0f2}
 #guardTable tbody tr.selected .sno{color:var(--violet);font-weight:800}
 #guardTable td.sno{color:var(--muted);font-weight:700}
 .chip-list{display:flex;gap:5px;flex-wrap:wrap}
@@ -427,6 +433,7 @@ td .who{white-space:nowrap}
 @media (max-width:640px){
   .titlebar{flex-wrap:wrap}
   .top-search{order:10;flex:1 1 100%}
+  .bell-panel{position:fixed;left:12px;right:12px;top:74px;min-width:0;max-width:none;max-height:70vh;overflow-y:auto}
   .hero-shade{background:linear-gradient(90deg,rgba(43,16,99,.94) 0%,rgba(76,29,149,.82) 55%,rgba(76,29,149,.25) 100%)}
 }
 @media (max-width:820px){
@@ -542,18 +549,18 @@ td .who{white-space:nowrap}
     <span class="sync-chip" id="syncChip"></span>
     <div class="top-search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
-      <input type="search" id="globalSearch" placeholder="Search Guard, Code, Item..." autocomplete="off" oninput="globalSearchInput()" onfocus="globalSearchInput()">
-      <div class="search-results" id="searchResults"></div>
+      <input type="search" id="globalSearch" placeholder="Search Guard, Code, Item..." autocomplete="off" aria-label="Guard, code ya uniform item search karo" aria-controls="searchResults" aria-expanded="false" oninput="globalSearchInput()" onfocus="globalSearchInput()" onkeydown="globalSearchKey(event)">
+      <div class="search-results" id="searchResults" role="listbox" aria-label="Search results"></div>
     </div>
     <div class="profile-wrap">
-      <button class="icon-btn" id="bellBtn" onclick="toggleBell(event)" aria-label="Alerts dekho">
+      <button class="icon-btn" id="bellBtn" onclick="toggleBell(event)" aria-label="Alerts dekho" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>
         <span class="bell-dot" id="bellDot"></span>
       </button>
       <div class="dropdown bell-panel" id="bellPanel"><h3>Pending / Alerts</h3><div id="bellList"></div></div>
     </div>
     <div class="profile-wrap">
-      <button class="profile-btn" onclick="toggleProfile(event)" aria-label="Profile menu">
+      <button class="profile-btn" id="profileBtn" onclick="toggleProfile(event)" aria-label="Profile menu" aria-expanded="false">
         <span class="p-ava">S</span>
         <span class="p-text"><span class="p-name">Shivank Tripathi</span><br><span class="p-role">Admin</span></span>
         <span class="chev">▾</span>
@@ -1064,12 +1071,16 @@ document.querySelectorAll(".overlay").forEach(function(o){
   o.addEventListener("click",function(e){ if(e.target===o) o.classList.remove("open"); });
 });
 document.addEventListener("keydown",function(e){
-  if(e.key==="Escape"){ document.querySelectorAll(".overlay.open").forEach(function(o){o.classList.remove("open");}); closeMenu(); }
+  if(e.key==="Escape"){ document.querySelectorAll(".overlay.open").forEach(function(o){o.classList.remove("open");}); closeDropdowns(); closeMenu(); return; }
+  if(e.key!=="F2" && e.key!=="F3" && e.key!=="F4" && e.key!=="F5") return;
+  var loginOpen=$("loginScreen") && !$("loginScreen").classList.contains("hidden");
+  if(loginOpen) return;
+  e.preventDefault(); /* form khula ho to bhi F5 se page reload hokar entry na ude */
   if(document.querySelector(".overlay.open")) return;
-  if(e.key==="F2"){ e.preventDefault(); openGuardForm(); }
-  else if(e.key==="F3"){ e.preventDefault(); openTxnForm("issue"); }
-  else if(e.key==="F4"){ e.preventDefault(); openTxnForm("return"); }
-  else if(e.key==="F5"){ e.preventDefault(); openStockForm(); }
+  if(e.key==="F2") openGuardForm();
+  else if(e.key==="F3") openTxnForm("issue");
+  else if(e.key==="F4") openTxnForm("return");
+  else if(e.key==="F5") openStockForm();
 });
 
 /* ================= navigation ================= */
@@ -1132,8 +1143,10 @@ function showView(name){
   if(name==="stock2") name="stock";
   document.querySelectorAll(".view").forEach(function(v){ v.classList.toggle("active", v.id==="view-"+name); });
   document.querySelectorAll("#sideNav button").forEach(function(b){
-    var bv=b.dataset.view==="stock2"?"stock":b.dataset.view;
-    b.classList.toggle("active", bv===name && b.dataset.view!=="stock2" || (name==="stock" && b.dataset.view==="stock2" && window.__stockVia==="register"));
+    var on;
+    if(name==="stock") on = window.__stockVia==="register" ? b.dataset.view==="stock2" : b.dataset.view==="stock";
+    else on = b.dataset.view===name;
+    b.classList.toggle("active", on);
   });
   var t=PAGE_TITLES[name]; if(t){ $("pageTitle").textContent=t[0]; $("pageSub").textContent=t[1]; }
   closeMenu(); closeDropdowns();
@@ -1141,39 +1154,109 @@ function showView(name){
 }
 function closeDropdowns(){
   ["bellPanel","profilePanel","searchResults"].forEach(function(id){ var el=$(id); if(el) el.classList.remove("open"); });
+  ["bellBtn","profileBtn","globalSearch"].forEach(function(id){ var el=$(id); if(el) el.setAttribute("aria-expanded","false"); });
+  searchActiveIdx=-1;
 }
-function toggleBell(ev){ ev.stopPropagation(); var p=$("bellPanel"), was=p.classList.contains("open"); closeDropdowns(); if(!was) p.classList.add("open"); }
-function toggleProfile(ev){ ev.stopPropagation(); var p=$("profilePanel"), was=p.classList.contains("open"); closeDropdowns(); if(!was) p.classList.add("open"); }
+function toggleBell(ev){ ev.stopPropagation(); var p=$("bellPanel"), was=p.classList.contains("open"); closeDropdowns(); if(!was){ p.classList.add("open"); $("bellBtn").setAttribute("aria-expanded","true"); } }
+function toggleProfile(ev){ ev.stopPropagation(); var p=$("profilePanel"), was=p.classList.contains("open"); closeDropdowns(); if(!was){ p.classList.add("open"); $("profileBtn").setAttribute("aria-expanded","true"); } }
 document.addEventListener("click",function(e){
   if(!e.target.closest(".profile-wrap") && !e.target.closest(".top-search")) closeDropdowns();
 });
+/* Top-bar search: naam, code (G001 ya G-001 dono), mobile, rank, address
+   aur uniform item — har shabd match hona chahiye, order matter nahi karta. */
+var ITEM_ALIASES={shirt:"shirt uniform",pant:"pant trouser uniform",seeti:"seeti whistle uniform",
+  dori:"dori cord lanyard uniform",topi:"topi cap uniform",badge:"badge baich uniform",
+  belt:"belt uniform",star:"star uniform"};
+var searchResultList=[], searchActiveIdx=-1;
+function searchNorm(v){ return String(v==null?"":v).toLowerCase().replace(/[-_\/.,]+/g," ").replace(/\s+/g," ").trim(); }
+function searchMatch(hay,tokens){
+  var norm=searchNorm(hay), compact=norm.replace(/ /g,"");
+  return tokens.every(function(t){ return norm.indexOf(t)>=0 || compact.indexOf(t.replace(/ /g,""))>=0; });
+}
 function globalSearchInput(){
-  var q=($("globalSearch").value||"").toLowerCase().trim();
-  var box=$("searchResults");
-  if(q.length<2){ box.classList.remove("open"); box.innerHTML=""; return; }
+  var input=$("globalSearch"), box=$("searchResults");
+  var q=searchNorm(input.value);
+  searchResultList=[]; searchActiveIdx=-1;
+  if(!q){ box.classList.remove("open"); box.innerHTML=""; input.setAttribute("aria-expanded","false"); return; }
+  var tokens=q.split(" ");
   var guards=state.guards.filter(function(g){
-    return (g.name+" "+g.code+" "+guardRank(g)+" "+(g.mobile||"")).toLowerCase().indexOf(q)>=0;
-  }).slice(0,6);
-  var items=ITEMS.filter(function(it){ return (it.name+" "+it.hindi).toLowerCase().indexOf(q)>=0; });
+    return searchMatch([g.name,g.code,guardRank(g),g.mobile,g.address,g.presentAddress,
+      g.availability,g.shift,g.status==="left"?"left":"active"].join(" "),tokens);
+  }).sort(function(a,b){
+    var as=(searchNorm(a.name).indexOf(q)===0||searchNorm(a.code).replace(/ /g,"").indexOf(q.replace(/ /g,""))===0)?0:1;
+    var bs=(searchNorm(b.name).indexOf(q)===0||searchNorm(b.code).replace(/ /g,"").indexOf(q.replace(/ /g,""))===0)?0:1;
+    return as-bs || String(a.name).localeCompare(String(b.name));
+  }).slice(0,8);
+  var items=ITEMS.filter(function(it){
+    return searchMatch(it.name+" "+it.hindi+" "+(ITEM_ALIASES[it.key]||"")+" "+it.sizes.join(" "),tokens);
+  });
   var html="";
   guards.forEach(function(g){
-    html+='<button onclick="searchGoGuard(\''+g.id+'\')"><span class="initials-chip">'+esc(initials(g.name))+'</span><span>'+esc(g.name)+' <span class="sr-sub">'+esc(g.code)+' · '+esc(guardRank(g))+'</span></span></button>';
+    var idx=searchResultList.length;
+    searchResultList.push({kind:"guard",id:g.id});
+    var sub=[g.code,guardRank(g),g.mobile||""].filter(Boolean).join(" \u00b7 ");
+    html+='<button type="button" role="option" data-sr="'+idx+'" onclick="searchChoose('+idx+')" onmouseenter="searchHighlight('+idx+')"><span class="initials-chip">'+esc(initials(g.name))+'</span><span class="sr-main"><span class="sr-name">'+esc(g.name)+'</span><span class="sr-sub">'+esc(sub)+'</span></span><span class="sr-tag">Guard</span></button>';
   });
   items.forEach(function(it){
-    html+='<button onclick="searchGoItem(\''+it.key+'\')"><span class="item-ico" style="width:30px;height:30px">'+itemIcon(it.key)+'</span><span>'+esc(itemLabel(it))+' <span class="sr-sub">Stock Register me dekho</span></span></button>';
+    var idx=searchResultList.length;
+    var sizeTok=tokens.filter(function(t){ return it.sizes.some(function(sz){ return searchNorm(sz)===t; }); })[0]||"";
+    var size=sizeTok?it.sizes.filter(function(sz){ return searchNorm(sz)===sizeTok; })[0]:"";
+    searchResultList.push({kind:"item",key:it.key,size:size});
+    var t=itemTotals(it.key);
+    html+='<button type="button" role="option" data-sr="'+idx+'" onclick="searchChoose('+idx+')" onmouseenter="searchHighlight('+idx+')"><span class="item-ico" style="width:30px;height:30px">'+itemIcon(it.key)+'</span><span class="sr-main"><span class="sr-name">'+esc(itemLabel(it))+(size?' \u00b7 Size '+esc(size):'')+'</span><span class="sr-sub">Store me '+t.avail+' pcs \u00b7 Guards ke paas '+t.held+' pcs</span></span><span class="sr-tag">Item</span></button>';
   });
-  box.innerHTML=html||'<div class="sr-empty">Kuch nahi mila — naam, guard code ya item likh ke dekho.</div>';
+  box.innerHTML=html||'<div class="sr-empty"><b>Koi guard/item nahi mila</b>Naam, guard code (jaise G001), mobile, address ya item (shirt, topi, belt\u2026) likh ke dekho.</div>';
   box.classList.add("open");
+  input.setAttribute("aria-expanded","true");
+}
+function searchHighlight(idx){
+  searchActiveIdx=idx;
+  document.querySelectorAll("#searchResults button[data-sr]").forEach(function(b){
+    var on=parseInt(b.dataset.sr,10)===idx;
+    b.classList.toggle("active",on);
+    if(on) b.scrollIntoView({block:"nearest"});
+  });
+}
+function searchChoose(idx){
+  var r=searchResultList[idx]; if(!r) return;
+  if(r.kind==="guard") searchGoGuard(r.id); else searchGoItem(r.key,r.size);
+}
+function globalSearchKey(ev){
+  var box=$("searchResults");
+  if(ev.key==="Escape"){ ev.preventDefault(); ev.stopPropagation(); closeDropdowns(); return; }
+  if(!box.classList.contains("open") || !searchResultList.length){
+    if(ev.key==="Enter") ev.preventDefault();
+    return;
+  }
+  if(ev.key==="Enter"){
+    ev.preventDefault();
+    searchChoose(searchActiveIdx>=0?searchActiveIdx:0);
+  }else if(ev.key==="ArrowDown"){
+    ev.preventDefault();
+    searchHighlight(searchActiveIdx<0?0:(searchActiveIdx+1)%searchResultList.length);
+  }else if(ev.key==="ArrowUp"){
+    ev.preventDefault();
+    searchHighlight(searchActiveIdx<0?searchResultList.length-1:(searchActiveIdx-1+searchResultList.length)%searchResultList.length);
+  }
 }
 function searchGoGuard(id){
-  closeDropdowns(); $("globalSearch").value="";
+  var g=guardById(id); if(!g) return;
+  closeDropdowns(); $("globalSearch").value=""; $("globalSearch").blur();
   showView("guards"); selectedGuardId=id;
   $("guardSearch").value=""; $("guardFilter").value="all"; renderGuards();
-  var g=guardById(id); if(g) toast(g.name+" select ho gaya — upar Dekho / Edit / Delete use karo.");
+  var row=document.querySelector("#guardTable tr.selected");
+  if(row) row.scrollIntoView({block:"center"});
+  openGuardDetail(id); /* detail khulegi, peeche Guard Master me guard select bhi rahega */
 }
-function searchGoItem(key){
-  closeDropdowns(); $("globalSearch").value="";
-  showView("stock"); $("stockFilter").value=key; $("stockSearch").value=""; renderStock();
+function searchGoItem(key,size){
+  closeDropdowns(); $("globalSearch").value=""; $("globalSearch").blur();
+  window.__stockVia="register";
+  showView("stock"); $("stockFilter").value=key; $("stockSearch").value=size||""; renderStock();
+  var it=itemMeta(key), t=itemTotals(key);
+  toast(itemLabel(it)+" \u2014 store me "+t.avail+" pcs, guards ke paas "+t.held+" pcs.");
+}
+function clearStockFilter(){
+  $("stockFilter").value="all"; $("stockSearch").value=""; renderStock();
 }
 document.querySelectorAll("#sideNav button").forEach(function(b){
   b.addEventListener("click",function(){ window.__stockVia=(b.dataset.view==="stock2")?"register":"uniform"; showView(b.dataset.view); });
@@ -1193,7 +1276,7 @@ function renderDashboard(){
 
   $("navGuardCount").textContent=state.guards.length?("("+state.guards.length+")"):"";
   var lowChip=$("navLowCount");
-  lowChip.style.display=lowEntries.length?"":"none"; lowChip.textContent="("+lowEntries.length+" low)";
+  lowChip.style.display=lowEntries.length?"":"none"; lowChip.textContent=lowEntries.length?("("+lowEntries.length+" low)"):"";
 
   if(state.guards.length===0 && state.stock.length===0){
     $("onboard").innerHTML =
@@ -1374,6 +1457,17 @@ function renderStock(){
   });
 
   $("stockCount").textContent = state.stock.length ? list.length+" item-size entries" : "";
+  if(!list.length && f!=="all"){
+    var fit=itemMeta(f), ft=itemTotals(f);
+    $("stockTable").innerHTML='<div class="empty"><span class="empty-ico">'+itemIcon(f)+'</span>'+
+      '<div class="big">'+esc(itemLabel(fit))+' — store me '+ft.avail+' pcs, guards ke paas '+ft.held+' pcs</div>'+
+      (state.stock.length
+        ? 'Is item ki koi stock entry is filter/search me nahi mili. Naya stock aaya ho to yahin se add kar do.'
+        : 'Store ka stock abhi add nahi hua hai, isliye yahan entry khaali hai. Guards ke paas jo uniform hai wo upar dikh raha hai.')+
+      '<br><button class="btn primary" onclick="openStockForm(null,\''+f+'\')">'+esc(fit.name)+' Stock Add Karo</button> '+
+      '<button class="btn" onclick="clearStockFilter()">Sab Items Dekho</button></div>';
+    return;
+  }
   if(!state.stock.length){
     $("stockTable").innerHTML='<div class="empty"><span class="empty-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3.5 7.5L12 3.5l8.5 4v9L12 20.5l-8.5-4v-9z"/><path d="M3.5 7.5L12 11.5l8.5-4M12 11.5v9"/></svg></span><div class="big">Stock abhi khaali hai</div>Shirt, pant, seeti, dori, topi, badge, belt, star — jo bhi store me hai, size ke hisab se add karo.<br><button class="btn primary" onclick="openStockForm()">Stock Add <span class="kbd">F5</span></button></div>';
     return;
@@ -2047,7 +2141,7 @@ function toggleAuthMode(){
   setAuthBusy(false);
 }
 function forgotPassword(){
-  if(!fbAuth) return;
+  if(!fbAuth){ showLoginError("Cloud (Firebase) load nahi ho paya — net check karke page refresh karo."); return; }
   var email=$("loginEmail").value.trim();
   if(!email){ showLoginError("Pehle upar apna email daalo, phir Password bhool gaye par click karo."); $("loginEmail").focus(); return; }
   fbAuth.sendPasswordResetEmail(email).then(function(){
@@ -2055,7 +2149,7 @@ function forgotPassword(){
   }).catch(function(err){ showLoginError(authErrorText(err)); });
 }
 function doLogout(){
-  if(!fbAuth) return;
+  if(!fbAuth){ toast("Cloud (Firebase) load nahi ho paya — net check karke page refresh karo, phir logout karo."); return; }
   confirmAction("Logout karein?","Logout ke baad software dobara kholne par email/password se login karna padega. Data cloud me safe rahega.",function(){
     fbAuth.signOut().then(function(){ toast("Logout ho gaya. Data cloud me safe hai."); });
   });
