@@ -43,12 +43,13 @@ a:hover{text-decoration:underline}
 .brand .mod{font-size:11.5px;color:var(--muted);line-height:1.25;white-space:nowrap}
 
 /* ===== app frame: sidebar + topbar ===== */
-.app{display:flex;flex-direction:column;min-height:100vh;margin-left:264px}
+.app{display:flex;flex-direction:column;min-height:100vh;margin-left:264px;transition:margin-left .28s ease}
+body.sidebar-hidden .app{margin-left:0}
 .titlebar{background:rgba(238,240,250,.92);backdrop-filter:blur(10px);display:flex;align-items:center;gap:16px;padding:14px 26px 10px;position:sticky;top:0;z-index:45}
 .titlebar .spacer{flex:1}
 .page-title h1{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
 .page-title .sub{color:var(--muted);font-size:13px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.menu-btn{flex:0 0 auto;width:40px;height:40px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:transparent;border:0;border-radius:10px;padding:0}
+.menu-btn{flex:0 0 auto;width:40px;height:40px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:transparent;border:0;border-radius:10px;padding:0;transition:transform .28s ease,background .15s}
 .menu-btn span{display:block;width:20px;height:2.4px;background:var(--ink);border-radius:2px}
 .menu-btn:hover{background:var(--violet-soft)}
 .top-search{position:relative;flex:0 1 340px}
@@ -91,7 +92,9 @@ a:hover{text-decoration:underline}
 .drawer-scrim{position:fixed;inset:0;background:rgba(30,16,70,.5);display:none;z-index:70}
 .drawer-scrim.open{display:block;animation:scrimIn .2s ease}
 @keyframes scrimIn{from{opacity:0}to{opacity:1}}
-.drawer{position:fixed;top:0;left:0;bottom:0;width:264px;background:linear-gradient(180deg,#1b1040 0%,#241055 55%,#3b1478 100%);color:#e6defc;z-index:75;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:264px;background:linear-gradient(180deg,#1b1040 0%,#241055 55%,#3b1478 100%);color:#e6defc;z-index:75;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;transform:translateX(0);visibility:visible;transition:transform .28s ease,visibility 0s}
+body.sidebar-hidden .drawer{transform:translateX(-105%);visibility:hidden;transition:transform .28s ease,visibility 0s .28s}
+@media (min-width:981px){.drawer-scrim{display:none !important}}
 .drawer-head{padding:24px 22px 18px;display:flex;align-items:center;gap:10px}
 .drawer-head .co{font-size:20px;font-weight:800;color:#fff;line-height:1.15;letter-spacing:-.01em}
 .drawer-head .mod{font-size:11px;color:#b7a8e8;line-height:1.3;white-space:nowrap}
@@ -113,11 +116,12 @@ a:hover{text-decoration:underline}
 .drawer-foot #syncStatus{display:block;margin:3px 0 10px;color:#b7a8e8 !important;font-size:12px}
 .drawer-foot .btn{width:100%;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3);color:#fff;min-height:38px}
 .drawer-foot .btn:hover{background:rgba(255,255,255,.16)}
-@media (prefers-reduced-motion:reduce){.drawer{transition:none}.drawer-scrim.open{animation:none}}
+@media (prefers-reduced-motion:reduce){.drawer,.app,.statusbar,.menu-btn{transition:none}.drawer-scrim.open{animation:none}}
 
 /* ===== layout / status bar ===== */
 .main{flex:1;width:100%;max-width:1440px;margin:0 auto;padding:14px 26px 76px}
-.statusbar{display:none;position:fixed;left:264px;right:0;bottom:0;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;font-size:12.5px;color:var(--muted);z-index:40;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.statusbar{display:none;position:fixed;left:264px;right:0;bottom:0;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;font-size:12.5px;color:var(--muted);z-index:40;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));transition:left .28s ease}
+body.sidebar-hidden .statusbar{left:0}
 .statusbar span{padding:7px 16px;border-right:1px solid var(--line2);white-space:nowrap}
 .statusbar b{color:var(--ink2)}
 .statusbar .grow{flex:1;border-right:0;text-align:right;overflow:hidden;text-overflow:ellipsis}
@@ -394,10 +398,18 @@ td .who{white-space:nowrap}
 }
 @media (max-width:980px){
   .app{margin-left:0}
+  body.sidebar-hidden .app{margin-left:0}
   .statusbar{left:0}
-  .drawer{display:none;box-shadow:var(--shadow-lg);z-index:100}
-  .drawer.open{display:flex}
+  .drawer{width:min(264px,86vw);box-shadow:var(--shadow-lg);z-index:100;transform:translateX(-105%);visibility:hidden;transition:transform .28s ease,visibility 0s .28s}
+  .drawer.open{transform:translateX(0);visibility:visible;transition:transform .28s ease,visibility 0s}
+  body.sidebar-hidden .drawer{transform:translateX(-105%);visibility:hidden}
+  body.sidebar-hidden .drawer.open{transform:translateX(0);visibility:visible}
   .drawer-head .x{display:inline-flex;align-items:center;justify-content:center}
+  /* drawer khula ho to ☰ drawer ke bahar, scrim ke upar rehta hai taaki dobara click se band ho sake */
+  body.menu-open .titlebar{z-index:101;background:transparent;backdrop-filter:none}
+  body.menu-open .titlebar>*:not(.menu-btn){visibility:hidden}
+  body.menu-open .menu-btn{transform:translateX(calc(min(264px,86vw) - 6px));background:rgba(255,255,255,.14)}
+  body.menu-open .menu-btn span{background:#fff}
   .titlebar{padding:12px 16px 8px;gap:10px}
   .main{padding:10px 16px 76px}
   .top-search{flex:1}
@@ -1061,20 +1073,52 @@ document.addEventListener("keydown",function(e){
 });
 
 /* ================= navigation ================= */
+/* ☰ toggle: desktop par sidebar slide hokar band/khulta hai (content poori width leta hai),
+   mobile (<=980px) par wahi sidebar drawer ki tarah scrim ke saath khulta-band hota hai. */
+function isMobileMenu(){ return window.matchMedia("(max-width:980px)").matches; }
+function syncMenuState(){
+  var d=$("sideDrawer"), btn=$("menuBtn"); if(!d || !btn) return;
+  var expanded = isMobileMenu() ? d.classList.contains("open")
+                                : !document.body.classList.contains("sidebar-hidden");
+  btn.setAttribute("aria-expanded", expanded ? "true" : "false");
+  btn.setAttribute("aria-label", expanded ? "Menu band karo" : "Menu kholo");
+  d.setAttribute("aria-hidden", expanded ? "false" : "true");
+  try{ d.inert = !expanded; }catch(e){}
+}
 function openMenu(){
-  $("sideDrawer").classList.add("open"); $("sideDrawer").setAttribute("aria-hidden","false");
-  $("drawerScrim").classList.add("open");
-  $("menuBtn").setAttribute("aria-expanded","true"); $("menuBtn").setAttribute("aria-label","Menu band karo");
-  document.body.style.overflow="hidden";
+  if(isMobileMenu()){
+    $("sideDrawer").classList.add("open");
+    $("drawerScrim").classList.add("open");
+    document.body.classList.add("menu-open");
+    document.body.style.overflow="hidden";
+  } else {
+    document.body.classList.remove("sidebar-hidden");
+  }
+  syncMenuState();
 }
 function closeMenu(){
-  var d=$("sideDrawer"); if(!d || !d.classList.contains("open")) return;
-  d.classList.remove("open"); d.setAttribute("aria-hidden","true");
+  /* Sirf mobile drawer band karta hai; desktop par page badalne (showView) se
+     sidebar band nahi hona chahiye, isliye wahan ye no-op hai. */
+  var d=$("sideDrawer"); if(!d) return;
+  d.classList.remove("open");
   $("drawerScrim").classList.remove("open");
-  $("menuBtn").setAttribute("aria-expanded","false"); $("menuBtn").setAttribute("aria-label","Menu kholo");
+  document.body.classList.remove("menu-open");
   document.body.style.overflow="";
+  syncMenuState();
 }
-function toggleMenu(){ $("sideDrawer").classList.contains("open") ? closeMenu() : openMenu(); }
+function toggleMenu(){
+  if(isMobileMenu()){
+    $("sideDrawer").classList.contains("open") ? closeMenu() : openMenu();
+  } else {
+    document.body.classList.toggle("sidebar-hidden");
+    syncMenuState();
+  }
+}
+window.addEventListener("resize",function(){
+  if(!isMobileMenu()) closeMenu(); /* desktop par aate hi scrim/scroll-lock saaf */
+  else syncMenuState();
+});
+syncMenuState();
 var PAGE_TITLES={
   dashboard:["Dashboard","Guard strength, uniform stock aur pending kaam ka summary"],
   guards:["Guard Master","Sab guards ka record — rank, naam, mobile, joining, address aur size"],
