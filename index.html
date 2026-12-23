@@ -433,7 +433,7 @@ td .who{white-space:nowrap}
 @media (max-width:640px){
   .titlebar{flex-wrap:wrap}
   .top-search{order:10;flex:1 1 100%}
-  .bell-panel{position:fixed;left:12px;right:12px;top:74px;min-width:0;max-width:none;max-height:70vh;overflow-y:auto}
+  .bell-panel{position:fixed;left:12px;right:12px;top:134px;min-width:0;max-width:none;max-height:70vh;overflow-y:auto}
   .hero-shade{background:linear-gradient(90deg,rgba(43,16,99,.94) 0%,rgba(76,29,149,.82) 55%,rgba(76,29,149,.25) 100%)}
 }
 @media (max-width:820px){
@@ -571,7 +571,8 @@ a{color:#67e8f9}
 .drawer-head .co{color:#fff;text-shadow:0 0 16px rgba(34,211,238,.4)}
 .drawer-head .mod{color:#9fd8e8}
 .drawer-head .x{border-color:rgba(45,212,238,.45);color:#cffafe}
-.drawer-nav button{color:#d7eef7;border:1px solid transparent}
+.drawer-nav button{color:#d7eef7;border:1px solid transparent;min-height:46px;padding:10px 14px}
+.drawer-head{padding:18px 22px 12px}
 .drawer-nav button svg{color:#a5f3fc;filter:drop-shadow(0 0 5px rgba(34,211,238,.55))}
 .drawer-nav button:hover{background:rgba(34,211,238,.10);color:#fff;border-color:rgba(45,212,238,.25)}
 .drawer-nav button.active{background:linear-gradient(90deg,#0e7490,#06b6d4 60%,#22d3ee);color:#fff;
@@ -585,12 +586,12 @@ a{color:#67e8f9}
 .subnav{display:none;flex-direction:column;gap:2px;margin:2px 0 6px 26px;padding:6px 0 6px 14px;
   border-left:1px solid rgba(45,212,238,.3)}
 .nav-group.open .subnav{display:flex}
-.drawer-nav .subnav button{min-height:38px;padding:8px 12px;font-size:13.5px;font-weight:600;color:#b9dcee;border-radius:10px}
+.drawer-nav .subnav button{min-height:36px;padding:8px 12px;font-size:13.5px;font-weight:600;color:#b9dcee;border-radius:10px}
 .drawer-nav .subnav button::before{content:"•";color:#22d3ee;margin-right:2px}
 .drawer-nav .subnav button:hover{color:#fff}
 .drawer-nav .subnav button.active{background:rgba(34,211,238,.18);border-color:rgba(45,212,238,.5);color:#fff;
   box-shadow:0 0 16px rgba(34,211,238,.35)}
-.drawer-art{height:200px;overflow:hidden}
+.drawer-art{height:112px;overflow:hidden}
 .drawer-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 78%}
 .drawer-art::after{content:"";position:absolute;inset:0;
   background:linear-gradient(180deg,#031726 0%,transparent 34%,transparent 72%,rgba(2,15,26,.88) 100%)}
@@ -743,10 +744,10 @@ tfoot td{background:rgba(34,211,238,.10);border-top:1px solid rgba(45,212,238,.3
 .bar-num{color:#fff}
 .chart-legend{color:var(--ink2)}
 .chart-legend i{box-shadow:0 0 9px currentColor}
-.donut-wrap{display:flex;align-items:center;gap:8px;padding:2px 16px 16px}
-.donut-svg{flex:0 0 192px;width:192px;height:192px}
-.donut-legend{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
-.donut-row{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);font-weight:600}
+.donut-wrap{display:flex;align-items:center;gap:6px;padding:2px 14px 16px}
+.donut-svg{flex:0 0 164px;width:164px;height:164px}
+.donut-legend{flex:1;min-width:0;display:flex;flex-direction:column;gap:9px}
+.donut-row{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink2);font-weight:600}
 .donut-row i{flex:0 0 11px;width:11px;height:11px;border-radius:50%}
 .donut-row .dn-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .donut-row .dn-val{margin-left:auto;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -841,8 +842,11 @@ tfoot td{background:rgba(34,211,238,.10);border-top:1px solid rgba(45,212,238,.3
   .hero-text{padding:22px}
   .hero img{object-position:72% 40%;opacity:.9}
   .hero-shade{background:linear-gradient(90deg,rgba(3,24,38,.93) 0%,rgba(4,38,56,.78) 58%,rgba(4,38,56,.25) 100%)}
-  .kpi-card{padding:16px}
-  .kpi-value{font-size:26px}
+  .kpi-card{padding:14px;gap:10px}
+  .kpi-ico{width:46px;height:46px}.kpi-ico svg{width:25px;height:25px}
+  .kpi-value{font-size:24px}.kpi-label{font-size:12.5px}.kpi-note{font-size:11.5px}
+  .txn-row select{padding:9px 7px}
+  .modal-foot{position:sticky;bottom:0;z-index:3}
   .donut-wrap{justify-content:center}
   table.responsive td{background:transparent !important}
   table.responsive tr{border-bottom:1px solid rgba(45,212,238,.22)}
@@ -855,6 +859,11 @@ tfoot td{background:rgba(34,211,238,.10);border-top:1px solid rgba(45,212,238,.3
   .stock-tabs{width:100%}
   .stock-tabs button{flex:1}
 }
+/* login se pehle app shell bilkul hidden — scroll par bhi dashboard nahi dikhega */
+body:not(.authed) .app{display:none !important}
+body:not(.authed){overflow:hidden}
+.alert-row{width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line2);color:inherit;font:inherit;cursor:pointer}
+.alert-row:hover{background:rgba(34,211,238,.08)}
 @media print{
   body{background:#fff}
   .slip{background:#fff;color:#111;border-color:#999;box-shadow:none}
@@ -1049,7 +1058,7 @@ tfoot td{background:rgba(34,211,238,.10);border-top:1px solid rgba(45,212,238,.3
           <div class="toolbar">
             <div class="grow search-wrap">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
-              <input type="search" id="guardSearch" placeholder="Naam, rank, guard ID, mobile ya address se dhundho…" oninput="renderGuards()">
+              <input type="search" id="guardSearch" placeholder="Naam, ID, mobile ya address…" oninput="renderGuards()">
             </div>
             <select id="guardFilter" onchange="renderGuards()" aria-label="Status filter">
               <option value="all">Sab Guards</option>
@@ -1141,7 +1150,7 @@ tfoot td{background:rgba(34,211,238,.10);border-top:1px solid rgba(45,212,238,.3
           <div class="panel-body">
             <div class="field" style="margin-bottom:14px">
               <label for="companyInput">Company ka naam <span class="hint">(slip aur screen par yahi dikhega)</span></label>
-              <input type="text" id="companyInput" value="Kapila Meal">
+              <input type="text" id="companyInput" value="Kapila Meal" maxlength="60">
             </div>
             <button class="btn primary" onclick="saveCompany()">Naam Save Karo</button>
           </div>
@@ -1230,10 +1239,10 @@ tfoot td{background:rgba(34,211,238,.10);border-top:1px solid rgba(45,212,238,.3
       <div class="form-error" id="stockError"></div>
       <input type="hidden" id="sId">
       <div class="form-grid">
-        <div class="field"><label for="sItem">Uniform item</label><select id="sItem" onchange="fillSizeOptions('sItem','sSize')"></select></div>
-        <div class="field"><label for="sSize">Size</label><select id="sSize"></select></div>
+        <div class="field"><label for="sItem">Uniform item</label><select id="sItem" onchange="fillSizeOptions('sItem','sSize');syncStockLow()"></select></div>
+        <div class="field"><label for="sSize">Size</label><select id="sSize" onchange="syncStockLow()"></select></div>
         <div class="field"><label for="sQty" id="sQtyLabel">Kitni quantity add karni hai?</label><input type="number" id="sQty" min="0" step="1" value="10"></div>
-        <div class="field"><label for="sLow">Low-stock alert <span class="hint">(isse kam ho to warning)</span></label><input type="number" id="sLow" min="0" step="1" value="5"></div>
+        <div class="field"><label for="sLow">Low-stock alert <span class="hint">(itna ya kam ho to warning)</span></label><input type="number" id="sLow" min="0" step="1" value="5"></div>
       </div>
     </div>
     <div class="modal-foot">
@@ -1262,7 +1271,7 @@ tfoot td{background:rgba(34,211,238,.10);border-top:1px solid rgba(45,212,238,.3
         </div>
       </div>
       <div class="form-grid" style="margin-bottom:14px">
-        <div class="field"><label for="tGuard">Guard *</label><select id="tGuard" onchange="refreshTxnHints()"></select></div>
+        <div class="field"><label for="tGuard">Guard *</label><select id="tGuard" onchange="onTxnGuardChange()"></select></div>
         <div class="field"><label for="tDate">Date</label><input type="date" id="tDate"></div>
       </div>
       <div class="field" style="margin-bottom:8px"><label>Items</label></div>
@@ -1357,12 +1366,45 @@ var TYPE_BADGE = {issue:"blue", "return":"green", lost:"red", damage:"amber"};
 var STORE_KEY = "kapilaMealGuardUniformV1";
 
 function defaultState(){ return {company:"Kapila Meal", guards:[], stock:[], txns:[], seq:0}; }
+/* backup/cloud/local data ko saaf-suthra karo — aadhi-adhuri file se software crash na ho */
+function normalizeState(d){
+  if(!d || !Array.isArray(d.guards)) return null;
+  var str=function(v){ return v==null?"":String(v); };
+  var guards=d.guards.filter(function(g){return g&&typeof g==="object";}).map(function(g){
+    var age=parseInt(g.age,10);
+    return {id:str(g.id)||uid(), name:str(g.name).trim()||"Bina Naam", code:str(g.code).trim(),
+      rank:["Guard","Sup.","S/Sup.","Gunman"].indexOf(g.rank)>=0?g.rank:"Guard",
+      mobile:str(g.mobile), joining:str(g.joining), age:isNaN(age)?"":age,
+      availability:str(g.availability), height:str(g.height), weight:str(g.weight), shift:str(g.shift),
+      shirtSize:str(g.shirtSize), pantSize:str(g.pantSize),
+      status:g.status==="left"?"left":"active",
+      address:str(g.address), presentAddress:str(g.presentAddress), prevExp:str(g.prevExp), notes:str(g.notes)};
+  });
+  var stock=(Array.isArray(d.stock)?d.stock:[]).filter(function(e){
+    return e&&typeof e==="object"&&ITEMS.some(function(i){return i.key===e.item;});
+  }).map(function(e){
+    var qty=parseInt(e.qty,10), low=parseInt(e.low,10);
+    return {id:str(e.id)||uid(), item:e.item, size:str(e.size),
+      qty:isNaN(qty)?0:Math.max(0,qty), low:isNaN(low)?5:Math.max(0,low)};
+  });
+  var txns=(Array.isArray(d.txns)?d.txns:[]).filter(function(t){
+    return t&&typeof t==="object"&&TYPE_LABEL[t.type]&&Array.isArray(t.items);
+  }).map(function(t){
+    return {id:str(t.id)||uid(), guardId:str(t.guardId), type:t.type, date:str(t.date),
+      slip:str(t.slip)||"KM-????", note:str(t.note),
+      items:t.items.filter(function(i){return i&&ITEMS.some(function(x){return x.key===i.item;})&&parseInt(i.qty,10)>0;})
+        .map(function(i){return {item:i.item,size:str(i.size),qty:parseInt(i.qty,10)};})};
+  }).filter(function(t){return t.items.length;});
+  var seq=typeof d.seq==="number"?d.seq:0;
+  txns.forEach(function(t){ var m=String(t.slip).match(/(\d+)\s*$/); if(m) seq=Math.max(seq,parseInt(m[1],10)); });
+  return {company:str(d.company).trim()||"Kapila Meal", guards:guards, stock:stock, txns:txns, seq:seq};
+}
 var state = load();
 var selectedGuardId = null;
 function load(){
   try{
     var raw = localStorage.getItem(STORE_KEY);
-    if(raw){ var s = JSON.parse(raw); if(s && Array.isArray(s.guards)) return s; }
+    if(raw){ var s = normalizeState(JSON.parse(raw)); if(s) return s; }
   }catch(e){}
   return defaultState();
 }
@@ -1415,6 +1457,7 @@ function heldPieces(guardId){ var m=heldMap(guardId),n=0; Object.keys(m).forEach
 function heldForItemSize(item,size){
   var n=0;
   state.txns.forEach(function(t){
+    if(!guardById(t.guardId)) return;
     var sign = t.type==="issue" ? 1 : -1;
     t.items.forEach(function(it){ if(it.item===item && it.size===size) n+=sign*it.qty; });
   });
@@ -1443,12 +1486,19 @@ function confirmAction(title,text,fn){
   openOverlay("confirmOverlay");
 }
 function openOverlay(id){ $(id).classList.add("open"); }
-function closeOverlay(id){ $(id).classList.remove("open"); }
+function closeOverlay(id){
+  $(id).classList.remove("open");
+  if(id==="slipOverlay") $("printArea").innerHTML=""; /* band slip purani print na ho jaye */
+}
 document.querySelectorAll(".overlay").forEach(function(o){
-  o.addEventListener("click",function(e){ if(e.target===o) o.classList.remove("open"); });
+  o.addEventListener("click",function(e){ if(e.target===o) closeOverlay(o.id); });
 });
 document.addEventListener("keydown",function(e){
-  if(e.key==="Escape"){ document.querySelectorAll(".overlay.open").forEach(function(o){o.classList.remove("open");}); closeDropdowns(); closeMenu(); return; }
+  if(e.key==="Escape"){
+    var open=document.querySelectorAll(".overlay.open");
+    if(open.length){ closeOverlay(open[open.length-1].id); return; } /* sirf upar wala band */
+    closeDropdowns(); closeMenu(); return;
+  }
   if(e.key!=="F2" && e.key!=="F3" && e.key!=="F4" && e.key!=="F5") return;
   var loginOpen=$("loginScreen") && !$("loginScreen").classList.contains("hidden");
   if(loginOpen) return;
@@ -1530,7 +1580,10 @@ function updateStockTabs(){
 }
 function setStockMode(mode,via){
   stockMode=mode;
-  if(via) window.__stockVia=via;
+  if(via){ window.__stockVia=via;
+    var sf=$("stockFilter"), ss=$("stockSearch");
+    if(sf) sf.value="all"; if(ss) ss.value="";
+  }
   else if(!window.__stockVia) window.__stockVia="uniform";
   showView("stock");
   renderStock();
@@ -1602,13 +1655,13 @@ function globalSearchInput(){
   guards.forEach(function(g){
     var idx=searchResultList.length;
     searchResultList.push({kind:"guard",id:g.id});
-    var sub=[g.code,guardRank(g),g.mobile||""].filter(Boolean).join(" \u00b7 ");
+    var sub=[g.code,guardRank(g),g.mobile||"",g.status==="left"?"Left":""].filter(Boolean).join(" \u00b7 ");
     html+='<button type="button" role="option" data-sr="'+idx+'" onclick="searchChoose('+idx+')" onmouseenter="searchHighlight('+idx+')"><span class="initials-chip">'+esc(initials(g.name))+'</span><span class="sr-main"><span class="sr-name">'+esc(g.name)+'</span><span class="sr-sub">'+esc(sub)+'</span></span><span class="sr-tag">Guard</span></button>';
   });
   items.forEach(function(it){
     var idx=searchResultList.length;
-    var sizeTok=tokens.filter(function(t){ return it.sizes.some(function(sz){ return searchNorm(sz)===t; }); })[0]||"";
-    var size=sizeTok?it.sizes.filter(function(sz){ return searchNorm(sz)===sizeTok; })[0]:"";
+    var size=it.sizes.slice().sort(function(a,b){return searchNorm(b).length-searchNorm(a).length;})
+      .filter(function(sz){ return (" "+q+" ").indexOf(" "+searchNorm(sz)+" ")>=0; })[0]||"";
     searchResultList.push({kind:"item",key:it.key,size:size});
     var t=itemTotals(it.key);
     html+='<button type="button" role="option" data-sr="'+idx+'" onclick="searchChoose('+idx+')" onmouseenter="searchHighlight('+idx+')"><span class="item-ico" style="width:30px;height:30px">'+itemIcon(it.key)+'</span><span class="sr-main"><span class="sr-name">'+esc(itemLabel(it))+(size?' \u00b7 Size '+esc(size):'')+'</span><span class="sr-sub">Store me '+t.avail+' pcs \u00b7 Guards ke paas '+t.held+' pcs</span></span><span class="sr-tag">Item</span></button>';
@@ -1717,11 +1770,12 @@ function renderDashboard(){
     if(g.status==="left" && n>0) pendingGuards.push({g:g,n:n});
   });
   var lowEntries=state.stock.filter(function(e){return e.qty<=e.low;});
+  var lowItemCount=Object.keys(lowEntries.reduce(function(m,e){m[e.item]=1;return m;},{})).length;
   var noUniform=state.guards.filter(function(g){return g.status==="active" && heldPieces(g.id)===0;});
 
   $("navGuardCount").textContent=state.guards.length?("("+state.guards.length+")"):"";
   var lowChip=$("navLowCount");
-  lowChip.style.display=lowEntries.length?"":"none"; lowChip.textContent=lowEntries.length?("("+lowEntries.length+" low)"):"";
+  lowChip.style.display=lowItemCount?"":"none"; lowChip.textContent=lowItemCount?("("+lowItemCount+" low)"):"";
 
   if(state.guards.length===0 && state.stock.length===0){
     $("onboard").innerHTML =
@@ -1745,7 +1799,7 @@ function renderDashboard(){
     kpi("c-purple",icoUsers,"Total Guards",state.guards.length,"",active+" Active · "+left+" Inactive")+
     kpi("c-green",icoShield,"Active Guards",active,"","Abhi duty par hain")+
     kpi("c-blue",icoShirt,"Uniform Issued",heldTotal,"pcs","Issue kiya hua, return baki")+
-    kpi("c-orange",icoBox,"Low Stock",lowEntries.length,"item",lowEntries.length?"Stock mangwana padega":"Stock theek hai",lowEntries.length?"":okCheck)+
+    kpi("c-orange",icoBox,"Low Stock",lowItemCount,"item",lowItemCount?"Stock mangwana padega":"Stock theek hai",lowItemCount?"":okCheck)+
     '</div>';
 
   /* item-wise bars: guards ke paas / kul (store + guards ke paas) */
@@ -1839,25 +1893,35 @@ function renderDashboard(){
         '<td data-label="Guard Code" class="mono">'+esc(g?g.code:"—")+'</td>'+
         '<td data-label="Guard Name"><span class="who">'+esc(g?g.name:"(guard delete ho gaya)")+'</span></td>'+
         '<td data-label="Items">'+esc(t.items.map(function(i){return itemMeta(i.item).name+((i.size&&i.size!=="Free Size")?" "+i.size:"")+" \u00d7"+i.qty;}).join(", "))+'</td>'+
-        '<td data-label="Status"><span class="badge green plain">Completed</span></td></tr>';
+        '<td data-label="Status">'+(t.type==="lost"?'<span class="badge red plain">Lost</span>'
+          :t.type==="damage"?'<span class="badge amber plain">Damage</span>'
+          :'<span class="badge green plain">Completed</span>')+'</td></tr>';
     }).join("")+'</tbody></table></div>'
     : '<div class="plain-note" style="padding:4px 22px 18px">Abhi koi entry nahi hai. Uniform issue karte hi entry yahan dikhegi.</div>';
 
   /* alerts — bell me */
   var alerts=[];
   pendingGuards.forEach(function(pn){
-    alerts.push({c:"#dc2626",html:"<b>"+esc(pn.g.name)+"</b> guard chhod chuka hai, lekin <b>"+pn.n+" pcs</b> uniform abhi bhi uske paas hai.",sub:"Return entry karo ya lost/damage likho"});
+    alerts.push({c:"#dc2626",act:"alertGo('pending')",html:"<b>"+esc(pn.g.name)+"</b> guard chhod chuka hai, lekin <b>"+pn.n+" pcs</b> uniform abhi bhi uske paas hai.",sub:"Click karo — pending wale guards khulenge"});
   });
   lowEntries.slice(0,6).forEach(function(e){
-    alerts.push({c:"#d97706",html:"<b>"+esc(itemMeta(e.item).name)+" "+esc(e.size)+"</b> ka stock sirf <b>"+e.qty+"</b> bacha hai.",sub:"Naya stock mangwana padega"});
+    alerts.push({c:"#d97706",act:"alertGo('low','"+e.item+"')",html:"<b>"+esc(itemMeta(e.item).name)+" "+esc(e.size||"—")+"</b> ka stock sirf <b>"+e.qty+"</b> bacha hai.",sub:"Click karo — is item ka stock khulega"});
   });
   if(noUniform.length && state.guards.length){
-    alerts.push({c:"#1d7fd1",html:"<b>"+noUniform.length+" active guard</b> ko abhi tak koi uniform issue nahi hua.",sub:noUniform.slice(0,4).map(function(g){return esc(g.name);}).join(", ")+(noUniform.length>4?"…":"")});
+    alerts.push({c:"#1d7fd1",act:"alertGo('nouniform')",html:"<b>"+noUniform.length+" active guard</b> ko abhi tak koi uniform issue nahi hua.",sub:noUniform.slice(0,4).map(function(g){return esc(g.name);}).join(", ")+(noUniform.length>4?"…":"")});
   }
   $("bellList").innerHTML = alerts.length ? alerts.map(function(a){
-    return '<div class="alert-row"><span class="alert-dot" style="background:'+a.c+'"></span><div>'+a.html+'<div class="when">'+a.sub+'</div></div></div>';
+    return '<button type="button" class="alert-row" onclick="'+a.act+'"><span class="alert-dot" style="background:'+a.c+'"></span><span>'+a.html+'<span class="when" style="display:block">'+a.sub+'</span></span></button>';
   }).join("") : '<div class="plain-note">Sab theek hai — koi pending return ya low stock nahi hai.</div>';
   $("bellDot").classList.toggle("on",alerts.length>0);
+}
+
+function alertGo(kind,item){
+  closeDropdowns();
+  if(kind==="pending"){ showView("guards"); $("guardSearch").value=""; $("guardFilter").value="pending"; renderGuards(); }
+  else if(kind==="nouniform"){ showView("guards"); $("guardSearch").value=""; $("guardFilter").value="active"; renderGuards(); }
+  else if(kind==="low"){ window.__stockVia="register"; stockMode="size"; showView("stock");
+    $("stockFilter").value=item||"all"; $("stockSearch").value=""; renderStock(); }
 }
 
 /* ================= render: guards ================= */
@@ -1869,7 +1933,7 @@ function renderGuards(){
     if(f==="left" && g.status!=="left") return false;
     if(f==="pending" && !(g.status==="left" && heldPieces(g.id)>0)) return false;
     if(!q) return true;
-    return (g.name+" "+guardRank(g)+" "+g.code+" "+(g.mobile||"")+" "+(g.address||"")+" "+(g.presentAddress||"")+" "+(g.availability||"")+" "+(g.prevExp||"")).toLowerCase().indexOf(q)>=0;
+    return searchMatch(g.name+" "+guardRank(g)+" "+g.code+" "+(g.mobile||"")+" "+(g.address||"")+" "+(g.presentAddress||"")+" "+(g.availability||"")+" "+(g.prevExp||""), q.split(/\s+/));
   }).sort(function(a,b){ return a.name.localeCompare(b.name); });
   $("guardCount").textContent = state.guards.length ? list.length+" / "+state.guards.length+" guards" : "";
   if(selectedGuardId && !list.some(function(g){return g.id===selectedGuardId;})) selectedGuardId=null;
@@ -1936,7 +2000,7 @@ function renderStock(){
     var items=ITEMS.filter(function(it){
       if(f!=="all" && it.key!==f) return false;
       if(!q) return true;
-      return (it.name+" "+it.hindi).toLowerCase().indexOf(q)>=0;
+      return searchMatch(it.name+" "+it.hindi+" "+(ITEM_ALIASES[it.key]||"")+" "+it.sizes.join(" "), q.split(/\s+/));
     });
     $("stockCount").textContent=items.length+" items";
     if(!items.length){ $("stockTable").innerHTML='<div class="empty"><div class="big">Koi item nahi mila</div>Search ya filter badal ke dekho.</div>'; return; }
@@ -1968,7 +2032,7 @@ function renderStock(){
   var list=state.stock.filter(function(e){
     if(f!=="all" && e.item!==f) return false;
     if(!q) return true;
-    return (itemMeta(e.item).name+" "+e.size).toLowerCase().indexOf(q)>=0;
+    return searchMatch(itemMeta(e.item).name+" "+itemMeta(e.item).hindi+" "+e.size, q.split(/\s+/));
   }).sort(function(a,b){
     var ia=ITEMS.findIndex(function(i){return i.key===a.item;}), ib=ITEMS.findIndex(function(i){return i.key===b.item;});
     return ia-ib || String(a.size).localeCompare(String(b.size),undefined,{numeric:true});
@@ -1998,10 +2062,10 @@ function renderStock(){
     return '<tr>'+
       '<td data-label="S.No" class="num">'+(idx+1)+'</td>'+
       '<td data-label="">'+itemCell(e.item)+'</td>'+
-      '<td data-label="Size"><b>'+esc(e.size)+'</b></td>'+
+      '<td data-label="Size"><b>'+esc(e.size||"— (size nahi likha)")+'</b></td>'+
       '<td data-label="Stock Me" class="num"><span><b class="mono">'+e.qty+'</b> pcs</span></td>'+
       '<td data-label="Guards Ke Paas" class="num"><span><span class="mono">'+held+'</span> pcs</span></td>'+
-      '<td data-label="Alert Level">'+e.low+' se kam</td>'+
+      '<td data-label="Alert Level">'+e.low+' ya kam</td>'+
       '<td data-label="Status">'+st+'</td>'+
       '<td data-label=""><div class="row-actions">'+
         '<button class="btn small" onclick="openStockForm(null,\''+e.item+'\',\''+esc(e.size)+'\')">+ Add</button>'+
@@ -2020,8 +2084,9 @@ function renderTxns(){
     if(f!=="all" && t.type!==f) return false;
     if(!q) return true;
     var g=guardById(t.guardId);
-    var hay=((g?g.name:"")+" "+t.slip+" "+t.items.map(function(i){return itemMeta(i.item).name;}).join(" ")).toLowerCase();
-    return hay.indexOf(q)>=0;
+    var hay=(g?g.name+" "+g.code:"")+" "+t.slip+" "+TYPE_LABEL[t.type]+" "+
+      t.items.map(function(i){return itemMeta(i.item).name+" "+i.size;}).join(" ");
+    return searchMatch(hay, q.split(/\s+/));
   }).sort(function(a,b){ return (b.date+b.id).localeCompare(a.date+a.id); });
 
   $("txnCount").textContent = state.txns.length ? list.length+" / "+state.txns.length+" entries" : "";
@@ -2037,7 +2102,7 @@ function renderTxns(){
       '<td data-label="S.No" class="num">'+(idx+1)+'</td>'+
       '<td data-label="Type"><span><span class="badge '+TYPE_BADGE[t.type]+'">'+TYPE_LABEL[t.type]+'</span><div class="who-sub mono" style="margin-top:3px">'+esc(t.slip)+'</div></span></td>'+
       '<td data-label="">'+(g?personCell(g.name,g.code):'<span class="who">(delete ho gaya)</span>')+'</td>'+
-      '<td data-label="Items"><span><span class="chip-list">'+t.items.map(function(i){return '<span class="chip">'+esc(itemMeta(i.item).name)+' '+esc(i.size)+' × '+i.qty+'</span>';}).join("")+'</span>'+(t.note?'<div class="who-sub" style="margin-top:4px">'+esc(t.note)+'</div>':'')+'</span></td>'+
+      '<td data-label="Items"><span><span class="chip-list">'+t.items.map(function(i){return '<span class="chip">'+esc(itemMeta(i.item).name)+(i.size?' '+esc(i.size):'')+' × '+i.qty+'</span>';}).join("")+'</span>'+(t.note?'<div class="who-sub" style="margin-top:4px">'+esc(t.note)+'</div>':'')+'</span></td>'+
       '<td data-label="Date">'+fmtDate(t.date)+'</td>'+
       '<td data-label=""><div class="row-actions">'+
         '<button class="btn small" onclick="showSlip(\''+t.id+'\')">Slip</button>'+
@@ -2065,12 +2130,14 @@ function renderAll(){
 
 /* ================= guard form ================= */
 function nextGuardCode(){
-  var max=0;
+  var max=0, sample="";
   state.guards.forEach(function(g){
     var m=String(g.code||"").match(/(\d+)\s*$/);
-    if(m) max=Math.max(max,parseInt(m[1],10));
+    if(m && parseInt(m[1],10)>=max){ max=parseInt(m[1],10); sample=String(g.code); }
   });
-  return "G-"+String(max+1).padStart(3,"0");
+  var num=String(max+1).padStart(3,"0");
+  /* existing format jaisa hi rakho: G001 hai to G031, G-001 hai to G-031 */
+  return /-\d+$/.test(sample) ? "G-"+num : "G"+num;
 }
 function openGuardForm(id){
   $("guardError").classList.remove("show");
@@ -2102,9 +2169,17 @@ function saveGuard(){
   if(!name){ showError("guardError","Guard ka naam likhna zaroori hai."); $("gName").focus(); return; }
   var code=$("gCode").value.trim()||nextGuardCode();
   var id=$("gId").value;
-  var dup=state.guards.some(function(g){return g.id!==id && g.code.toLowerCase()===code.toLowerCase();});
+  var normCode=function(c){return String(c||"").toLowerCase().replace(/[^a-z0-9]/g,"");};
+  var dup=state.guards.some(function(g){return g.id!==id && normCode(g.code)===normCode(code);});
   if(dup){ showError("guardError","Guard ID "+code+" pehle se kisi aur guard ki hai. Dusri ID do."); return; }
-  var ageVal=parseInt($("gAge").value,10);
+  var mobile=$("gMobile").value.trim();
+  if(mobile && !/^[+0-9][0-9\s-]{9,14}$/.test(mobile)){
+    showError("guardError","Mobile number sahi daalo — 10 digit ka number, jaise 9876543210."); $("gMobile").focus(); return;
+  }
+  var ageRaw=$("gAge").value.trim(), ageVal=parseInt(ageRaw,10);
+  if(ageRaw && (isNaN(ageVal)||ageVal<16||ageVal>80)){
+    showError("guardError","Age sahi daalo — 16 se 80 saal ke beech."); $("gAge").focus(); return;
+  }
   var data={name:name,rank:$("gRank").value||"Guard",code:code,mobile:$("gMobile").value.trim(),joining:$("gJoining").value,
     age:isNaN(ageVal)?"":ageVal,availability:$("gAvailability").value,
     height:$("gHeight").value.trim(),weight:$("gWeight").value.trim(),
@@ -2112,7 +2187,8 @@ function saveGuard(){
     pantSize:$("gPant").value,status:$("gStatus").value,
     address:$("gAddress").value.trim(),presentAddress:$("gPresentAddress").value.trim(),
     prevExp:$("gPrevExp").value.trim(),notes:$("gNotes").value.trim()};
-  if(id){ Object.assign(guardById(id),data); toast(name+" ka record update ho gaya."); }
+  if(id){ var ex=guardById(id); if(!ex){ showError("guardError","Ye guard record ab nahi mila — form band karke dobara kholo."); return; }
+    Object.assign(ex,data); toast(name+" ka record update ho gaya."); }
   else{ data.id=uid(); state.guards.push(data); toast(name+" add ho gaya. Ab use uniform issue kar sakte ho."); }
   save(); closeOverlay("guardOverlay"); renderAll();
 }
@@ -2132,13 +2208,13 @@ function openGuardDetail(id){
   var held=heldMap(id);
   var heldRows=Object.keys(held).map(function(k){
     var p=k.split("|");
-    return '<tr><td>'+itemCell(p[0])+'</td><td>'+esc(p[1])+'</td><td class="mono"><b>'+held[k]+'</b> pcs</td></tr>';
+    return '<tr><td>'+itemCell(p[0])+'</td><td>'+esc(p[1]||"— (size nahi likha)")+'</td><td class="mono"><b>'+held[k]+'</b> pcs</td></tr>';
   }).join("");
   var history=state.txns.filter(function(t){return t.guardId===id;})
     .sort(function(a,b){return (b.date+b.id).localeCompare(a.date+a.id);})
     .map(function(t){
       return '<tr><td><span class="badge '+TYPE_BADGE[t.type]+'">'+TYPE_LABEL[t.type]+'</span></td>'+
-        '<td>'+esc(t.items.map(function(i){return itemMeta(i.item).name+" "+i.size+" × "+i.qty;}).join(", "))+(t.note?'<div class="who-sub">'+esc(t.note)+'</div>':'')+'</td>'+
+        '<td>'+esc(t.items.map(function(i){return itemMeta(i.item).name+(i.size?" "+i.size:"")+" × "+i.qty;}).join(", "))+(t.note?'<div class="who-sub">'+esc(t.note)+'</div>':'')+'</td>'+
         '<td>'+fmtDate(t.date)+'<div class="who-sub mono">'+esc(t.slip)+'</div></td>'+
         '<td><button class="btn small" onclick="showSlip(\''+t.id+'\')">Slip</button></td></tr>';
     }).join("");
@@ -2186,8 +2262,14 @@ function openStockForm(id,presetItem,presetSize){
   fillSizeOptions("sItem","sSize",e?e.size:presetSize);
   $("sItem").disabled=!!e; $("sSize").disabled=!!e;
   $("sQty").value=e?e.qty:10;
-  $("sLow").value=e?e.low:5;
+  var existing=e||stockEntry($("sItem").value,$("sSize").value);
+  $("sLow").value=existing?existing.low:5;
   openOverlay("stockOverlay");
+}
+function syncStockLow(){
+  if($("sId").value) return; /* edit mode me haath se set hota hai */
+  var ex=stockEntry($("sItem").value,$("sSize").value);
+  if(ex) $("sLow").value=ex.low;
 }
 function saveStock(){
   var qty=parseInt($("sQty").value,10), low=parseInt($("sLow").value,10);
@@ -2196,6 +2278,7 @@ function saveStock(){
   var id=$("sId").value;
   if(id){
     var e=state.stock.filter(function(x){return x.id===id;})[0];
+    if(!e){ showError("stockError","Ye stock entry ab nahi mili — form band karke dobara kholo."); return; }
     e.qty=qty; e.low=low;
     toast(itemMeta(e.item).name+" "+e.size+" ka stock "+qty+" set ho gaya.");
   }else{
@@ -2210,7 +2293,7 @@ function saveStock(){
 }
 function deleteStock(id){
   var e=state.stock.filter(function(x){return x.id===id;})[0]; if(!e) return;
-  confirmAction("Stock entry delete karein?",itemMeta(e.item).name+" "+e.size+" ki stock entry ("+e.qty+" pcs) delete ho jayegi. Guards ke paas jo hai, us par asar nahi padega.",function(){
+  confirmAction("Stock entry delete karein?",itemMeta(e.item).name+" "+(e.size||"(size nahi likha)")+" ki stock entry ("+e.qty+" pcs) delete ho jayegi. Guards ke paas jo hai, us par asar nahi padega.",function(){
     state.stock=state.stock.filter(function(x){return x.id!==id;});
     save(); renderAll(); toast("Stock entry delete ho gayi.");
   });
@@ -2247,12 +2330,32 @@ function onTxnTypeChange(){
             damage:"Jo item kharab ho gaya hai uski quantity daalo. Guard ke hisaab se hat jayega, stock me nahi judega."};
   $("txnFormTitle").textContent=titles[t];
   $("txnFormSub").textContent=subs[t];
+  document.querySelectorAll(".txn-row").forEach(function(row){ fillRowSizes(row); });
+  syncTxnQtyDefaults();
   refreshTxnHints();
+}
+function onTxnGuardChange(){
+  document.querySelectorAll(".txn-row").forEach(function(row){ fillRowSizes(row); applyGuardSize(row); });
+  syncTxnQtyDefaults();
+  refreshTxnHints();
+}
+/* return/lost/damage me jo item guard ke paas hai hi nahi, uski qty apne aap 0 */
+function syncTxnQtyDefaults(){
+  if(txnType()==="issue") return;
+  var gid=$("tGuard").value; if(!gid) return;
+  var held=heldMap(gid);
+  document.querySelectorAll(".txn-row").forEach(function(row){
+    var item=row.querySelector(".r-item").value, size=row.querySelector(".r-size").value;
+    var h=held[item+"|"+size]||0, q=row.querySelector(".r-qty");
+    var cur=parseInt(q.value,10)||0;
+    if(h===0) q.value=0;
+    else if(cur===0||cur>h) q.value=1;
+  });
 }
 function addTxnRow(presetItem){
   var row=document.createElement("div");
   row.className="txn-row";
-  var itemOpts=ITEMS.map(function(i){return '<option value="'+i.key+'">'+esc(itemLabel(i))+'</option>';}).join("");
+  var itemOpts=ITEMS.map(function(i){return '<option value="'+i.key+'">'+esc(i.key==="topi"?"Topi (Cap)":i.name)+'</option>';}).join("");
   row.innerHTML=
     '<div><select class="r-item" aria-label="Item">'+itemOpts+'</select><div class="avail"></div></div>'+
     '<div><select class="r-size" aria-label="Size"></select></div>'+
@@ -2269,13 +2372,26 @@ function addTxnRow(presetItem){
   qtyIn.addEventListener("input",refreshTxnHints);
   row.querySelector(".remove-row").addEventListener("click",function(){
     if(document.querySelectorAll(".txn-row").length<=1){ toast("Kam se kam ek item rakho."); return; }
-    row.remove();
+    row.remove(); refreshTxnHints();
   });
   refreshTxnHints();
 }
 function fillRowSizes(row){
-  var meta=itemMeta(row.querySelector(".r-item").value);
-  row.querySelector(".r-size").innerHTML=meta.sizes.map(function(s){return '<option value="'+esc(s)+'">'+esc(s)+'</option>';}).join("");
+  var item=row.querySelector(".r-item").value, meta=itemMeta(item);
+  var sel=row.querySelector(".r-size"), prev=sel.value;
+  var sizes=meta.sizes.slice();
+  /* purane record me size khaali ho sakta hai — return ke liye wo size bhi option me rakho,
+     warna guard ke paas wala uniform wapas hi nahi ho payega. Stock wale extra size bhi. */
+  var gid=$("tGuard")?$("tGuard").value:"";
+  if(gid) Object.keys(heldMap(gid)).forEach(function(k){
+    var p=k.split("|"); if(p[0]===item && sizes.indexOf(p[1])<0) sizes.push(p[1]);
+  });
+  state.stock.forEach(function(e){ if(e.item===item && sizes.indexOf(e.size)<0) sizes.push(e.size); });
+  sel.innerHTML=sizes.map(function(sz){
+    var label=sz===""?"Size nahi likha":(sz==="Free Size"?"Free":sz);
+    return '<option value="'+esc(sz)+'">'+esc(label)+'</option>';
+  }).join("");
+  if(sizes.indexOf(prev)>=0) sel.value=prev;
 }
 function applyGuardSize(row){
   var g=guardById($("tGuard").value); if(!g) return;
@@ -2300,8 +2416,6 @@ function refreshTxnHints(){
       hint.classList.toggle("bad",!!gid && qty>h);
     }
   });
-  /* guard badle to shirt/pant size auto set */
-  document.querySelectorAll(".txn-row").forEach(applyGuardSize);
 }
 function collectTxnItems(){
   var items=[], seen={};
@@ -2321,6 +2435,10 @@ function saveTxn(){
   var items=collectTxnItems();
   if(!items.length){ showError("txnError","Kam se kam ek item ki quantity 1 ya zyada rakho."); return; }
   var g=guardById(gid);
+  if(t==="issue" && g.status==="left"){
+    showError("txnError",g.name+" guard chhod chuka hai (Left) — use naya uniform issue nahi ho sakta. Pehle Guard Master me uska status Active karo.");
+    return;
+  }
   if(t==="issue"){
     for(var i=0;i<items.length;i++){
       var av=available(items[i].item,items[i].size);
@@ -2349,7 +2467,7 @@ function saveTxn(){
   });
   state.seq+=1;
   var txn={id:uid(),guardId:gid,type:t,date:date,items:items,note:$("tNote").value.trim(),
-           slip:"KM-"+new Date().getFullYear()+"-"+String(state.seq).padStart(4,"0")};
+           slip:"KM-"+String(state.seq).padStart(4,"0")}; /* purani slips jaisa hi format: KM-0024 */
   state.txns.push(txn);
   save(); closeOverlay("txnOverlay"); renderAll();
   toast(TYPE_LABEL[t]+" entry save ho gayi — "+g.name);
@@ -2380,7 +2498,7 @@ function slipHTML(t){
   var total=t.items.reduce(function(n,i){return n+i.qty;},0);
   var titles={issue:"Uniform Issue Slip", "return":"Uniform Return Slip", lost:"Uniform Lost Record", damage:"Uniform Damage Record"};
   var rows=t.items.map(function(i,idx){
-    return '<tr><td>'+(idx+1)+'</td><td><b>'+esc(itemLabel(itemMeta(i.item)))+'</b></td><td>'+esc(i.size)+'</td><td class="mono"><b>'+i.qty+'</b></td></tr>';
+    return '<tr><td>'+(idx+1)+'</td><td><b>'+esc(itemLabel(itemMeta(i.item)))+'</b></td><td>'+esc(i.size||"—")+'</td><td class="mono"><b>'+i.qty+'</b></td></tr>';
   }).join("");
   return '<div class="slip-head"><div class="co">'+esc(state.company)+'</div><div class="tt">'+titles[t.type]+'</div></div>'+
     '<div class="slip-meta"><div><b>Guard:</b> '+esc(g?g.name:"—")+' ('+esc(g?g.code:"—")+')'+(g&&g.mobile?'<br><b>Mobile:</b> '+esc(g.mobile):'')+'</div>'+
@@ -2420,21 +2538,34 @@ function saveCompany(){
   state.company=name; save(); renderAll();
   toast("Company naam \""+name+"\" save ho gaya.");
 }
-function csvCell(v){ v=String(v==null?"":v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
+function csvCell(v){ v=String(v==null?"":v);
+  if(/^[=+\-@\t\r]/.test(v)) v="'"+v; /* Excel formula injection roko */
+  return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
 function toCsv(rows){ return "﻿"+rows.map(function(r){return r.map(csvCell).join(",");}).join("\r\n"); }
 function downloadCsv(kind){
   var rows, name;
   if(kind==="guards"){
     rows=[["Guard ID","Rank","Naam","Mobile","Joining Date","Age","Height","Weight","Availability","Shift","Shirt Size","Pant Size","Address","Present Address","Previous Experience","Status","Uniform Paas Me (pcs)","Note"]];
-    state.guards.forEach(function(g){ rows.push([g.code,guardRank(g),g.name,g.mobile||"",g.joining||"",g.age||"",g.height||"",g.weight||"",g.availability||"",g.shift||"",g.shirtSize||"",g.pantSize||"",g.address||"",g.presentAddress||"",g.prevExp||"",g.status,heldPieces(g.id),g.notes||""]); });
+    state.guards.slice().sort(function(a,b){return String(a.code).localeCompare(String(b.code),undefined,{numeric:true});})
+      .forEach(function(g){ rows.push([g.code,guardRank(g),g.name,g.mobile||"",g.joining||"",g.age||"",g.height||"",g.weight||"",g.availability||"",g.shift||"",g.shirtSize||"",g.pantSize||"",g.address||"",g.presentAddress||"",g.prevExp||"",g.status,heldPieces(g.id),g.notes||""]); });
     name="Guard-List";
   }else if(kind==="stock"){
     rows=[["Item","Size","Stock Me (pcs)","Guards Ke Paas (pcs)","Low Alert Level"]];
-    state.stock.forEach(function(e){ rows.push([itemMeta(e.item).name,e.size,e.qty,heldForItemSize(e.item,e.size),e.low]); });
+    var combos={};
+    state.stock.forEach(function(e){ combos[e.item+"|"+e.size]={item:e.item,size:e.size,qty:e.qty,low:e.low}; });
+    state.guards.forEach(function(g){ var m=heldMap(g.id);
+      Object.keys(m).forEach(function(k){ if(!combos[k]){ var p=k.split("|");
+        combos[k]={item:p[0],size:p[1],qty:0,low:""}; } }); });
+    Object.keys(combos).sort(function(a,b){
+      var ia=ITEMS.findIndex(function(i){return i.key===a.split("|")[0];});
+      var ib=ITEMS.findIndex(function(i){return i.key===b.split("|")[0];});
+      return ia-ib || a.localeCompare(b,undefined,{numeric:true});
+    }).forEach(function(k){ var c=combos[k];
+      rows.push([itemMeta(c.item).name,c.size,c.qty,heldForItemSize(c.item,c.size),c.low]); });
     name="Uniform-Stock";
   }else{
     rows=[["Slip No","Date","Type","Guard ID","Guard Naam","Item","Size","Quantity","Note"]];
-    state.txns.slice().sort(function(a,b){return a.date.localeCompare(b.date);}).forEach(function(t){
+    state.txns.slice().sort(function(a,b){return (a.date+a.id).localeCompare(b.date+b.id);}).forEach(function(t){
       var g=guardById(t.guardId);
       t.items.forEach(function(i){ rows.push([t.slip,t.date,TYPE_LABEL[t.type],g?g.code:"",g?g.name:"",itemMeta(i.item).name,i.size,i.qty,t.note]); });
     });
@@ -2444,7 +2575,7 @@ function downloadCsv(kind){
   toast(name+" CSV download ho gaya — Excel me khul jayega.");
 }
 function downloadBackup(){
-  downloadFile(state.company.replace(/\s+/g,"-")+"-Guard-Uniform-Backup-"+todayISO()+".json",
+  downloadFile(state.company.replace(/[^A-Za-z0-9]+/g,"-").replace(/^-+|-+$/g,"")+"-Guard-Uniform-Backup-"+todayISO()+".json",
     JSON.stringify(state,null,2),"application/json");
   toast("Backup download ho gaya. File safe jagah rakh lo.");
 }
@@ -2454,10 +2585,11 @@ function restoreBackup(input){
   var reader=new FileReader();
   reader.onload=function(){
     try{
-      var s=JSON.parse(reader.result);
-      if(!s||!Array.isArray(s.guards)||!Array.isArray(s.stock)||!Array.isArray(s.txns)) throw new Error("bad");
+      var raw=JSON.parse(reader.result);
+      if(!raw||!Array.isArray(raw.guards)||!Array.isArray(raw.stock)||!Array.isArray(raw.txns)) throw new Error("bad");
+      var s=normalizeState(raw); if(!s) throw new Error("bad");
       confirmAction("Backup restore karein?","Abhi ka saara data hat jayega aur backup file wala data aa jayega ("+s.guards.length+" guards, "+s.txns.length+" entries).",function(){
-        state=s; if(!state.company) state.company="Kapila Meal"; if(typeof state.seq!=="number") state.seq=state.txns.length;
+        state=s; selectedGuardId=null;
         save(); renderAll(); toast("Backup restore ho gaya.");
       });
     }catch(e){ toast("Ye file sahi backup nahi lagti. Wahi JSON file chuno jo yahan se download ki thi."); }
@@ -2467,7 +2599,7 @@ function restoreBackup(input){
 function confirmReset(){
   confirmAction("Saara data delete karein?","Saare guards, stock aur register entries hamesha ke liye delete ho jayengi. Agar backup nahi liya hai to pehle Cancel karke backup le lo.",function(){
     var company=state.company;
-    state=defaultState(); state.company=company;
+    state=defaultState(); state.company=company; selectedGuardId=null;
     save(); renderAll(); toast("Saara data saaf ho gaya. Nayi shuruaat kar sakte ho.");
   });
 }
@@ -2495,12 +2627,6 @@ function setSyncStatus(kind,msg,short){
   var ss=$("settingsSync"); if(ss){ ss.textContent=msg; ss.style.color=colors[kind]||""; }
 }
 function stateJSON(){ return JSON.stringify(state); }
-function normalizeState(d){
-  if(!d || !Array.isArray(d.guards)) return null;
-  return {company:d.company||"Kapila Meal", guards:d.guards,
-    stock:Array.isArray(d.stock)?d.stock:[], txns:Array.isArray(d.txns)?d.txns:[],
-    seq:typeof d.seq==="number"?d.seq:(Array.isArray(d.txns)?d.txns.length:0)};
-}
 function hasData(st){ return !!(st && (st.guards.length || st.stock.length || st.txns.length)); }
 function cacheLocal(){ try{ localStorage.setItem(STORE_KEY, stateJSON()); }catch(e){} }
 function nowTime(){ return new Date().toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"}); }
@@ -2547,6 +2673,7 @@ function attachSnapshot(){
 }
 function finishLogin(user){
   cloudReady=true;
+  document.body.classList.add("authed");
   try{ localStorage.setItem("kapilaLastUid",user.uid); }catch(e){}
   $("userEmail").textContent=user.email||"";
   $("profileEmail").textContent=user.email||"Admin";
@@ -2579,6 +2706,8 @@ function onLoggedIn(user){
       });
     }
     if(cloud){ state=cloud; lastCloudJSON=stateJSON(); cacheLocal(); }
+    else if(!localIsMine){ state=defaultState(); selectedGuardId=null; cacheLocal(); }
+    /* dusre account ka local data naye account me upload na ho jaye */
     try{ localStorage.setItem(migKey,"1"); }catch(e){}
     finishLogin(user);
     if(!cloud){ lastCloudJSON=""; cloudSaveNow(); }
@@ -2597,6 +2726,7 @@ function onLoggedIn(user){
 }
 function onLoggedOut(){
   currentUser=null; cloudReady=false; cloudDocRef=null; lastCloudJSON="";
+  document.body.classList.remove("authed");
   if(unsubSnapshot){ unsubSnapshot(); unsubSnapshot=null; }
   $("userEmail").textContent=""; $("settingsEmail").textContent="—"; $("profileEmail").textContent="Admin";
   $("logoutBtn").style.display="none";
@@ -2684,9 +2814,14 @@ function initFirebase(){
     $("loginLoading").innerHTML="Cloud (Firebase) load nahi ho paya — net check karke page refresh karo.<br><br><button class=\"btn primary\" onclick=\"location.reload()\">Page Refresh Karo</button>";
     return;
   }
-  firebase.initializeApp(firebaseConfig);
-  fbAuth=firebase.auth();
-  fbDb=firebase.firestore();
+  try{
+    firebase.initializeApp(firebaseConfig);
+    fbAuth=firebase.auth();
+    fbDb=firebase.firestore();
+  }catch(e){
+    $("loginLoading").innerHTML="Cloud (Firebase) shuru nahi ho paya — net check karke page refresh karo.<br><br><button class=\"btn primary\" onclick=\"location.reload()\">Page Refresh Karo</button>";
+    return;
+  }
   if(fbDb.enablePersistence) fbDb.enablePersistence({synchronizeTabs:true}).catch(function(){});
   window.addEventListener("offline",function(){
     if(currentUser) setSyncStatus("err","Net band ho gaya — data is device par safe hai, net aate hi cloud me save ho jayega.","⚠ Net nahi, data device par safe hai");
