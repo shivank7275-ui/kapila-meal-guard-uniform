@@ -181,8 +181,8 @@ td.num,th.num{text-align:right}
 .row-actions{display:flex;gap:6px;flex-wrap:nowrap;justify-content:flex-end}
 td .who{white-space:nowrap}
 #guardTable table{font-size:13.5px}
-#guardTable td,#guardTable th{padding-left:10px;padding-right:10px}
-#txnTable td[data-label="Date"],#guardTable td[data-label="Size"],td .who-sub.mono{white-space:nowrap}
+#guardTable td,#guardTable th{padding-left:8px;padding-right:8px}
+#txnTable td[data-label="Date"],#guardTable td[data-label="Size"],#guardTable td[data-label="Joining Date"],td .who-sub.mono{white-space:nowrap}
 .row-actions .btn.small{font-weight:600;color:var(--ink2)}
 .row-actions .btn.small:hover{color:var(--green)}
 .chip-list{display:flex;gap:5px;flex-wrap:wrap}
@@ -195,6 +195,9 @@ td .who{white-space:nowrap}
 .badge.blue{background:var(--blue-bg);color:var(--blue)}
 .badge.grey{background:var(--grey-bg);color:var(--ink2)}
 .badge.gold{background:var(--brass-soft);color:var(--brass)}
+.rank-badge{display:inline-flex;align-items:center;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap;line-height:1.45;background:var(--grey-bg);color:var(--ink2)}
+.rank-badge.sup{background:var(--brass-soft);color:var(--brass)}
+.rank-badge.gunman{background:var(--blue-bg);color:var(--blue)}
 .empty{padding:40px 20px;color:var(--muted);text-align:center;font-size:14px}
 .empty-ico{width:52px;height:52px;border-radius:50%;background:var(--green-soft);color:var(--green);display:inline-flex;align-items:center;justify-content:center;margin-bottom:12px}
 .empty-ico svg{width:26px;height:26px}
@@ -510,7 +513,7 @@ td .who{white-space:nowrap}
       <div class="topbar">
         <div>
           <h1>Guard Master</h1>
-          <div class="sub">Sab guards ka record — naam, mobile, age, height, weight, availability, address aur size</div>
+          <div class="sub">Sab guards ka record — rank, naam, mobile, joining date, age, height, weight, availability, address aur size</div>
         </div>
         <div class="spacer"></div>
         <button class="btn primary" onclick="openGuardForm()">New Guard <span class="kbd">F2</span></button>
@@ -520,7 +523,7 @@ td .who{white-space:nowrap}
           <div class="toolbar">
             <div class="grow search-wrap">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
-              <input type="search" id="guardSearch" placeholder="Naam, guard ID, mobile ya address se dhundho…" oninput="renderGuards()">
+              <input type="search" id="guardSearch" placeholder="Naam, rank, guard ID, mobile ya address se dhundho…" oninput="renderGuards()">
             </div>
             <select id="guardFilter" onchange="renderGuards()" aria-label="Status filter">
               <option value="all">Sab Guards</option>
@@ -657,7 +660,10 @@ td .who{white-space:nowrap}
       <div class="form-error" id="guardError"></div>
       <input type="hidden" id="gId">
       <div class="form-grid">
-        <div class="field"><label for="gName">Guard ka naam *</label><input type="text" id="gName" placeholder="Jaise: Ramesh Kumar" autocomplete="off"></div>
+        <div class="field full"><label for="gName">Guard ka naam *</label><input type="text" id="gName" placeholder="Jaise: Ramesh Kumar" autocomplete="off"></div>
+        <div class="field"><label for="gRank">Rank</label>
+          <select id="gRank"><option value="Guard">Guard</option><option value="Sup.">Sup.</option><option value="S/Sup.">S/Sup.</option><option value="Gunman">Gunman</option></select>
+        </div>
         <div class="field"><label for="gCode">Guard ID</label><input type="text" id="gCode" placeholder="G-001" autocomplete="off"></div>
         <div class="field"><label for="gMobile">Mobile number</label><input type="tel" id="gMobile" placeholder="10 digit mobile" autocomplete="off"></div>
         <div class="field"><label for="gJoining">Joining date</label><input type="date" id="gJoining"></div>
@@ -856,6 +862,12 @@ function itemLabel(it){ return (it.hindi && it.hindi!==it.name) ? it.name+" ("+i
 function itemCell(key){ var it=itemMeta(key); return '<div class="item-cell"><span class="item-ico">'+itemIcon(key)+'</span><div><div class="who">'+esc(it.name)+'</div>'+((it.hindi&&it.hindi!==it.name)?'<div class="who-sub">'+esc(it.hindi)+'</div>':'')+'</div></div>'; }
 function personCell(name,code,small){ return '<div class="person"><span class="avatar'+(small?" sm":"")+'">'+esc(initials(name))+'</span><div><div class="who">'+esc(name)+'</div>'+(code?'<div class="who-sub mono">'+esc(code)+'</div>':'')+'</div></div>'; }
 function guardById(id){ for(var i=0;i<state.guards.length;i++) if(state.guards[i].id===id) return state.guards[i]; return null; }
+function guardRank(g){ return (g && g.rank) ? g.rank : "Guard"; }
+function rankBadge(g){
+  var r=guardRank(g);
+  var cls=(r==="Sup."||r==="S/Sup.")?" sup":(r==="Gunman"?" gunman":"");
+  return '<span class="rank-badge'+cls+'">'+esc(r)+'</span>';
+}
 function stockEntry(item,size){ for(var i=0;i<state.stock.length;i++) if(state.stock[i].item===item && state.stock[i].size===size) return state.stock[i]; return null; }
 function available(item,size){ var e=stockEntry(item,size); return e?e.qty:0; }
 
@@ -1028,7 +1040,7 @@ function renderGuards(){
     if(f==="left" && g.status!=="left") return false;
     if(f==="pending" && !(g.status==="left" && heldPieces(g.id)>0)) return false;
     if(!q) return true;
-    return (g.name+" "+g.code+" "+(g.mobile||"")+" "+(g.address||"")+" "+(g.presentAddress||"")+" "+(g.availability||"")+" "+(g.prevExp||"")).toLowerCase().indexOf(q)>=0;
+    return (g.name+" "+guardRank(g)+" "+g.code+" "+(g.mobile||"")+" "+(g.address||"")+" "+(g.presentAddress||"")+" "+(g.availability||"")+" "+(g.prevExp||"")).toLowerCase().indexOf(q)>=0;
   }).sort(function(a,b){ return a.name.localeCompare(b.name); });
   $("guardCount").textContent = state.guards.length ? list.length+" / "+state.guards.length+" guards" : "";
 
@@ -1048,7 +1060,9 @@ function renderGuards(){
     var physical=[g.age?g.age+" saal":"",g.height||"",g.weight||""].filter(Boolean).join(" · ");
     return '<tr>'+
       '<td data-label="">'+personCell(g.name,g.code||"—",true)+'</td>'+
+      '<td data-label="Rank">'+rankBadge(g)+'</td>'+
       '<td data-label="Mobile">'+(g.mobile?'<a href="tel:'+esc(g.mobile)+'">'+esc(g.mobile)+'</a>':'—')+'</td>'+
+      '<td data-label="Joining Date">'+fmtDate(g.joining)+'</td>'+
       '<td data-label="Availability"><span>'+avail+(g.shift?'<div class="who-sub" style="margin-top:3px">'+esc(g.shift)+'</div>':'')+'</span></td>'+
       '<td data-label="Age / Height / Weight">'+esc(physical||"—")+'</td>'+
       '<td data-label="Size">Shirt '+esc(g.shirtSize||"—")+' / Pant '+esc(g.pantSize||"—")+'</td>'+
@@ -1060,7 +1074,7 @@ function renderGuards(){
         '<button class="btn small" onclick="deleteGuard(\''+g.id+'\')" aria-label="Delete">Delete</button>'+
       '</div></td></tr>';
   }).join("");
-  $("guardTable").innerHTML='<div class="table-wrap"><table class="responsive"><thead><tr><th>Guard</th><th>Mobile</th><th>Availability</th><th>Age / Height / Weight</th><th>Size</th><th class="num">Uniform Paas Me</th><th>Status</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+  $("guardTable").innerHTML='<div class="table-wrap"><table class="responsive"><thead><tr><th>Guard</th><th>Rank</th><th>Mobile</th><th>Joining Date</th><th>Availability</th><th>Age / Height / Weight</th><th>Size</th><th class="num">Uniform Paas Me</th><th>Status</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>';
 }
 
 /* ================= render: stock ================= */
@@ -1162,6 +1176,7 @@ function openGuardForm(id){
   $("guardFormTitle").textContent=g?"Guard Edit Karo":"Naya Guard Add Karo";
   $("gId").value=g?g.id:"";
   $("gName").value=g?g.name:"";
+  $("gRank").value=g?guardRank(g):"Guard";
   $("gCode").value=g?g.code:nextGuardCode();
   $("gMobile").value=g?(g.mobile||""):"";
   $("gJoining").value=g?(g.joining||""):todayISO();
@@ -1188,7 +1203,7 @@ function saveGuard(){
   var dup=state.guards.some(function(g){return g.id!==id && g.code.toLowerCase()===code.toLowerCase();});
   if(dup){ showError("guardError","Guard ID "+code+" pehle se kisi aur guard ki hai. Dusri ID do."); return; }
   var ageVal=parseInt($("gAge").value,10);
-  var data={name:name,code:code,mobile:$("gMobile").value.trim(),joining:$("gJoining").value,
+  var data={name:name,rank:$("gRank").value||"Guard",code:code,mobile:$("gMobile").value.trim(),joining:$("gJoining").value,
     age:isNaN(ageVal)?"":ageVal,availability:$("gAvailability").value,
     height:$("gHeight").value.trim(),weight:$("gWeight").value.trim(),
     shift:$("gShift").value,shirtSize:$("gShirt").value,
@@ -1225,12 +1240,13 @@ function openGuardDetail(id){
         '<td><button class="btn small" onclick="showSlip(\''+t.id+'\')">Slip</button></td></tr>';
     }).join("");
   $("detailTitle").textContent=g.name;
-  $("detailSub").innerHTML=esc(g.code)+(g.status==="active"?' · <span class="badge green">Active</span>':' · <span class="badge grey">Left</span>');
+  $("detailSub").innerHTML=esc(g.code)+' · '+rankBadge(g)+(g.status==="active"?' · <span class="badge green">Active</span>':' · <span class="badge grey">Left</span>');
   $("detailBody").innerHTML=
     '<div class="detail-grid">'+
-      detailItem("Mobile",g.mobile||"—")+detailItem("Joining Date",fmtDate(g.joining))+detailItem("Availability",g.availability||"—")+
-      detailItem("Age",g.age?g.age+" saal":"—")+detailItem("Height",g.height||"—")+detailItem("Weight",g.weight||"—")+
-      detailItem("Shift",g.shift||"—")+detailItem("Shirt Size",g.shirtSize||"—")+detailItem("Pant Size",g.pantSize||"—")+
+      detailItem("Rank",guardRank(g))+detailItem("Guard ID",g.code||"—")+detailItem("Mobile",g.mobile||"—")+
+      detailItem("Joining Date",fmtDate(g.joining))+detailItem("Age",g.age?g.age+" saal":"—")+detailItem("Availability",g.availability||"—")+
+      detailItem("Height",g.height||"—")+detailItem("Weight",g.weight||"—")+detailItem("Shift",g.shift||"—")+
+      detailItem("Shirt Size",g.shirtSize||"—")+detailItem("Pant Size",g.pantSize||"—")+detailItem("Uniform Paas Me",heldPieces(id)+" pcs")+
       detailItem("Address",g.address||"—","wide")+detailItem("Present Address",g.presentAddress||"—","wide")+
       detailItem("Previous Experience",g.prevExp||"—","wide")+
       (g.notes?detailItem("Note",g.notes,"wide"):"")+
@@ -1506,8 +1522,8 @@ function toCsv(rows){ return "﻿"+rows.map(function(r){return r.map(csvCell).jo
 function downloadCsv(kind){
   var rows, name;
   if(kind==="guards"){
-    rows=[["Guard ID","Naam","Mobile","Joining Date","Age","Height","Weight","Availability","Shift","Shirt Size","Pant Size","Address","Present Address","Previous Experience","Status","Uniform Paas Me (pcs)","Note"]];
-    state.guards.forEach(function(g){ rows.push([g.code,g.name,g.mobile||"",g.joining||"",g.age||"",g.height||"",g.weight||"",g.availability||"",g.shift||"",g.shirtSize||"",g.pantSize||"",g.address||"",g.presentAddress||"",g.prevExp||"",g.status,heldPieces(g.id),g.notes||""]); });
+    rows=[["Guard ID","Rank","Naam","Mobile","Joining Date","Age","Height","Weight","Availability","Shift","Shirt Size","Pant Size","Address","Present Address","Previous Experience","Status","Uniform Paas Me (pcs)","Note"]];
+    state.guards.forEach(function(g){ rows.push([g.code,guardRank(g),g.name,g.mobile||"",g.joining||"",g.age||"",g.height||"",g.weight||"",g.availability||"",g.shift||"",g.shirtSize||"",g.pantSize||"",g.address||"",g.presentAddress||"",g.prevExp||"",g.status,heldPieces(g.id),g.notes||""]); });
     name="Guard-List";
   }else if(kind==="stock"){
     rows=[["Item","Size","Stock Me (pcs)","Guards Ke Paas (pcs)","Low Alert Level"]];
