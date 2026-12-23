@@ -1,0 +1,1616 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Kapila Meal — Guard &amp; Uniform Management</title>
+<style>
+:root{
+  --ink:#1c2733; --ink2:#3d4c5c; --muted:#6b7a89;
+  --bg:#cfd6dd; --panel:#ffffff; --line:#aeb9c4; --line2:#d7dee5;
+  --navy:#1d3a56; --navy2:#16304a; --head:#e3e9ef; --head2:#d5dee7;
+  --green:#17663a; --green-bg:#e3f0e7; --red:#a4261c; --red-bg:#f7e6e3;
+  --amber:#8a5c00; --amber-bg:#f6ecd2; --blue:#1d4e7a; --blue-bg:#e2ecf5;
+  --brass:#8a5c00; --brass-soft:#e8c877;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI",Verdana,sans-serif;background:var(--bg);color:var(--ink);font-size:13px;line-height:1.4}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{margin:0}
+.mono{font-family:Consolas,"Courier New",monospace;font-variant-numeric:tabular-nums}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+::selection{background:#bcd2e8}
+:focus-visible{outline:1px dotted var(--navy);outline-offset:1px}
+
+/* ===== desktop app frame ===== */
+.app{display:flex;flex-direction:column;min-height:100vh}
+.titlebar{background:var(--navy2);color:#fff;display:flex;align-items:center;gap:14px;padding:9px 16px;border-bottom:2px solid #c9a227}
+.titlebar .co{font-size:17px;font-weight:700;letter-spacing:.01em;white-space:nowrap}
+.titlebar .sep{color:#7e97ad}
+.titlebar .mod{font-size:13px;color:#c7d5e2;white-space:nowrap}
+.titlebar .spacer{flex:1}
+.titlebar .date{font-size:12px;color:#c7d5e2;white-space:nowrap}
+.menubar{background:#e8edf2;border-bottom:1px solid var(--line);display:flex;align-items:stretch;padding:5px 10px 0;gap:2px;flex-wrap:wrap}
+.menubar button{background:none;border:1px solid transparent;border-bottom:0;color:var(--ink2);padding:7px 16px 8px;font-size:13px;font-weight:700;border-radius:3px 3px 0 0;min-height:34px}
+.menubar button:hover{background:#dbe4ed;color:var(--ink)}
+.menubar button.active{background:#fff;border-color:var(--line);color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
+.menubar .count{font-weight:400;color:var(--muted);font-size:12px}
+.menubar .count.low{color:var(--red);font-weight:700}
+.toolbar-bar{background:#f2f5f8;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:7px 12px;flex-wrap:wrap}
+.toolbar-bar .tb-label{font-size:12px;color:var(--muted);font-weight:700;margin-right:2px}
+.toolbar-bar .spacer{flex:1}
+.toolbar-bar .tb-note{font-size:12px;color:var(--muted)}
+.main{flex:1;width:100%;max-width:1280px;margin:0 auto;padding:14px 14px 52px}
+.statusbar{position:fixed;left:0;right:0;bottom:0;background:#e8edf2;border-top:1px solid var(--line);display:flex;font-size:12px;color:var(--ink2);z-index:40;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.statusbar span{padding:5px 14px;border-right:1px solid var(--line2);white-space:nowrap}
+.statusbar .grow{flex:1;border-right:0;text-align:right;color:var(--muted)}
+
+/* ===== page head ===== */
+.topbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+.topbar h1{font-size:16px;font-weight:700;color:var(--navy)}
+.topbar .sub{color:var(--muted);font-size:12px;margin-top:1px}
+.topbar .spacer{flex:1}
+
+/* ===== buttons / forms (classic desktop) ===== */
+.btn{display:inline-flex;align-items:center;gap:6px;justify-content:center;border:1px solid #8d9aa8;background:linear-gradient(#ffffff,#e6ebf0);color:var(--ink);font-weight:700;font-size:12.5px;padding:6px 14px;border-radius:2px;min-height:32px;text-decoration:none}
+.btn:hover{background:linear-gradient(#ffffff,#d7e2ee);border-color:#5f7488}
+.btn:active{background:#ccd9e6}
+.btn.primary,.btn.gold{background:linear-gradient(#2a5278,#1d3a56);border-color:#12283e;color:#fff}
+.btn.primary:hover,.btn.gold:hover{background:linear-gradient(#35638f,#23476a)}
+.btn.danger{background:linear-gradient(#ffffff,#f3e2df);border-color:#b98a84;color:var(--red)}
+.btn.danger:hover{background:#f7e6e3;border-color:var(--red)}
+.btn.small{padding:3px 10px;min-height:27px;font-size:12px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:12px;font-weight:700;color:var(--ink2)}
+.field .hint{font-weight:400;color:var(--muted)}
+input[type=text],input[type=tel],input[type=email],input[type=password],input[type=date],input[type=number],input[type=search],select,textarea{border:1px solid #93a3b2;border-radius:2px;padding:6px 8px;background:#fff;width:100%;outline:none;font-size:13px;min-height:32px}
+input::placeholder,textarea::placeholder{color:#93a3b2}
+input:focus,select:focus,textarea:focus{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);background:#fdfdf2}
+textarea{resize:vertical;min-height:56px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+.form-grid .full{grid-column:1/-1}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.toolbar .grow{flex:1;min-width:200px;max-width:440px}
+.toolbar select{width:auto;min-width:170px}
+.toolbar-count{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+.search-wrap{position:relative}
+.search-wrap svg{display:none}
+.search-wrap input{padding-left:8px}
+
+/* ===== panels & tables (register style) ===== */
+.view{display:none}
+.view.active{display:block}
+.panel{background:var(--panel);border:1px solid var(--line);margin-bottom:12px}
+.panel-head{display:flex;align-items:center;gap:10px;padding:7px 12px;background:var(--head);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.panel-head h2{font-size:13px;font-weight:700;color:var(--navy)}
+.panel-head .sub{color:var(--muted);font-size:12px;width:100%;margin-top:-4px}
+.panel-head .spacer{flex:1}
+.panel-body{padding:12px}
+.panel-body.flush{padding:0}
+.dash-grid{display:grid;grid-template-columns:400px minmax(0,1fr);gap:12px;align-items:start}
+.dash-grid>*{min-width:0}
+.panel{min-width:0}
+.table-wrap{max-width:100%}
+.dash-grid .panel{margin-bottom:12px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th{text-align:left;font-size:12px;font-weight:700;color:var(--navy);padding:7px 10px;background:var(--head2);border:1px solid #bcc8d3;white-space:nowrap}
+td{padding:7px 10px;border:1px solid var(--line2);vertical-align:middle;background:#fff}
+tbody tr:nth-child(even) td{background:#f5f8fb}
+tbody tr:hover td{background:#e9f1f9}
+tfoot td{background:var(--head);font-weight:700;border-color:#bcc8d3}
+td.num,th.num{text-align:right}
+.who{font-weight:700}
+.who-sub{font-size:11.5px;color:var(--muted)}
+.row-actions{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.row-actions .btn.small{font-weight:400}
+.chip-list{display:flex;gap:4px;flex-wrap:wrap}
+.chip{background:#eef2f6;border:1px solid var(--line2);padding:1px 7px;font-size:12px;white-space:nowrap}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 7px;border:1px solid;white-space:nowrap;line-height:1.5}
+.badge.green{background:var(--green-bg);color:var(--green);border-color:#a9cbb4}
+.badge.red{background:var(--red-bg);color:var(--red);border-color:#dfa9a3}
+.badge.amber{background:var(--amber-bg);color:var(--amber);border-color:#dec48d}
+.badge.blue{background:var(--blue-bg);color:var(--blue);border-color:#a9c3dc}
+.badge.grey{background:#eceff2;color:var(--ink2);border-color:#c3ccd4}
+.badge.gold{background:var(--amber-bg);color:var(--amber);border-color:#dec48d}
+.empty{padding:22px 16px;color:var(--muted);text-align:center;font-size:13px}
+.empty .big{font-size:13.5px;font-weight:700;color:var(--ink2);margin-bottom:3px}
+.empty .btn{margin-top:10px}
+.info-bar{background:#fdf6dd;border:1px solid #d9c27a;padding:9px 12px;margin-bottom:12px;font-size:12.5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.info-bar b{color:#6d5200}
+.alert-row{display:flex;gap:9px;padding:8px 2px;border-bottom:1px solid var(--line2);align-items:flex-start;font-size:12.5px}
+.alert-row:last-child{border-bottom:0}
+.alert-dot{width:8px;height:8px;margin-top:5px;flex:0 0 8px}
+.alert-row .when{color:var(--muted);font-size:11.5px;margin-top:1px}
+.plain-note{padding:10px 2px;color:var(--muted);font-size:12.5px}
+
+/* ===== modal = windows dialog ===== */
+.overlay{position:fixed;inset:0;background:rgba(20,34,48,.5);display:none;align-items:flex-start;justify-content:center;padding:34px 14px;z-index:60;overflow-y:auto}
+.overlay.open{display:flex}
+.modal{background:#f2f5f8;border:1px solid #5f7488;width:100%;max-width:620px;box-shadow:4px 4px 0 rgba(20,34,48,.35)}
+.modal.wide{max-width:760px}
+.modal-head{display:flex;align-items:center;gap:12px;padding:8px 14px;background:var(--navy);color:#fff}
+.modal-head h2{font-size:13.5px;font-weight:700}
+.modal-head .sub{color:#b9cbdc;font-size:11.5px;margin-top:1px}
+.modal-head .x{margin-left:auto;border:1px solid #7e97ad;background:#274a6b;color:#fff;width:30px;height:26px;min-height:26px;font-size:12px;line-height:1;flex:0 0 30px}
+.modal-head .x:hover{background:#a4261c;border-color:#a4261c}
+.modal-body{padding:16px;background:#f7f9fb}
+.modal-foot{display:flex;gap:8px;justify-content:flex-end;padding:11px 14px;background:#e8edf2;border-top:1px solid var(--line);flex-wrap:wrap}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid #93a3b2}
+.seg label{padding:8px 6px;text-align:center;font-weight:700;font-size:12.5px;cursor:pointer;color:var(--ink2);min-height:36px;display:flex;align-items:center;justify-content:center;background:#fff;border-right:1px solid var(--line2)}
+.seg label:last-child{border-right:0}
+.seg label:hover{background:#e9f1f9}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--navy);color:#fff}
+.seg label:has(input:focus-visible){box-shadow:inset 0 0 0 2px #c9a227}
+.txn-row{display:grid;grid-template-columns:1.5fr 1fr .65fr 32px;gap:8px;margin-bottom:8px;align-items:start}
+.txn-row .avail{font-size:11.5px;color:var(--muted);margin-top:3px}
+.txn-row .avail.bad{color:var(--red);font-weight:700}
+.remove-row{border:1px solid #93a3b2;background:linear-gradient(#fff,#e6ebf0);height:32px;min-height:32px;font-size:12px;color:var(--ink2)}
+.remove-row:hover{color:var(--red);border-color:var(--red)}
+.form-error{display:none;background:var(--red-bg);color:var(--red);border:1px solid #dfa9a3;padding:9px 12px;font-weight:700;font-size:12.5px;margin-bottom:12px}
+.form-error.show{display:block}
+.detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line2);margin-bottom:6px;background:#fff}
+.detail-grid>div{padding:8px 12px;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.detail-grid .k{color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.detail-grid .v{font-weight:700;margin-top:1px}
+.mini-table th{background:var(--head)}
+.section-label{font-weight:700;font-size:13px;color:var(--navy);margin:16px 0 7px}
+
+/* ===== slip ===== */
+.slip{border:1px solid #8d9aa8;padding:22px 24px;background:#fff}
+.slip-head{text-align:center;border-bottom:3px double var(--ink);padding-bottom:11px;margin-bottom:14px}
+.slip-head .co{font-size:20px;font-weight:700}
+.slip-head .tt{color:var(--muted);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-top:3px}
+.slip-meta{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12.5px;margin-bottom:12px;line-height:1.65}
+.sign-row{display:flex;justify-content:space-between;gap:36px;margin-top:38px;font-size:12px;color:var(--ink2)}
+.sign-row div{flex:1;border-top:1px solid #8d9aa8;padding-top:6px;text-align:center}
+#printArea{display:none}
+
+/* ===== toast / mobile nav ===== */
+.toast{position:fixed;left:50%;bottom:calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);background:var(--navy2);border:1px solid #c9a227;color:#fff;font-weight:700;font-size:12.5px;padding:10px 18px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:90;max-width:min(92vw,520px);text-align:center}
+.toast.show{opacity:1}
+.bottom-nav{display:none}
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.settings-grid .panel{margin-bottom:0}
+.file-label{display:inline-flex}
+.file-label input{display:none}
+
+/* ===== login screen (desktop window style) ===== */
+#loginScreen{position:fixed;inset:0;background:var(--bg);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+#loginScreen.hidden{display:none}
+.login-window{background:#f2f5f8;border:1px solid #5f7488;width:100%;max-width:430px;box-shadow:5px 5px 0 rgba(20,34,48,.35)}
+.login-head{background:var(--navy2);color:#fff;padding:12px 16px;border-bottom:2px solid #c9a227}
+.login-head .co{font-size:17px;font-weight:700}
+.login-head .mod{font-size:12px;color:#c7d5e2;margin-top:1px}
+.login-body{padding:18px 20px 6px;background:#f7f9fb}
+.login-body h1{font-size:15px;color:var(--navy);margin-bottom:2px}
+.login-body .sub{color:var(--muted);font-size:12px;margin-bottom:14px}
+.login-body .field{margin-bottom:12px}
+.login-body input{min-height:36px;font-size:14px}
+.login-btn{width:100%;min-height:38px;font-size:14px;margin:2px 0 12px}
+.login-links{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;padding-bottom:14px}
+.login-links a{font-weight:700}
+.login-foot{background:#e8edf2;border-top:1px solid var(--line);padding:9px 16px;font-size:12px;color:var(--ink2)}
+.form-ok{display:none;background:var(--green-bg);color:var(--green);border:1px solid #a9cbb4;padding:9px 12px;font-weight:700;font-size:12.5px;margin-bottom:12px}
+.form-ok.show{display:block}
+#loginLoading{padding:26px 20px;text-align:center;color:var(--ink2);font-weight:700;background:#f7f9fb}
+.sync-chip{font-size:11.5px;font-weight:700;color:#b9cbdc;white-space:nowrap}
+.sync-chip.ok{color:#9fd8ae}.sync-chip.busy{color:#e8c877}.sync-chip.err{color:#f0a49c}
+#syncStatus{font-weight:700}
+@media (max-width:820px){ .sync-chip{font-size:10.5px} .titlebar .date{display:none} }
+
+@media (max-width:980px){
+  .dash-grid{grid-template-columns:1fr}
+  .grid-2{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+  .titlebar{padding:8px 12px;gap:8px}
+  .titlebar .co{font-size:15px}
+  .titlebar .mod{display:none}
+  .titlebar .sep{display:none}
+  .titlebar .date{font-size:11px}
+  .menubar{display:none}
+  .statusbar{display:none}
+  .toolbar-bar{padding:7px 10px}
+  .toolbar-bar .tb-note{display:none}
+  .toolbar-bar .tb-label{display:none}
+  .dash-grid{grid-template-columns:minmax(0,1fr)}
+  #dashItems table{font-size:12px}
+  #dashItems th,#dashItems td{padding:6px 5px;white-space:normal}
+  #dashItems th:first-child,#dashItems td:first-child{display:none}
+  #dashItems .who-sub{display:none}
+  #dashItems .badge{font-size:10.5px;padding:1px 4px}
+  #dashStats td{padding:7px 10px}
+  .toolbar-bar .btn{flex:1;min-width:calc(50% - 6px)}
+  .main{padding:12px 10px calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .settings-grid{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .detail-grid{grid-template-columns:1fr 1fr}
+  .seg{grid-template-columns:repeat(2,1fr)}
+  .seg label{border-bottom:1px solid var(--line2)}
+  .txn-row{grid-template-columns:1.4fr 1fr 58px 30px}
+  .toolbar .grow{max-width:none}
+  .toolbar-count{margin-left:0}
+  .bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;background:var(--navy2);border-top:2px solid #c9a227;z-index:50;padding:4px 4px calc(4px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .bottom-nav button{background:none;border:0;color:#a9bfd2;font-size:10.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;min-height:50px}
+  .bottom-nav button svg{width:19px;height:19px}
+  .bottom-nav button.active{color:#fff;background:#274a6b;box-shadow:inset 0 2px 0 #c9a227}
+  table.responsive thead{display:none}
+  table.responsive,table.responsive tbody,table.responsive tr,table.responsive td{display:block;width:100%}
+  table.responsive tr{border-bottom:2px solid var(--line);padding:6px 0}
+  table.responsive tr:last-child{border-bottom:0}
+  table.responsive td{border:0;padding:4px 12px;display:flex;justify-content:space-between;gap:16px;align-items:center;background:#fff !important}
+  table.responsive td::before{content:attr(data-label);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);flex:0 0 auto}
+  table.responsive td:first-child::before{display:none}
+  .overlay{padding:12px 8px}
+  .modal-body{padding:14px 12px}
+  .modal-foot .btn{flex:1}
+  .slip{padding:16px 14px}
+  .toast{bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+@media print{
+  body{background:#fff}
+  .app,.bottom-nav,.overlay,.toast{display:none !important}
+  #printArea{display:block;padding:10px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN (Firebase) ============ -->
+<div id="loginScreen">
+  <div class="login-window">
+    <div class="login-head">
+      <div class="co">Kapila Meal</div>
+      <div class="mod">Guard &amp; Uniform Management</div>
+    </div>
+    <div id="loginLoading">Software khul raha hai&hellip;</div>
+    <form class="login-body" id="loginForm" style="display:none" onsubmit="return doAuthSubmit(event)">
+      <h1 id="loginTitle">Login Karo</h1>
+      <div class="sub" id="loginSub">Apna email aur password daalo. Data cloud me save hoga &mdash; PC aur mobile dono par wahi data dikhega.</div>
+      <div class="form-error" id="loginError"></div>
+      <div class="form-ok" id="loginOk"></div>
+      <div class="field">
+        <label for="loginEmail">Email</label>
+        <input type="email" id="loginEmail" placeholder="aapka@email.com" autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" placeholder="Password daalo" autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn primary login-btn" id="loginBtn">Login Karo</button>
+      <div class="login-links">
+        <a href="#" id="authToggle" onclick="toggleAuthMode();return false;">Naya account banao</a>
+        <a href="#" id="forgotLink" onclick="forgotPassword();return false;">Password bhool gaye?</a>
+      </div>
+    </form>
+    <div class="login-foot">Pehli baar hai to <b>Naya account banao</b> par click karke email/password set kar lo. Phir wahi email/password PC aur mobile dono par use karna &mdash; data apne aap sync rahega.</div>
+  </div>
+</div>
+
+<div class="app">
+  <header class="titlebar">
+    <span class="co" data-company>Kapila Meal</span>
+    <span class="sep">|</span>
+    <span class="mod">Guard &amp; Uniform Management</span>
+    <span class="spacer"></span>
+    <span class="sync-chip" id="syncChip"></span>
+    <span class="date" id="todayChip"></span>
+  </header>
+  <nav class="menubar" id="sideNav">
+    <button data-view="dashboard" class="active">Dashboard</button>
+    <button data-view="guards">Guard Master <span class="count" id="navGuardCount">(0)</span></button>
+    <button data-view="stock">Stock Register <span class="count low" id="navLowCount" style="display:none"></span></button>
+    <button data-view="txns">Issue / Return Register</button>
+    <button data-view="settings">Settings &amp; Backup</button>
+  </nav>
+  <div class="toolbar-bar">
+    <span class="tb-label">Entry:</span>
+    <button class="btn" onclick="openGuardForm()">New Guard (F2)</button>
+    <button class="btn primary" onclick="openTxnForm('issue')">Uniform Issue (F3)</button>
+    <button class="btn" onclick="openTxnForm('return')">Uniform Return</button>
+    <button class="btn" onclick="openStockForm()">Stock Add (F4)</button>
+    <span class="spacer"></span>
+    <span class="tb-note" id="syncStatus"></span>
+    <span class="tb-note" id="userEmail"></span>
+    <button class="btn small" id="logoutBtn" onclick="doLogout()" style="display:none">Logout</button>
+  </div>
+  <main class="main">
+
+
+    <!-- ============ DASHBOARD ============ -->
+    <section class="view active" id="view-dashboard">
+      <div class="topbar">
+        <div>
+          <h1>Dashboard</h1>
+          <div class="sub">Guard strength, uniform stock aur pending kaam ka summary</div>
+        </div>
+      </div>
+
+      <div id="onboard"></div>
+
+      <div class="dash-grid">
+        <div>
+          <div class="panel">
+            <div class="panel-head"><h2>Summary</h2></div>
+            <div id="dashStats"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h2>Pending / Alerts</h2></div>
+            <div class="panel-body" id="dashAlerts" style="padding-top:4px;padding-bottom:4px"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Uniform Stock &mdash; Item-wise</h2>
+            <div class="spacer"></div>
+            <button class="btn small" onclick="showView('stock')">Size-wise Stock Register</button>
+          </div>
+          <div id="dashItems"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Recent Entries &mdash; Issue / Return Register</h2>
+          <div class="spacer"></div>
+          <button class="btn small" onclick="showView('txns')">Poora Register</button>
+        </div>
+        <div id="dashRecent"></div>
+      </div>
+    </section>
+
+    <!-- ============ GUARDS ============ -->
+    <section class="view" id="view-guards">
+      <div class="topbar">
+        <div>
+          <h1>Guard Master</h1>
+          <div class="sub">Sab guards ka record — naam, mobile, duty post, size aur status</div>
+        </div>
+        <div class="spacer"></div>
+        <button class="btn primary" onclick="openGuardForm()">New Guard (F2)</button>
+      </div>
+      <div class="panel">
+        <div class="panel-body" style="padding-top:12px">
+          <div class="toolbar">
+            <div class="grow search-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+              <input type="search" id="guardSearch" placeholder="Naam, guard ID, mobile ya post se dhundho…" oninput="renderGuards()">
+            </div>
+            <select id="guardFilter" onchange="renderGuards()" aria-label="Status filter">
+              <option value="all">Sab Guards</option>
+              <option value="active">Sirf Active</option>
+              <option value="left">Chhod Chuke (Left)</option>
+              <option value="pending">Uniform Pending Return</option>
+            </select>
+            <span class="toolbar-count" id="guardCount"></span>
+          </div>
+          <div id="guardTable"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STOCK ============ -->
+    <section class="view" id="view-stock">
+      <div class="topbar">
+        <div>
+          <h1>Stock Register</h1>
+          <div class="sub">Shirt, pant, seeti, dori, topi, badge, belt, star — size ke hisab se stock</div>
+        </div>
+        <div class="spacer"></div>
+        <button class="btn primary" onclick="openStockForm()">Stock Add (F4)</button>
+      </div>
+      <div class="panel">
+        <div class="panel-body" style="padding-top:12px">
+          <div class="toolbar">
+            <div class="grow search-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+              <input type="search" id="stockSearch" placeholder="Item ya size dhundho… jaise Shirt 40" oninput="renderStock()">
+            </div>
+            <select id="stockFilter" onchange="renderStock()" aria-label="Item filter"></select>
+            <span class="toolbar-count" id="stockCount"></span>
+          </div>
+          <div id="stockTable"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRANSACTIONS ============ -->
+    <section class="view" id="view-txns">
+      <div class="topbar">
+        <div>
+          <h1>Issue / Return Register</h1>
+          <div class="sub">Kis guard ko kab, kya diya — return, lost aur damage ka bhi record</div>
+        </div>
+        <div class="spacer"></div>
+        <button class="btn gold" onclick="openTxnForm('issue')">New Entry (F3)</button>
+      </div>
+      <div class="panel">
+        <div class="panel-body" style="padding-top:12px">
+          <div class="toolbar">
+            <div class="grow search-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+              <input type="search" id="txnSearch" placeholder="Guard naam, slip no. ya item dhundho…" oninput="renderTxns()">
+            </div>
+            <select id="txnFilter" onchange="renderTxns()" aria-label="Entry type filter">
+              <option value="all">Sab Entries</option>
+              <option value="issue">Issue</option>
+              <option value="return">Return</option>
+              <option value="lost">Lost (Kho Gaya)</option>
+              <option value="damage">Damage (Kharab)</option>
+            </select>
+            <span class="toolbar-count" id="txnCount"></span>
+          </div>
+          <div id="txnTable"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SETTINGS ============ -->
+    <section class="view" id="view-settings">
+      <div class="topbar">
+        <div>
+          <h1>Settings &amp; Backup</h1>
+          <div class="sub">Company naam, Excel/CSV report aur data backup</div>
+        </div>
+      </div>
+      <div class="settings-grid">
+        <div class="panel">
+          <div class="panel-head"><h2>Cloud Account (Firebase)</h2><div class="sub">Data cloud me save hota hai &mdash; PC aur mobile par wahi data dikhta hai.</div></div>
+          <div class="panel-body">
+            <p style="margin:0 0 6px">Login email: <b id="settingsEmail">&mdash;</b></p>
+            <p style="margin:0 0 14px;color:var(--ink2)" id="settingsSync"></p>
+            <button class="btn" onclick="doLogout()">Logout Karo</button>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Company</h2></div>
+          <div class="panel-body">
+            <div class="field" style="margin-bottom:14px">
+              <label for="companyInput">Company ka naam <span class="hint">(slip aur screen par yahi dikhega)</span></label>
+              <input type="text" id="companyInput" value="Kapila Meal">
+            </div>
+            <button class="btn primary" onclick="saveCompany()">Naam Save Karo</button>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Backup &amp; Restore</h2><div class="sub">Data cloud me save hota hai, phir bhi hafte me ek baar backup file download karke safe jagah rakh lo.</div></div>
+          <div class="panel-body" style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn gold" onclick="downloadBackup()">Backup Download Karo</button>
+            <label class="btn file-label">Backup Restore Karo<input type="file" accept=".json,application/json" onchange="restoreBackup(this)"></label>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Excel / CSV Report</h2><div class="sub">File Excel me khul jayegi.</div></div>
+          <div class="panel-body" style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn" onclick="downloadCsv('guards')">Guard List CSV</button>
+            <button class="btn" onclick="downloadCsv('stock')">Stock CSV</button>
+            <button class="btn" onclick="downloadCsv('txns')">Issue/Return CSV</button>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Data Saaf Karo</h2><div class="sub">Saara guard, stock aur register data delete ho jayega. Pehle backup le lo.</div></div>
+          <div class="panel-body">
+            <button class="btn danger" onclick="confirmReset()">Saara Data Delete Karo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+<footer class="statusbar" id="statusBar"></footer>
+</div>
+
+<!-- Mobile bottom nav -->
+<nav class="bottom-nav" id="bottomNav">
+  <button data-view="dashboard" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.5" y="3.5" width="7" height="9" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="5.5" rx="1.5"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.5"/><rect x="3.5" y="15" width="7" height="5.5" rx="1.5"/></svg>Dashboard</button>
+  <button data-view="guards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8" r="3.4"/><path d="M3 20c.7-3.3 3-5 6-5s5.3 1.7 6 5"/><path d="M15.5 5.2a3.4 3.4 0 0 1 0 5.9M17.8 15.4c1.8.7 2.9 2.2 3.2 4.6"/></svg>Guards</button>
+  <button data-view="stock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3.5 7.5L12 3.5l8.5 4v9L12 20.5l-8.5-4v-9z"/><path d="M3.5 7.5L12 11.5l8.5-4M12 11.5v9"/></svg>Stock</button>
+  <button data-view="txns"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13M13.5 3.5L17 7l-3.5 3.5M20 17H7M10.5 13.5L7 17l3.5 3.5"/></svg>Issue/Return</button>
+  <button data-view="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>Settings</button>
+</nav>
+
+<!-- ============ GUARD FORM ============ -->
+<div class="overlay" id="guardOverlay" role="dialog" aria-modal="true" aria-labelledby="guardFormTitle">
+  <div class="modal wide">
+    <div class="modal-head">
+      <div><h2 id="guardFormTitle">Naya Guard Add Karo</h2><div class="sub">Naam zaroori hai, baaki details baad me bhi bhar sakte ho.</div></div>
+      <button class="x" onclick="closeOverlay('guardOverlay')" aria-label="Band karo">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-error" id="guardError"></div>
+      <input type="hidden" id="gId">
+      <div class="form-grid">
+        <div class="field"><label for="gName">Guard ka naam *</label><input type="text" id="gName" placeholder="Jaise: Ramesh Kumar" autocomplete="off"></div>
+        <div class="field"><label for="gCode">Guard ID</label><input type="text" id="gCode" placeholder="G-001" autocomplete="off"></div>
+        <div class="field"><label for="gMobile">Mobile number</label><input type="tel" id="gMobile" placeholder="10 digit mobile" autocomplete="off"></div>
+        <div class="field"><label for="gJoining">Joining date</label><input type="date" id="gJoining"></div>
+        <div class="field"><label for="gPost">Duty post / location</label><input type="text" id="gPost" placeholder="Jaise: Main Gate, Factory, Office" autocomplete="off"></div>
+        <div class="field"><label for="gShift">Shift</label>
+          <select id="gShift"><option value="">— Select karo —</option><option>Day Shift</option><option>Night Shift</option><option>Rotating</option></select>
+        </div>
+        <div class="field"><label for="gShirt">Shirt size</label><select id="gShirt"></select></div>
+        <div class="field"><label for="gPant">Pant size</label><select id="gPant"></select></div>
+        <div class="field"><label for="gStatus">Status</label>
+          <select id="gStatus"><option value="active">Active (kaam par hai)</option><option value="left">Left (chhod diya)</option></select>
+        </div>
+        <div class="field"><label for="gNotes">Note</label><input type="text" id="gNotes" placeholder="Koi khaas baat…" autocomplete="off"></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeOverlay('guardOverlay')">Cancel</button>
+      <button class="btn primary" onclick="saveGuard()">Guard Save Karo</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ STOCK FORM ============ -->
+<div class="overlay" id="stockOverlay" role="dialog" aria-modal="true" aria-labelledby="stockFormTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div><h2 id="stockFormTitle">Stock Add Karo</h2><div class="sub" id="stockFormSub">Naya stock aaya hai to yahan add karo. Wahi item-size pehle se hai to quantity jud jayegi.</div></div>
+      <button class="x" onclick="closeOverlay('stockOverlay')" aria-label="Band karo">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-error" id="stockError"></div>
+      <input type="hidden" id="sId">
+      <div class="form-grid">
+        <div class="field"><label for="sItem">Uniform item</label><select id="sItem" onchange="fillSizeOptions('sItem','sSize')"></select></div>
+        <div class="field"><label for="sSize">Size</label><select id="sSize"></select></div>
+        <div class="field"><label for="sQty" id="sQtyLabel">Kitni quantity add karni hai?</label><input type="number" id="sQty" min="0" step="1" value="10"></div>
+        <div class="field"><label for="sLow">Low-stock alert <span class="hint">(isse kam ho to warning)</span></label><input type="number" id="sLow" min="0" step="1" value="5"></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeOverlay('stockOverlay')">Cancel</button>
+      <button class="btn primary" onclick="saveStock()">Stock Save Karo</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TXN FORM ============ -->
+<div class="overlay" id="txnOverlay" role="dialog" aria-modal="true" aria-labelledby="txnFormTitle">
+  <div class="modal wide">
+    <div class="modal-head">
+      <div><h2 id="txnFormTitle">Uniform Issue Karo</h2><div class="sub" id="txnFormSub">Guard select karo, phir ek-ek karke saare items add karo.</div></div>
+      <button class="x" onclick="closeOverlay('txnOverlay')" aria-label="Band karo">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-error" id="txnError"></div>
+      <div class="field" style="margin-bottom:14px">
+        <label>Entry type</label>
+        <div class="seg" id="txnTypeSeg">
+          <label><input type="radio" name="txnType" value="issue" onchange="onTxnTypeChange()">Issue (Diya)</label>
+          <label><input type="radio" name="txnType" value="return" onchange="onTxnTypeChange()">Return (Wapas)</label>
+          <label><input type="radio" name="txnType" value="lost" onchange="onTxnTypeChange()">Lost (Khoya)</label>
+          <label><input type="radio" name="txnType" value="damage" onchange="onTxnTypeChange()">Damage</label>
+        </div>
+      </div>
+      <div class="form-grid" style="margin-bottom:14px">
+        <div class="field"><label for="tGuard">Guard *</label><select id="tGuard" onchange="refreshTxnHints()"></select></div>
+        <div class="field"><label for="tDate">Date</label><input type="date" id="tDate"></div>
+      </div>
+      <div class="field" style="margin-bottom:8px"><label>Items</label></div>
+      <div id="txnRows"></div>
+      <button class="btn small" onclick="addTxnRow()" style="margin-bottom:14px">+ Ek Aur Item Add Karo</button>
+      <div class="field"><label for="tNote">Note <span class="hint">(jaise: naya joining set, purani shirt ke badle, charge liya ₹200…)</span></label>
+      <input type="text" id="tNote" placeholder="Note likho (optional)" autocomplete="off"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeOverlay('txnOverlay')">Cancel</button>
+      <button class="btn gold" id="txnSaveBtn" onclick="saveTxn()">Save Karo &amp; Slip Banao</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ GUARD DETAIL ============ -->
+<div class="overlay" id="detailOverlay" role="dialog" aria-modal="true">
+  <div class="modal wide">
+    <div class="modal-head">
+      <div><h2 id="detailTitle">Guard</h2><div class="sub" id="detailSub"></div></div>
+      <button class="x" onclick="closeOverlay('detailOverlay')" aria-label="Band karo">✕</button>
+    </div>
+    <div class="modal-body" id="detailBody"></div>
+    <div class="modal-foot" id="detailFoot"></div>
+  </div>
+</div>
+
+<!-- ============ SLIP ============ -->
+<div class="overlay" id="slipOverlay" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-head">
+      <div><h2>Uniform Slip</h2><div class="sub">Print karne ke liye keyboard par Ctrl + P dabao, ya slip download kar lo.</div></div>
+      <button class="x" onclick="closeOverlay('slipOverlay')" aria-label="Band karo">✕</button>
+    </div>
+    <div class="modal-body"><div class="slip" id="slipBody"></div></div>
+    <div class="modal-foot">
+      <button class="btn" onclick="downloadSlip()">Slip Download Karo</button>
+      <button class="btn primary" onclick="closeOverlay('slipOverlay')">Ho Gaya</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CONFIRM ============ -->
+<div class="overlay" id="confirmOverlay" role="dialog" aria-modal="true">
+  <div class="modal" style="max-width:460px">
+    <div class="modal-head"><div><h2 id="confirmTitle">Pakka?</h2><div class="sub" id="confirmText"></div></div></div>
+    <div class="modal-foot" style="padding-top:20px">
+      <button class="btn" onclick="closeOverlay('confirmOverlay')">Nahi, Cancel</button>
+      <button class="btn danger" id="confirmYes">Haan, Kar Do</button>
+    </div>
+  </div>
+</div>
+
+<div id="printArea"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+"use strict";
+/* ================= data ================= */
+var ITEMS = [
+  {key:"shirt", name:"Shirt",  hindi:"Shirt",        sizes:["36","38","40","42","44","46","48"]},
+  {key:"pant",  name:"Pant",   hindi:"Pant",         sizes:["28","30","32","34","36","38","40","42"]},
+  {key:"seeti", name:"Seeti",  hindi:"Whistle",      sizes:["Free Size"]},
+  {key:"dori",  name:"Dori",   hindi:"Cord / Lanyard",sizes:["Free Size"]},
+  {key:"topi",  name:"Topi",   hindi:"Cap",          sizes:["Free Size","S","M","L","XL"]},
+  {key:"badge", name:"Badge",  hindi:"Baich",        sizes:["Free Size"]},
+  {key:"belt",  name:"Belt",   hindi:"Belt",         sizes:["Free Size","32","34","36","38","40","42","44"]},
+  {key:"star",  name:"Star",   hindi:"Star",         sizes:["1 Star","2 Star","3 Star","Free Size"]}
+];
+var ITEM_ICONS = {
+  shirt:'<path d="M8.5 4L3.5 6.8l1.8 3.7L7.5 9.4V20h9V9.4l2.2 1.1 1.8-3.7L15.5 4a3.6 3.6 0 0 1-7 0z"/><path d="M12 7.5V20"/>',
+  pant:'<path d="M7 3.5h10l.9 17h-5L12 10l-.9 10.5h-5L7 3.5z"/><path d="M7.2 7h9.6"/>',
+  seeti:'<path d="M13.5 10.5L20 7.5v4.5h-5.2"/><circle cx="9" cy="14.5" r="5"/><circle cx="9" cy="14.5" r="1.3" fill="currentColor" stroke="none"/>',
+  dori:'<path d="M6.5 3l5.5 10.5L17.5 3"/><rect x="9.8" y="14.5" width="4.4" height="6.5" rx="1"/><path d="M12 17.2v1.6"/>',
+  topi:'<path d="M5 15.5v-1.8a7 7 0 0 1 14 0v1.8"/><path d="M3 18.2c6-1.9 12-1.9 18 0"/><path d="M12 6.7v8.8"/>',
+  badge:'<circle cx="12" cy="9.5" r="5.2"/><path d="M12 6.8l.9 1.8 2 .3-1.45 1.4.35 2L12 11.4l-1.8.9.35-2L9.1 8.9l2-.3L12 6.8z" fill="currentColor" stroke="none"/><path d="M8.8 13.8L7 20.5l5-2.7 5 2.7-1.8-6.7"/>',
+  belt:'<rect x="3" y="9" width="18" height="6" rx="1"/><rect x="10" y="10.4" width="4" height="3.2" rx=".6"/><path d="M6.5 12h.01M17.5 12h.01" stroke-width="2.4"/>',
+  star:'<path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8L12 3.6z"/>'
+};
+function itemIcon(key){
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ITEM_ICONS[key]||"")+'</svg>';
+}
+function initials(name){
+  var parts=String(name||"?").trim().split(/\s+/);
+  return ((parts[0]||"").charAt(0)+(parts.length>1?parts[parts.length-1].charAt(0):"")).toUpperCase()||"?";
+}
+var TYPE_LABEL = {issue:"Issue", "return":"Return", lost:"Lost", damage:"Damage"};
+var TYPE_BADGE = {issue:"blue", "return":"green", lost:"red", damage:"amber"};
+var STORE_KEY = "kapilaMealGuardUniformV1";
+
+function defaultState(){ return {company:"Kapila Meal", guards:[], stock:[], txns:[], seq:0}; }
+var state = load();
+function load(){
+  try{
+    var raw = localStorage.getItem(STORE_KEY);
+    if(raw){ var s = JSON.parse(raw); if(s && Array.isArray(s.guards)) return s; }
+  }catch(e){}
+  return defaultState();
+}
+var syncMsg = "Cloud sync shuru ho raha hai\u2026";
+function save(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+  if(typeof scheduleCloudSave==="function") scheduleCloudSave();
+}
+
+/* ================= helpers ================= */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+function todayISO(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function fmtDate(iso){
+  if(!iso) return "—";
+  var p = iso.split("-"); if(p.length!==3) return iso;
+  var months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  return parseInt(p[2],10)+" "+months[parseInt(p[1],10)-1]+" "+p[0];
+}
+function itemMeta(key){ for(var i=0;i<ITEMS.length;i++) if(ITEMS[i].key===key) return ITEMS[i]; return ITEMS[0]; }
+function guardById(id){ for(var i=0;i<state.guards.length;i++) if(state.guards[i].id===id) return state.guards[i]; return null; }
+function stockEntry(item,size){ for(var i=0;i<state.stock.length;i++) if(state.stock[i].item===item && state.stock[i].size===size) return state.stock[i]; return null; }
+function available(item,size){ var e=stockEntry(item,size); return e?e.qty:0; }
+
+/* guard ke paas abhi kya-kya hai: key "item|size" -> qty */
+function heldMap(guardId){
+  var m={};
+  state.txns.forEach(function(t){
+    if(t.guardId!==guardId) return;
+    var sign = t.type==="issue" ? 1 : -1;
+    t.items.forEach(function(it){
+      var k=it.item+"|"+it.size;
+      m[k]=(m[k]||0)+sign*it.qty;
+    });
+  });
+  Object.keys(m).forEach(function(k){ if(m[k]<=0) delete m[k]; });
+  return m;
+}
+function heldPieces(guardId){ var m=heldMap(guardId),n=0; Object.keys(m).forEach(function(k){n+=m[k];}); return n; }
+function heldForItemSize(item,size){
+  var n=0;
+  state.txns.forEach(function(t){
+    var sign = t.type==="issue" ? 1 : -1;
+    t.items.forEach(function(it){ if(it.item===item && it.size===size) n+=sign*it.qty; });
+  });
+  return Math.max(0,n);
+}
+function itemTotals(key){
+  var avail=0, held=0, low=false;
+  state.stock.forEach(function(e){ if(e.item===key){ avail+=e.qty; if(e.qty<=e.low) low=true; } });
+  state.guards.forEach(function(g){ var m=heldMap(g.id); Object.keys(m).forEach(function(k){ if(k.split("|")[0]===key) held+=m[k]; }); });
+  return {avail:avail, held:held, low:low};
+}
+var toastTimer=null;
+function toast(msg){
+  var t=$("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove("show");},3400);
+}
+function downloadFile(name, content, type){
+  var blob=new Blob([content],{type:type||"text/plain;charset=utf-8"});
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+}
+function confirmAction(title,text,fn){
+  $("confirmTitle").textContent=title; $("confirmText").textContent=text;
+  $("confirmYes").onclick=function(){ closeOverlay("confirmOverlay"); fn(); };
+  openOverlay("confirmOverlay");
+}
+function openOverlay(id){ $(id).classList.add("open"); }
+function closeOverlay(id){ $(id).classList.remove("open"); }
+document.querySelectorAll(".overlay").forEach(function(o){
+  o.addEventListener("click",function(e){ if(e.target===o) o.classList.remove("open"); });
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape") document.querySelectorAll(".overlay.open").forEach(function(o){o.classList.remove("open");});
+  if(document.querySelector(".overlay.open")) return;
+  if(e.key==="F2"){ e.preventDefault(); openGuardForm(); }
+  else if(e.key==="F3"){ e.preventDefault(); openTxnForm("issue"); }
+  else if(e.key==="F4"){ e.preventDefault(); openStockForm(); }
+});
+
+/* ================= navigation ================= */
+function showView(name){
+  document.querySelectorAll(".view").forEach(function(v){ v.classList.toggle("active", v.id==="view-"+name); });
+  document.querySelectorAll("#sideNav button,#bottomNav button").forEach(function(b){ b.classList.toggle("active", b.dataset.view===name); });
+  window.scrollTo({top:0});
+}
+document.querySelectorAll("#sideNav button,#bottomNav button").forEach(function(b){
+  b.addEventListener("click",function(){ showView(b.dataset.view); });
+});
+
+/* ================= render: dashboard ================= */
+function renderDashboard(){
+  var active=state.guards.filter(function(g){return g.status==="active";}).length;
+  var left=state.guards.length-active;
+  var heldTotal=0, pendingGuards=[];
+  state.guards.forEach(function(g){
+    var n=heldPieces(g.id); heldTotal+=n;
+    if(g.status==="left" && n>0) pendingGuards.push({g:g,n:n});
+  });
+  var lowEntries=state.stock.filter(function(e){return e.qty<=e.low;});
+  var noUniform=state.guards.filter(function(g){return g.status==="active" && heldPieces(g.id)===0;});
+
+  $("navGuardCount").textContent="("+state.guards.length+")";
+  var lowChip=$("navLowCount");
+  lowChip.style.display=lowEntries.length?"":"none"; lowChip.textContent="("+lowEntries.length+" low)";
+
+  if(state.guards.length===0 && state.stock.length===0){
+    $("onboard").innerHTML =
+      '<div class="info-bar"><b>Shuruaat:</b><span>1. Stock Add (F4) se store ka uniform daalo &nbsp;&rarr;&nbsp; 2. New Guard (F2) se guard banao &nbsp;&rarr;&nbsp; 3. Uniform Issue (F3) se set issue karo. Isi order me hisaab pehle din se saaf rahega.</span></div>';
+  } else $("onboard").innerHTML="";
+
+  var sumRow=function(label,value,note,bad){
+    return '<tr><td>'+label+(note?'<div class="who-sub">'+note+'</div>':'')+'</td><td class="num"><b class="mono"'+(bad?' style="color:var(--red)"':'')+'>'+value+'</b></td></tr>';
+  };
+  $("dashStats").innerHTML='<table><tbody>'+
+    sumRow("Total Guards",state.guards.length,active+" active &middot; "+left+" chhod chuke")+
+    sumRow("Active Guards",active,"Abhi duty par hain")+
+    sumRow("Uniform Guards Ke Paas",heldTotal+" pcs","Issue kiya hua, return baki")+
+    sumRow("Pending Return (Left Guards)",pendingGuards.length,pendingGuards.length?"Uniform wapas aana hai":"Koi pending nahi",pendingGuards.length>0)+
+    sumRow("Low Stock (Item-Size)",lowEntries.length,lowEntries.length?"Stock mangwana padega":"Stock theek hai",lowEntries.length>0)+
+    '</tbody></table>';
+
+  var totAvail=0, totHeld=0;
+  var itemRows=ITEMS.map(function(it,idx){
+    var t=itemTotals(it.key); totAvail+=t.avail; totHeld+=t.held;
+    var st = t.avail===0 && state.stock.length ? '<span class="badge red">Stock Khatm</span>'
+           : t.low ? '<span class="badge amber">Stock Kam</span>'
+           : state.stock.length ? '<span class="badge green">Theek Hai</span>' : '<span class="badge grey">Stock Nahi</span>';
+    return '<tr><td class="num">'+(idx+1)+'</td><td><b>'+esc(it.name)+'</b> <span class="who-sub">('+esc(it.hindi)+')</span></td>'+
+      '<td class="num mono"><b>'+t.avail+'</b></td><td class="num mono">'+t.held+'</td><td class="num mono">'+(t.avail+t.held)+'</td><td>'+st+'</td></tr>';
+  }).join("");
+  $("dashItems").innerHTML='<div class="table-wrap"><table><thead><tr><th class="num">S.No</th><th>Item</th><th class="num">Store Me</th><th class="num">Guards Ke Paas</th><th class="num">Total</th><th>Status</th></tr></thead><tbody>'+itemRows+'</tbody>'+
+    '<tfoot><tr><td></td><td>Total</td><td class="num mono">'+totAvail+'</td><td class="num mono">'+totHeld+'</td><td class="num mono">'+(totAvail+totHeld)+'</td><td></td></tr></tfoot></table></div>';
+
+  var recent=state.txns.slice().sort(function(a,b){return (b.date+b.id).localeCompare(a.date+a.id);}).slice(0,8);
+  $("dashRecent").innerHTML = recent.length ?
+    '<div class="table-wrap"><table><thead><tr><th>Date</th><th>Slip No</th><th class="num">S.No</th><th>Type</th><th>Guard</th><th>Items</th></tr></thead><tbody>'+
+    recent.map(function(t){
+      var g=guardById(t.guardId);
+      return '<tr><td style="white-space:nowrap">'+fmtDate(t.date)+'</td><td class="mono">'+esc(t.slip)+'</td>'+
+        '<td><span class="badge '+TYPE_BADGE[t.type]+'">'+TYPE_LABEL[t.type]+'</span></td>'+
+        '<td><b>'+esc(g?g.name:"(guard delete ho gaya)")+'</b>'+(g?' <span class="who-sub">'+esc(g.code)+'</span>':'')+'</td>'+
+        '<td>'+esc(t.items.map(function(i){return itemMeta(i.item).name+" "+i.size+" \u00d7 "+i.qty;}).join(", "))+'</td></tr>';
+    }).join("")+'</tbody></table></div>'
+    : '<div class="plain-note" style="padding-left:12px">Abhi koi entry nahi hai. Uniform issue karte hi entry yahan dikhegi.</div>';
+
+  /* alerts */
+  var alerts=[];
+  pendingGuards.forEach(function(p){
+    alerts.push({c:"var(--red)",html:"<b>"+esc(p.g.name)+"</b> guard chhod chuka hai, lekin <b>"+p.n+" pcs</b> uniform abhi bhi uske paas hai.",sub:"Return entry karo ya lost/damage likho"});
+  });
+  lowEntries.slice(0,6).forEach(function(e){
+    alerts.push({c:"#c9a227",html:"<b>"+esc(itemMeta(e.item).name)+" "+esc(e.size)+"</b> ka stock sirf <b>"+e.qty+"</b> bacha hai.",sub:"Naya stock mangwana padega"});
+  });
+  if(noUniform.length && state.guards.length){
+    alerts.push({c:"var(--blue)",html:"<b>"+noUniform.length+" active guard</b> ko abhi tak koi uniform issue nahi hua.",sub:noUniform.slice(0,4).map(function(g){return esc(g.name);}).join(", ")+(noUniform.length>4?"…":"")});
+  }
+  $("dashAlerts").innerHTML = alerts.length ? alerts.map(function(a){
+    return '<div class="alert-row"><span class="alert-dot" style="background:'+a.c+'"></span><div>'+a.html+'<div class="when">'+a.sub+'</div></div></div>';
+  }).join("") : '<div class="plain-note">Sab theek hai &mdash; koi pending return ya low stock nahi hai.</div>';
+}
+
+/* ================= render: guards ================= */
+function renderGuards(){
+  var q=($("guardSearch").value||"").toLowerCase().trim();
+  var f=$("guardFilter").value;
+  var list=state.guards.filter(function(g){
+    if(f==="active" && g.status!=="active") return false;
+    if(f==="left" && g.status!=="left") return false;
+    if(f==="pending" && !(g.status==="left" && heldPieces(g.id)>0)) return false;
+    if(!q) return true;
+    return (g.name+" "+g.code+" "+g.mobile+" "+g.post).toLowerCase().indexOf(q)>=0;
+  }).sort(function(a,b){ return a.name.localeCompare(b.name); });
+  $("guardCount").textContent = state.guards.length ? list.length+" / "+state.guards.length+" guards" : "";
+
+  if(!state.guards.length){
+    $("guardTable").innerHTML='<div class="empty"><div class="big">Abhi koi guard add nahi hua</div>Pehla guard add karo, phir use uniform issue kar sakoge.<br><button class="btn primary" onclick="openGuardForm()">+ Naya Guard Add Karo</button></div>';
+    return;
+  }
+  if(!list.length){ $("guardTable").innerHTML='<div class="empty"><div class="big">Koi guard nahi mila</div>Search ya filter badal ke dekho.</div>'; return; }
+
+  var rows=list.map(function(g,idx){
+    var held=heldPieces(g.id);
+    var status = g.status==="active" ? '<span class="badge green">Active</span>' : '<span class="badge grey">Left</span>';
+    if(g.status==="left" && held>0) status+=' <span class="badge red">'+held+' pcs pending</span>';
+    return '<tr>'+
+      '<td data-label="S.No" class="num">'+(idx+1)+'</td>'+
+      '<td data-label=""><div class="who">'+esc(g.name)+'</div><div class="who-sub mono">'+esc(g.code||"—")+'</div></td>'+
+      '<td data-label="Mobile">'+(g.mobile?'<a href="tel:'+esc(g.mobile)+'">'+esc(g.mobile)+'</a>':'—')+'</td>'+
+      '<td data-label="Duty Post">'+esc(g.post||"—")+(g.shift?'<div class="who-sub">'+esc(g.shift)+'</div>':'')+'</td>'+
+      '<td data-label="Size">Shirt '+esc(g.shirtSize||"—")+' / Pant '+esc(g.pantSize||"—")+'</td>'+
+      '<td data-label="Uniform Paas Me" class="num"><b class="mono">'+held+'</b> pcs</td>'+
+      '<td data-label="Status">'+status+'</td>'+
+      '<td data-label=""><div class="row-actions">'+
+        '<button class="btn small" onclick="openGuardDetail(\''+g.id+'\')">Dekho</button>'+
+        '<button class="btn small" onclick="openGuardForm(\''+g.id+'\')">Edit</button>'+
+        '<button class="btn small" onclick="deleteGuard(\''+g.id+'\')" aria-label="Delete">Delete</button>'+
+      '</div></td></tr>';
+  }).join("");
+  $("guardTable").innerHTML='<div class="table-wrap"><table class="responsive"><thead><tr><th class="num">S.No</th><th>Guard</th><th>Mobile</th><th>Duty Post</th><th>Size</th><th class="num">Uniform Paas Me</th><th>Status</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
+
+/* ================= render: stock ================= */
+function renderStock(){
+  var q=($("stockSearch").value||"").toLowerCase().trim();
+  var f=$("stockFilter").value;
+  var list=state.stock.filter(function(e){
+    if(f!=="all" && e.item!==f) return false;
+    if(!q) return true;
+    return (itemMeta(e.item).name+" "+e.size).toLowerCase().indexOf(q)>=0;
+  }).sort(function(a,b){
+    var ia=ITEMS.findIndex(function(i){return i.key===a.item;}), ib=ITEMS.findIndex(function(i){return i.key===b.item;});
+    return ia-ib || String(a.size).localeCompare(String(b.size),undefined,{numeric:true});
+  });
+
+  $("stockCount").textContent = state.stock.length ? list.length+" item-size entries" : "";
+  if(!state.stock.length){
+    $("stockTable").innerHTML='<div class="empty"><div class="big">Stock abhi khaali hai</div>Shirt, pant, seeti, dori, topi, badge, belt, star — jo bhi store me hai, size ke hisab se add karo.<br><button class="btn primary" onclick="openStockForm()">Stock Add (F4)</button></div>';
+    return;
+  }
+  if(!list.length){ $("stockTable").innerHTML='<div class="empty"><div class="big">Kuch nahi mila</div>Search ya filter badal ke dekho.</div>'; return; }
+
+  var rows=list.map(function(e,idx){
+    var it=itemMeta(e.item), held=heldForItemSize(e.item,e.size);
+    var st = e.qty===0 ? '<span class="badge red">Khatm</span>' : e.qty<=e.low ? '<span class="badge amber">Kam hai</span>' : '<span class="badge green">Theek hai</span>';
+    return '<tr>'+
+      '<td data-label="S.No" class="num">'+(idx+1)+'</td>'+
+      '<td data-label=""><div class="who">'+esc(it.name)+'</div><div class="who-sub">'+esc(it.hindi)+'</div></td>'+
+      '<td data-label="Size"><b>'+esc(e.size)+'</b></td>'+
+      '<td data-label="Stock Me" class="num"><b class="mono">'+e.qty+'</b> pcs</td>'+
+      '<td data-label="Guards Ke Paas" class="num"><span class="mono">'+held+'</span> pcs</td>'+
+      '<td data-label="Alert Level">'+e.low+' se kam</td>'+
+      '<td data-label="Status">'+st+'</td>'+
+      '<td data-label=""><div class="row-actions">'+
+        '<button class="btn small" onclick="openStockForm(null,\''+e.item+'\',\''+esc(e.size)+'\')">+ Add</button>'+
+        '<button class="btn small" onclick="openStockForm(\''+e.id+'\')">Edit</button>'+
+        '<button class="btn small" onclick="deleteStock(\''+e.id+'\')">Delete</button>'+
+      '</div></td></tr>';
+  }).join("");
+  $("stockTable").innerHTML='<div class="table-wrap"><table class="responsive"><thead><tr><th class="num">S.No</th><th>Item</th><th>Size</th><th class="num">Stock Me</th><th class="num">Guards Ke Paas</th><th>Alert Level</th><th>Status</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
+
+/* ================= render: transactions ================= */
+function renderTxns(){
+  var q=($("txnSearch").value||"").toLowerCase().trim();
+  var f=$("txnFilter").value;
+  var list=state.txns.filter(function(t){
+    if(f!=="all" && t.type!==f) return false;
+    if(!q) return true;
+    var g=guardById(t.guardId);
+    var hay=((g?g.name:"")+" "+t.slip+" "+t.items.map(function(i){return itemMeta(i.item).name;}).join(" ")).toLowerCase();
+    return hay.indexOf(q)>=0;
+  }).sort(function(a,b){ return (b.date+b.id).localeCompare(a.date+a.id); });
+
+  $("txnCount").textContent = state.txns.length ? list.length+" / "+state.txns.length+" entries" : "";
+  if(!state.txns.length){
+    $("txnTable").innerHTML='<div class="empty"><div class="big">Register abhi khaali hai</div>Pehli uniform issue entry karo — slip bhi ban jayegi.<br><button class="btn gold" onclick="openTxnForm(\'issue\')">Uniform Issue Karo</button></div>';
+    return;
+  }
+  if(!list.length){ $("txnTable").innerHTML='<div class="empty"><div class="big">Koi entry nahi mili</div>Search ya filter badal ke dekho.</div>'; return; }
+
+  var rows=list.map(function(t,idx){
+    var g=guardById(t.guardId);
+    return '<tr>'+
+      '<td data-label="S.No" class="num">'+(idx+1)+'</td>'+
+      '<td data-label=""><span class="badge '+TYPE_BADGE[t.type]+'">'+TYPE_LABEL[t.type]+'</span><div class="who-sub mono" style="margin-top:3px">'+esc(t.slip)+'</div></td>'+
+      '<td data-label="Guard"><div class="who">'+esc(g?g.name:"(delete ho gaya)")+'</div><div class="who-sub">'+esc(g?g.code:"")+'</div></td>'+
+      '<td data-label="Items"><div class="chip-list">'+t.items.map(function(i){return '<span class="chip">'+esc(itemMeta(i.item).name)+' '+esc(i.size)+' × '+i.qty+'</span>';}).join("")+'</div>'+(t.note?'<div class="who-sub" style="margin-top:4px">'+esc(t.note)+'</div>':'')+'</td>'+
+      '<td data-label="Date">'+fmtDate(t.date)+'</td>'+
+      '<td data-label=""><div class="row-actions">'+
+        '<button class="btn small" onclick="showSlip(\''+t.id+'\')">Slip</button>'+
+        '<button class="btn small" onclick="deleteTxn(\''+t.id+'\')">Delete</button>'+
+      '</div></td></tr>';
+  }).join("");
+  $("txnTable").innerHTML='<div class="table-wrap"><table class="responsive"><thead><tr><th class="num">S.No</th><th>Type</th><th>Guard</th><th>Items</th><th>Date</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
+
+function renderAll(){
+  document.querySelectorAll("[data-company]").forEach(function(el){ el.textContent=state.company; });
+  document.title=state.company+" — Guard & Uniform Management";
+  if(document.activeElement!==$("companyInput")) $("companyInput").value=state.company;
+  renderDashboard(); renderGuards(); renderStock(); renderTxns();
+  var stockPcs=state.stock.reduce(function(n,e){return n+e.qty;},0);
+  $("statusBar").innerHTML='<span><b>'+esc(state.company)+'</b></span><span>Guards: '+state.guards.length+'</span><span>Store Stock: '+stockPcs+' pcs</span><span>Register Entries: '+state.txns.length+'</span><span class="grow" id="statusSync">'+esc(syncMsg)+'</span>';
+}
+
+/* ================= guard form ================= */
+function nextGuardCode(){
+  var max=0;
+  state.guards.forEach(function(g){
+    var m=String(g.code||"").match(/(\d+)\s*$/);
+    if(m) max=Math.max(max,parseInt(m[1],10));
+  });
+  return "G-"+String(max+1).padStart(3,"0");
+}
+function openGuardForm(id){
+  $("guardError").classList.remove("show");
+  var g=id?guardById(id):null;
+  $("guardFormTitle").textContent=g?"Guard Edit Karo":"Naya Guard Add Karo";
+  $("gId").value=g?g.id:"";
+  $("gName").value=g?g.name:"";
+  $("gCode").value=g?g.code:nextGuardCode();
+  $("gMobile").value=g?g.mobile:"";
+  $("gJoining").value=g?g.joining:todayISO();
+  $("gPost").value=g?g.post:"";
+  $("gShift").value=g?g.shift:"";
+  $("gShirt").value=g?g.shirtSize:"";
+  $("gPant").value=g?g.pantSize:"";
+  $("gStatus").value=g?g.status:"active";
+  $("gNotes").value=g?g.notes:"";
+  openOverlay("guardOverlay");
+  setTimeout(function(){$("gName").focus();},60);
+}
+function saveGuard(){
+  var name=$("gName").value.trim();
+  if(!name){ showError("guardError","Guard ka naam likhna zaroori hai."); $("gName").focus(); return; }
+  var code=$("gCode").value.trim()||nextGuardCode();
+  var id=$("gId").value;
+  var dup=state.guards.some(function(g){return g.id!==id && g.code.toLowerCase()===code.toLowerCase();});
+  if(dup){ showError("guardError","Guard ID "+code+" pehle se kisi aur guard ki hai. Dusri ID do."); return; }
+  var data={name:name,code:code,mobile:$("gMobile").value.trim(),joining:$("gJoining").value,
+    post:$("gPost").value.trim(),shift:$("gShift").value,shirtSize:$("gShirt").value,
+    pantSize:$("gPant").value,status:$("gStatus").value,notes:$("gNotes").value.trim()};
+  if(id){ Object.assign(guardById(id),data); toast(name+" ka record update ho gaya."); }
+  else{ data.id=uid(); state.guards.push(data); toast(name+" add ho gaya. Ab use uniform issue kar sakte ho."); }
+  save(); closeOverlay("guardOverlay"); renderAll();
+}
+function deleteGuard(id){
+  var g=guardById(id); if(!g) return;
+  var held=heldPieces(id);
+  var hasTxns=state.txns.some(function(t){return t.guardId===id;});
+  var text=g.name+" ka record delete ho jayega."+(held?" Uske paas abhi "+held+" pcs uniform hai — pehle return/lost entry kar lo to hisaab saaf rahega.":"")+(hasTxns?" Uski purani issue/return entries register me rahengi.":"");
+  confirmAction("Guard delete karein?",text,function(){
+    state.guards=state.guards.filter(function(x){return x.id!==id;});
+    save(); renderAll(); toast(g.name+" delete ho gaya.");
+  });
+}
+function openGuardDetail(id){
+  var g=guardById(id); if(!g) return;
+  var held=heldMap(id);
+  var heldRows=Object.keys(held).map(function(k){
+    var p=k.split("|");
+    return '<tr><td><b>'+esc(itemMeta(p[0]).name)+'</b></td><td>'+esc(p[1])+'</td><td class="mono"><b>'+held[k]+'</b> pcs</td></tr>';
+  }).join("");
+  var history=state.txns.filter(function(t){return t.guardId===id;})
+    .sort(function(a,b){return (b.date+b.id).localeCompare(a.date+a.id);})
+    .map(function(t){
+      return '<tr><td><span class="badge '+TYPE_BADGE[t.type]+'">'+TYPE_LABEL[t.type]+'</span></td>'+
+        '<td>'+esc(t.items.map(function(i){return itemMeta(i.item).name+" "+i.size+" × "+i.qty;}).join(", "))+(t.note?'<div class="who-sub">'+esc(t.note)+'</div>':'')+'</td>'+
+        '<td>'+fmtDate(t.date)+'<div class="who-sub mono">'+esc(t.slip)+'</div></td>'+
+        '<td><button class="btn small" onclick="showSlip(\''+t.id+'\')">Slip</button></td></tr>';
+    }).join("");
+  $("detailTitle").textContent=g.name;
+  $("detailSub").innerHTML=esc(g.code)+(g.status==="active"?' · <span class="badge green">Active</span>':' · <span class="badge grey">Left</span>');
+  $("detailBody").innerHTML=
+    '<div class="detail-grid">'+
+      detailItem("Mobile",g.mobile||"—")+detailItem("Joining Date",fmtDate(g.joining))+
+      detailItem("Duty Post",g.post||"—")+detailItem("Shift",g.shift||"—")+
+      detailItem("Shirt Size",g.shirtSize||"—")+detailItem("Pant Size",g.pantSize||"—")+
+      (g.notes?detailItem("Note",g.notes):"")+
+    '</div>'+
+    '<div class="section-label">Abhi guard ke paas uniform ('+heldPieces(id)+' pcs)</div>'+
+    (heldRows?'<table class="mini-table"><thead><tr><th>Item</th><th>Size</th><th>Quantity</th></tr></thead><tbody>'+heldRows+'</tbody></table>'
+             :'<p style="color:var(--muted);margin:4px 0">Is guard ke paas abhi koi uniform nahi hai.</p>')+
+    '<div class="section-label">Poora History</div>'+
+    (history?'<table class="mini-table"><thead><tr><th>Type</th><th>Items</th><th>Date</th><th></th></tr></thead><tbody>'+history+'</tbody></table>'
+            :'<p style="color:var(--muted);margin:4px 0">Abhi tak koi entry nahi hui.</p>');
+  $("detailFoot").innerHTML=
+    '<button class="btn" onclick="closeOverlay(\'detailOverlay\');openGuardForm(\''+g.id+'\')">Edit Karo</button>'+
+    '<button class="btn" onclick="closeOverlay(\'detailOverlay\');openTxnForm(\'return\',\''+g.id+'\')">Return Lo</button>'+
+    '<button class="btn gold" onclick="closeOverlay(\'detailOverlay\');openTxnForm(\'issue\',\''+g.id+'\')">Uniform Issue Karo</button>';
+  openOverlay("detailOverlay");
+}
+function detailItem(k,v){ return '<div><div class="k">'+k+'</div><div class="v">'+esc(v)+'</div></div>'; }
+
+/* ================= stock form ================= */
+function fillSizeOptions(itemSelectId,sizeSelectId,keepValue){
+  var meta=itemMeta($(itemSelectId).value);
+  var sel=$(sizeSelectId);
+  sel.innerHTML=meta.sizes.map(function(s){return '<option value="'+esc(s)+'">'+esc(s)+'</option>';}).join("");
+  if(keepValue && meta.sizes.indexOf(keepValue)>=0) sel.value=keepValue;
+}
+function openStockForm(id,presetItem,presetSize){
+  $("stockError").classList.remove("show");
+  var e=id?state.stock.filter(function(x){return x.id===id;})[0]:null;
+  $("sId").value=e?e.id:"";
+  $("stockFormTitle").textContent=e?"Stock Edit Karo":"Stock Add Karo";
+  $("stockFormSub").textContent=e?"Quantity seedha set ho jayegi (ginti karke sahi number daal do).":"Naya stock aaya hai to yahan add karo. Wahi item-size pehle se hai to quantity jud jayegi.";
+  $("sQtyLabel").textContent=e?"Stock me ab kul kitna hai?":"Kitni quantity add karni hai?";
+  $("sItem").value=e?e.item:(presetItem||"shirt");
+  fillSizeOptions("sItem","sSize",e?e.size:presetSize);
+  $("sItem").disabled=!!e; $("sSize").disabled=!!e;
+  $("sQty").value=e?e.qty:10;
+  $("sLow").value=e?e.low:5;
+  openOverlay("stockOverlay");
+}
+function saveStock(){
+  var qty=parseInt($("sQty").value,10), low=parseInt($("sLow").value,10);
+  if(isNaN(qty)||qty<0){ showError("stockError","Quantity sahi number me daalo (0 ya usse zyada)."); return; }
+  if(isNaN(low)||low<0) low=5;
+  var id=$("sId").value;
+  if(id){
+    var e=state.stock.filter(function(x){return x.id===id;})[0];
+    e.qty=qty; e.low=low;
+    toast(itemMeta(e.item).name+" "+e.size+" ka stock "+qty+" set ho gaya.");
+  }else{
+    var item=$("sItem").value, size=$("sSize").value;
+    if(qty===0){ showError("stockError","Add karne ke liye quantity kam se kam 1 rakho."); return; }
+    var ex=stockEntry(item,size);
+    if(ex){ ex.qty+=qty; ex.low=low; }
+    else state.stock.push({id:uid(),item:item,size:size,qty:qty,low:low});
+    toast(itemMeta(item).name+" "+size+" — "+qty+" pcs stock me add ho gaye.");
+  }
+  save(); closeOverlay("stockOverlay"); renderAll();
+}
+function deleteStock(id){
+  var e=state.stock.filter(function(x){return x.id===id;})[0]; if(!e) return;
+  confirmAction("Stock entry delete karein?",itemMeta(e.item).name+" "+e.size+" ki stock entry ("+e.qty+" pcs) delete ho jayegi. Guards ke paas jo hai, us par asar nahi padega.",function(){
+    state.stock=state.stock.filter(function(x){return x.id!==id;});
+    save(); renderAll(); toast("Stock entry delete ho gayi.");
+  });
+}
+
+/* ================= transaction form ================= */
+function txnType(){ var r=document.querySelector('input[name="txnType"]:checked'); return r?r.value:"issue"; }
+function openTxnForm(type,guardId){
+  if(!state.guards.length){
+    toast("Pehle ek guard add karo, phir uniform issue hoga.");
+    openGuardForm(); return;
+  }
+  $("txnError").classList.remove("show");
+  document.querySelectorAll('input[name="txnType"]').forEach(function(r){ r.checked=(r.value===(type||"issue")); });
+  var sel=$("tGuard");
+  sel.innerHTML='<option value="">— Guard select karo —</option>'+state.guards.slice()
+    .sort(function(a,b){return a.name.localeCompare(b.name);})
+    .map(function(g){return '<option value="'+g.id+'">'+esc(g.name)+' ('+esc(g.code)+')'+(g.status==="left"?' — Left':'')+'</option>';}).join("");
+  if(guardId) sel.value=guardId;
+  $("tDate").value=todayISO();
+  $("tNote").value="";
+  $("txnRows").innerHTML="";
+  /* poora set ready karke do taaki ek click me entry ho */
+  ["shirt","pant","seeti","dori","topi","badge","belt","star"].forEach(function(k){ addTxnRow(k); });
+  onTxnTypeChange();
+  openOverlay("txnOverlay");
+}
+function onTxnTypeChange(){
+  var t=txnType();
+  var titles={issue:"Uniform Issue Karo", "return":"Uniform Return Lo", lost:"Lost Entry (Kho Gaya)", damage:"Damage Entry (Kharab Ho Gaya)"};
+  var subs={issue:"Guard select karo, jo-jo item de rahe ho uski quantity rakho, baaki 0 kar do.",
+            "return":"Guard jo uniform wapas de raha hai, uski quantity daalo. Stock me wapas jud jayega.",
+            lost:"Jo item kho gaya hai uski quantity daalo. Guard ke hisaab se hat jayega, stock me nahi judega.",
+            damage:"Jo item kharab ho gaya hai uski quantity daalo. Guard ke hisaab se hat jayega, stock me nahi judega."};
+  $("txnFormTitle").textContent=titles[t];
+  $("txnFormSub").textContent=subs[t];
+  refreshTxnHints();
+}
+function addTxnRow(presetItem){
+  var row=document.createElement("div");
+  row.className="txn-row";
+  var itemOpts=ITEMS.map(function(i){return '<option value="'+i.key+'">'+esc(i.name)+' ('+esc(i.hindi)+')</option>';}).join("");
+  row.innerHTML=
+    '<div><select class="r-item" aria-label="Item">'+itemOpts+'</select><div class="avail"></div></div>'+
+    '<div><select class="r-size" aria-label="Size"></select></div>'+
+    '<div><input type="number" class="r-qty" min="0" step="1" value="1" aria-label="Quantity"></div>'+
+    '<button class="remove-row" title="Ye item hatao" aria-label="Ye item hatao">✕</button>';
+  $("txnRows").appendChild(row);
+  var itemSel=row.querySelector(".r-item"), sizeSel=row.querySelector(".r-size"), qtyIn=row.querySelector(".r-qty");
+  if(presetItem) itemSel.value=presetItem;
+  fillRowSizes(row);
+  /* guard ke size ke hisab se shirt/pant size pehle se set */
+  applyGuardSize(row);
+  itemSel.addEventListener("change",function(){ fillRowSizes(row); applyGuardSize(row); refreshTxnHints(); });
+  sizeSel.addEventListener("change",refreshTxnHints);
+  qtyIn.addEventListener("input",refreshTxnHints);
+  row.querySelector(".remove-row").addEventListener("click",function(){
+    if(document.querySelectorAll(".txn-row").length<=1){ toast("Kam se kam ek item rakho."); return; }
+    row.remove();
+  });
+  refreshTxnHints();
+}
+function fillRowSizes(row){
+  var meta=itemMeta(row.querySelector(".r-item").value);
+  row.querySelector(".r-size").innerHTML=meta.sizes.map(function(s){return '<option value="'+esc(s)+'">'+esc(s)+'</option>';}).join("");
+}
+function applyGuardSize(row){
+  var g=guardById($("tGuard").value); if(!g) return;
+  var item=row.querySelector(".r-item").value, sizeSel=row.querySelector(".r-size");
+  var want=item==="shirt"?g.shirtSize:item==="pant"?g.pantSize:"";
+  if(want && itemMeta(item).sizes.indexOf(want)>=0) sizeSel.value=want;
+}
+function refreshTxnHints(){
+  var t=txnType(), gid=$("tGuard").value;
+  var held=gid?heldMap(gid):{};
+  document.querySelectorAll(".txn-row").forEach(function(row){
+    var item=row.querySelector(".r-item").value, size=row.querySelector(".r-size").value;
+    var qty=parseInt(row.querySelector(".r-qty").value,10)||0;
+    var hint=row.querySelector(".avail");
+    if(t==="issue"){
+      var av=available(item,size);
+      hint.textContent="Stock me: "+av+" pcs";
+      hint.classList.toggle("bad",qty>av);
+    }else{
+      var h=held[item+"|"+size]||0;
+      hint.textContent=gid?("Guard ke paas: "+h+" pcs"):"Pehle guard select karo";
+      hint.classList.toggle("bad",!!gid && qty>h);
+    }
+  });
+  /* guard badle to shirt/pant size auto set */
+  document.querySelectorAll(".txn-row").forEach(applyGuardSize);
+}
+function collectTxnItems(){
+  var items=[], seen={};
+  document.querySelectorAll(".txn-row").forEach(function(row){
+    var item=row.querySelector(".r-item").value, size=row.querySelector(".r-size").value;
+    var qty=parseInt(row.querySelector(".r-qty").value,10)||0;
+    if(qty<=0) return;
+    var k=item+"|"+size;
+    if(seen[k]){ seen[k].qty+=qty; }
+    else{ var o={item:item,size:size,qty:qty}; seen[k]=o; items.push(o); }
+  });
+  return items;
+}
+function saveTxn(){
+  var gid=$("tGuard").value, t=txnType(), date=$("tDate").value||todayISO();
+  if(!gid){ showError("txnError","Pehle guard select karo."); $("tGuard").focus(); return; }
+  var items=collectTxnItems();
+  if(!items.length){ showError("txnError","Kam se kam ek item ki quantity 1 ya zyada rakho."); return; }
+  var g=guardById(gid);
+  if(t==="issue"){
+    for(var i=0;i<items.length;i++){
+      var av=available(items[i].item,items[i].size);
+      if(items[i].qty>av){
+        showError("txnError",itemMeta(items[i].item).name+" "+items[i].size+" stock me sirf "+av+" pcs hai, "+items[i].qty+" issue nahi ho sakta. Pehle stock add karo ya quantity kam karo.");
+        return;
+      }
+    }
+  }else{
+    var held=heldMap(gid);
+    for(var j=0;j<items.length;j++){
+      var h=held[items[j].item+"|"+items[j].size]||0;
+      if(items[j].qty>h){
+        showError("txnError",g.name+" ke paas "+itemMeta(items[j].item).name+" "+items[j].size+" sirf "+h+" pcs hai. "+TYPE_LABEL[t]+" usse zyada nahi ho sakta.");
+        return;
+      }
+    }
+  }
+  /* stock adjust */
+  items.forEach(function(it){
+    if(t==="issue"){ stockEntry(it.item,it.size).qty-=it.qty; }
+    else if(t==="return"){
+      var e=stockEntry(it.item,it.size);
+      if(e) e.qty+=it.qty; else state.stock.push({id:uid(),item:it.item,size:it.size,qty:it.qty,low:5});
+    }
+  });
+  state.seq+=1;
+  var txn={id:uid(),guardId:gid,type:t,date:date,items:items,note:$("tNote").value.trim(),
+           slip:"KM-"+new Date().getFullYear()+"-"+String(state.seq).padStart(4,"0")};
+  state.txns.push(txn);
+  save(); closeOverlay("txnOverlay"); renderAll();
+  toast(TYPE_LABEL[t]+" entry save ho gayi — "+g.name);
+  showSlip(txn.id);
+}
+function deleteTxn(id){
+  var t=state.txns.filter(function(x){return x.id===id;})[0]; if(!t) return;
+  var g=guardById(t.guardId);
+  confirmAction("Entry delete karein?","Slip "+t.slip+" ("+TYPE_LABEL[t.type]+" — "+(g?g.name:"")+") delete ho jayegi aur stock/hisaab ulta adjust ho jayega. Galat entry sudharne ke liye ye sahi tareeka hai.",function(){
+    t.items.forEach(function(it){
+      if(t.type==="issue"){
+        var e=stockEntry(it.item,it.size);
+        if(e) e.qty+=it.qty; else state.stock.push({id:uid(),item:it.item,size:it.size,qty:it.qty,low:5});
+      }else if(t.type==="return"){
+        var e2=stockEntry(it.item,it.size);
+        if(e2) e2.qty=Math.max(0,e2.qty-it.qty);
+      }
+    });
+    state.txns=state.txns.filter(function(x){return x.id!==id;});
+    save(); renderAll(); toast("Entry delete ho gayi, hisaab adjust ho gaya.");
+  });
+}
+
+/* ================= slip ================= */
+var currentSlipId=null;
+function slipHTML(t){
+  var g=guardById(t.guardId);
+  var total=t.items.reduce(function(n,i){return n+i.qty;},0);
+  var titles={issue:"Uniform Issue Slip", "return":"Uniform Return Slip", lost:"Uniform Lost Record", damage:"Uniform Damage Record"};
+  var rows=t.items.map(function(i,idx){
+    return '<tr><td>'+(idx+1)+'</td><td><b>'+esc(itemMeta(i.item).name)+'</b> <span style="color:var(--muted)">('+esc(itemMeta(i.item).hindi)+')</span></td><td>'+esc(i.size)+'</td><td class="mono"><b>'+i.qty+'</b></td></tr>';
+  }).join("");
+  return '<div class="slip-head"><div class="co">'+esc(state.company)+'</div><div class="tt">'+titles[t.type]+'</div></div>'+
+    '<div class="slip-meta"><div><b>Guard:</b> '+esc(g?g.name:"—")+' ('+esc(g?g.code:"—")+')'+(g&&g.post?'<br><b>Duty Post:</b> '+esc(g.post):'')+'</div>'+
+    '<div style="text-align:right"><b>Slip No:</b> <span class="mono">'+esc(t.slip)+'</span><br><b>Date:</b> '+fmtDate(t.date)+'</div></div>'+
+    '<table><thead><tr><th>#</th><th>Item</th><th>Size</th><th>Qty</th></tr></thead><tbody>'+rows+
+    '<tr><td></td><td colspan="2" style="text-align:right"><b>Total</b></td><td class="mono"><b>'+total+' pcs</b></td></tr></tbody></table>'+
+    (t.note?'<p style="margin:12px 0 0;font-size:13.5px"><b>Note:</b> '+esc(t.note)+'</p>':'')+
+    '<div class="sign-row"><div>Guard ke Signature</div><div>Store / Incharge Signature</div></div>';
+}
+function showSlip(id){
+  var t=state.txns.filter(function(x){return x.id===id;})[0]; if(!t) return;
+  currentSlipId=id;
+  $("slipBody").innerHTML=slipHTML(t);
+  $("printArea").innerHTML='<div class="slip">'+slipHTML(t)+'</div>';
+  openOverlay("slipOverlay");
+}
+function downloadSlip(){
+  var t=state.txns.filter(function(x){return x.id===currentSlipId;})[0]; if(!t) return;
+  var html='<!doctype html><html><head><meta charset="utf-8"><title>'+esc(t.slip)+'</title>'+
+    '<style>body{font-family:Tahoma,Arial,sans-serif;color:#1c2733;max-width:640px;margin:30px auto;padding:0 16px}'+
+    '.slip{border:1px solid #8d9aa8;padding:22px}'+
+    '.slip-head{text-align:center;border-bottom:3px double #1c2733;padding-bottom:12px;margin-bottom:14px}'+
+    '.co{font-size:20px;font-weight:700}.tt{color:#6b7a89;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-top:3px}'+
+    '.slip-meta{display:flex;justify-content:space-between;gap:14px;font-size:12.5px;margin-bottom:12px}'+
+    'table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;background:#d5dee7;border:1px solid #bcc8d3;padding:7px 10px}td{padding:7px 10px;border:1px solid #d7dee5}'+
+    '.sign-row{display:flex;justify-content:space-between;gap:30px;margin-top:38px;font-size:12px}.sign-row div{flex:1;border-top:1px solid #8d9aa8;padding-top:6px;text-align:center}</style></head>'+
+    '<body><div class="slip">'+slipHTML(t)+'</div></body></html>';
+  downloadFile("Slip-"+t.slip+".html",html,"text/html;charset=utf-8");
+  toast("Slip download ho gayi — file kholke print kar sakte ho.");
+}
+
+/* ================= settings / export ================= */
+function showError(id,msg){ var e=$(id); e.textContent=msg; e.classList.add("show"); }
+function saveCompany(){
+  var name=$("companyInput").value.trim();
+  if(!name){ toast("Company ka naam khaali nahi rakh sakte."); return; }
+  state.company=name; save(); renderAll();
+  toast("Company naam \""+name+"\" save ho gaya.");
+}
+function csvCell(v){ v=String(v==null?"":v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
+function toCsv(rows){ return "﻿"+rows.map(function(r){return r.map(csvCell).join(",");}).join("\r\n"); }
+function downloadCsv(kind){
+  var rows, name;
+  if(kind==="guards"){
+    rows=[["Guard ID","Naam","Mobile","Joining Date","Duty Post","Shift","Shirt Size","Pant Size","Status","Uniform Paas Me (pcs)","Note"]];
+    state.guards.forEach(function(g){ rows.push([g.code,g.name,g.mobile,g.joining,g.post,g.shift,g.shirtSize,g.pantSize,g.status,heldPieces(g.id),g.notes]); });
+    name="Guard-List";
+  }else if(kind==="stock"){
+    rows=[["Item","Size","Stock Me (pcs)","Guards Ke Paas (pcs)","Low Alert Level"]];
+    state.stock.forEach(function(e){ rows.push([itemMeta(e.item).name,e.size,e.qty,heldForItemSize(e.item,e.size),e.low]); });
+    name="Uniform-Stock";
+  }else{
+    rows=[["Slip No","Date","Type","Guard ID","Guard Naam","Item","Size","Quantity","Note"]];
+    state.txns.slice().sort(function(a,b){return a.date.localeCompare(b.date);}).forEach(function(t){
+      var g=guardById(t.guardId);
+      t.items.forEach(function(i){ rows.push([t.slip,t.date,TYPE_LABEL[t.type],g?g.code:"",g?g.name:"",itemMeta(i.item).name,i.size,i.qty,t.note]); });
+    });
+    name="Issue-Return-Register";
+  }
+  downloadFile(name+"-"+todayISO()+".csv",toCsv(rows),"text/csv;charset=utf-8");
+  toast(name+" CSV download ho gaya — Excel me khul jayega.");
+}
+function downloadBackup(){
+  downloadFile(state.company.replace(/\s+/g,"-")+"-Guard-Uniform-Backup-"+todayISO()+".json",
+    JSON.stringify(state,null,2),"application/json");
+  toast("Backup download ho gaya. File safe jagah rakh lo.");
+}
+function restoreBackup(input){
+  var file=input.files&&input.files[0]; input.value="";
+  if(!file) return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      var s=JSON.parse(reader.result);
+      if(!s||!Array.isArray(s.guards)||!Array.isArray(s.stock)||!Array.isArray(s.txns)) throw new Error("bad");
+      confirmAction("Backup restore karein?","Abhi ka saara data hat jayega aur backup file wala data aa jayega ("+s.guards.length+" guards, "+s.txns.length+" entries).",function(){
+        state=s; if(!state.company) state.company="Kapila Meal"; if(typeof state.seq!=="number") state.seq=state.txns.length;
+        save(); renderAll(); toast("Backup restore ho gaya.");
+      });
+    }catch(e){ toast("Ye file sahi backup nahi lagti. Wahi JSON file chuno jo yahan se download ki thi."); }
+  };
+  reader.readAsText(file);
+}
+function confirmReset(){
+  confirmAction("Saara data delete karein?","Saare guards, stock aur register entries hamesha ke liye delete ho jayengi. Agar backup nahi liya hai to pehle Cancel karke backup le lo.",function(){
+    var company=state.company;
+    state=defaultState(); state.company=company;
+    save(); renderAll(); toast("Saara data saaf ho gaya. Nayi shuruaat kar sakte ho.");
+  });
+}
+
+
+/* ================= Firebase: login + cloud sync ================= */
+var firebaseConfig = {
+  apiKey: "AIzaSyA47qaJ3eEUaniQ_Pa_-gMftGlOLtr9Oys",
+  authDomain: "kapila-meal-guard-uniform.firebaseapp.com",
+  projectId: "kapila-meal-guard-uniform",
+  storageBucket: "kapila-meal-guard-uniform.firebasestorage.app",
+  messagingSenderId: "139113951109",
+  appId: "1:139113951109:web:d47f22d4565a639a4cdeec"
+};
+var fbAuth=null, fbDb=null, currentUser=null, cloudDocRef=null;
+var unsubSnapshot=null, cloudReady=false, cloudSaveTimer=null, cloudRetryTimer=null;
+var lastCloudJSON="", authMode="login", authBusy=false;
+
+function setSyncStatus(kind,msg,short){
+  syncMsg=msg;
+  var colors={ok:"var(--green)",busy:"var(--amber)",err:"var(--red)"};
+  var el=$("syncStatus"); if(el){ el.textContent=msg; el.style.color=colors[kind]||""; }
+  var chip=$("syncChip"); if(chip){ chip.textContent=short||msg; chip.className="sync-chip "+kind; }
+  var st=$("statusSync"); if(st) st.textContent=msg;
+  var ss=$("settingsSync"); if(ss){ ss.textContent=msg; ss.style.color=colors[kind]||""; }
+}
+function stateJSON(){ return JSON.stringify(state); }
+function normalizeState(d){
+  if(!d || !Array.isArray(d.guards)) return null;
+  return {company:d.company||"Kapila Meal", guards:d.guards,
+    stock:Array.isArray(d.stock)?d.stock:[], txns:Array.isArray(d.txns)?d.txns:[],
+    seq:typeof d.seq==="number"?d.seq:(Array.isArray(d.txns)?d.txns.length:0)};
+}
+function hasData(st){ return !!(st && (st.guards.length || st.stock.length || st.txns.length)); }
+function cacheLocal(){ try{ localStorage.setItem(STORE_KEY, stateJSON()); }catch(e){} }
+function nowTime(){ return new Date().toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"}); }
+
+function scheduleCloudSave(){
+  if(!currentUser || !cloudReady || !cloudDocRef) return;
+  if(!navigator.onLine){
+    setSyncStatus("err","Net nahi hai — data is device par safe hai, net aate hi cloud me save ho jayega.","⚠ Net nahi, data device par safe hai");
+  }else{
+    setSyncStatus("busy","Cloud me save ho raha hai…","Save ho raha hai…");
+  }
+  clearTimeout(cloudSaveTimer);
+  cloudSaveTimer=setTimeout(cloudSaveNow,500);
+}
+function cloudSaveNow(){
+  if(!cloudDocRef) return Promise.resolve();
+  var json=stateJSON();
+  if(json===lastCloudJSON){ setSyncStatus("ok","Cloud me save ho gaya ✓ "+nowTime(),"✓ Cloud me save hai"); return Promise.resolve(); }
+  var payload={company:state.company, guards:state.guards, stock:state.stock,
+    txns:state.txns, seq:state.seq,
+    updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+  return cloudDocRef.set(payload).then(function(){
+    lastCloudJSON=json;
+    if(stateJSON()!==json) scheduleCloudSave();
+    else setSyncStatus("ok","Cloud me save ho gaya ✓ "+nowTime(),"✓ Cloud me save hai");
+  }).catch(function(err){
+    setSyncStatus("err","Cloud me save nahi ho paya — net check karo. Data is device par safe hai, thodi der me dobara try hoga.","⚠ Cloud save fail — net check karo");
+    clearTimeout(cloudRetryTimer);
+    cloudRetryTimer=setTimeout(function(){ if(currentUser && cloudReady) cloudSaveNow(); },8000);
+  });
+}
+function attachSnapshot(){
+  if(unsubSnapshot) unsubSnapshot();
+  unsubSnapshot=cloudDocRef.onSnapshot(function(doc){
+    if(!doc.exists || doc.metadata.hasPendingWrites) return;
+    var cloud=normalizeState(doc.data()); if(!cloud) return;
+    var json=JSON.stringify(cloud);
+    if(json===stateJSON()){ lastCloudJSON=json; return; }
+    state=cloud; lastCloudJSON=json; cacheLocal(); renderAll();
+    setSyncStatus("ok","Dusri device se naya data sync ho gaya ✓ "+nowTime(),"✓ Cloud me save hai");
+  },function(err){
+    setSyncStatus("err","Cloud se connection me dikkat hai — net check karo.","⚠ Cloud connection dikkat");
+  });
+}
+function finishLogin(user){
+  cloudReady=true;
+  try{ localStorage.setItem("kapilaLastUid",user.uid); }catch(e){}
+  $("userEmail").textContent=user.email||"";
+  $("settingsEmail").textContent=user.email||"—";
+  $("logoutBtn").style.display="";
+  renderAll();
+  $("loginScreen").classList.add("hidden");
+  attachSnapshot();
+}
+function onLoggedIn(user){
+  currentUser=user;
+  cloudDocRef=fbDb.collection("users").doc(user.uid).collection("guardUniform").doc("state");
+  $("loginLoading").textContent="Login ho gaya — cloud se data load ho raha hai…";
+  $("loginLoading").style.display="";
+  $("loginForm").style.display="none";
+  $("loginScreen").classList.remove("hidden");
+  cloudDocRef.get().then(function(doc){
+    var cloud=doc.exists?normalizeState(doc.data()):null;
+    var migKey="kapilaCloudMigrated_"+user.uid;
+    var migrated=false, lastUid=null;
+    try{ migrated=!!localStorage.getItem(migKey); lastUid=localStorage.getItem("kapilaLastUid"); }catch(e){}
+    var localIsMine=(!lastUid || lastUid===user.uid);
+    if((!cloud || !hasData(cloud)) && hasData(state) && !migrated && localIsMine){
+      /* pehla login: is device ka purana data cloud me upload karo */
+      cloudReady=true; lastCloudJSON="";
+      return cloudSaveNow().then(function(){
+        try{ localStorage.setItem(migKey,"1"); }catch(e){}
+        finishLogin(user);
+        toast("Is device ka purana data cloud me upload ho gaya — ab PC aur mobile dono par dikhega.");
+      });
+    }
+    if(cloud){ state=cloud; lastCloudJSON=stateJSON(); cacheLocal(); }
+    try{ localStorage.setItem(migKey,"1"); }catch(e){}
+    finishLogin(user);
+    if(!cloud){ lastCloudJSON=""; cloudSaveNow(); }
+    else setSyncStatus("ok","Cloud se data load ho gaya ✓ "+nowTime(),"✓ Cloud me save hai");
+    toast("Welcome! Data cloud se sync ho gaya hai.");
+  }).catch(function(err){
+    currentUser=null; cloudReady=false;
+    $("loginLoading").style.display="none";
+    $("loginForm").style.display="";
+    if(err && err.code==="permission-denied")
+      showLoginError("Cloud database ki permission band hai (Firestore rules set nahi hain). Firebase Console me rules set karne ke baad hi login khulega.");
+    else
+      showLoginError("Cloud se data load nahi ho paya. Net check karke page refresh karo, ya dobara login karo.");
+    if(fbAuth) fbAuth.signOut();
+  });
+}
+function onLoggedOut(){
+  currentUser=null; cloudReady=false; cloudDocRef=null; lastCloudJSON="";
+  if(unsubSnapshot){ unsubSnapshot(); unsubSnapshot=null; }
+  $("userEmail").textContent=""; $("settingsEmail").textContent="—";
+  $("logoutBtn").style.display="none";
+  $("loginLoading").style.display="none";
+  $("loginForm").style.display="";
+  $("loginScreen").classList.remove("hidden");
+  setSyncStatus("busy","Login karne par data cloud se sync hoga.","Login karo");
+}
+function showLoginError(msg){
+  var e=$("loginError"); e.textContent=msg; e.classList.add("show");
+  $("loginOk").classList.remove("show");
+}
+function showLoginOk(msg){
+  var e=$("loginOk"); e.textContent=msg; e.classList.add("show");
+  $("loginError").classList.remove("show");
+}
+function authErrorText(err){
+  var code=(err&&err.code)||"";
+  if(code==="auth/invalid-email") return "Email sahi format me daalo, jaise naam@gmail.com";
+  if(code==="auth/user-not-found"||code==="auth/wrong-password"||code==="auth/invalid-credential"||code==="auth/invalid-login-credentials")
+    return "Email ya password galat hai. Dhyan se dobara daalo — pehli baar hai to pehle Naya account banao.";
+  if(code==="auth/email-already-in-use") return "Is email se account pehle se bana hai. Naya account mat banao, seedha login karo.";
+  if(code==="auth/weak-password") return "Password kamzor hai — kam se kam 6 character ka password rakho.";
+  if(code==="auth/missing-password") return "Password daalna zaroori hai.";
+  if(code==="auth/network-request-failed") return "Net nahi chal raha. Internet check karke dobara try karo.";
+  if(code==="auth/too-many-requests") return "Bahut baar galat try ho gaya. Thodi der ruk ke dobara try karo, ya password reset kar lo.";
+  if(code==="auth/operation-not-allowed") return "Email/password login abhi band hai. Firebase me Email/Password provider enable karna padega.";
+  return "Kuch dikkat aa gayi ("+code+"). Dobara try karo.";
+}
+function setAuthBusy(busy){
+  authBusy=busy;
+  $("loginBtn").disabled=busy;
+  $("loginBtn").textContent=busy?"Ruko, ho raha hai…":(authMode==="signup"?"Account Banao aur Shuru Karo":"Login Karo");
+}
+function doAuthSubmit(e){
+  e.preventDefault();
+  if(authBusy || !fbAuth) return false;
+  var email=$("loginEmail").value.trim(), pass=$("loginPassword").value;
+  if(!email){ showLoginError("Email daalna zaroori hai."); $("loginEmail").focus(); return false; }
+  if(!pass){ showLoginError("Password daalna zaroori hai."); $("loginPassword").focus(); return false; }
+  if(authMode==="signup" && pass.length<6){ showLoginError("Password kam se kam 6 character ka rakho."); $("loginPassword").focus(); return false; }
+  $("loginError").classList.remove("show"); $("loginOk").classList.remove("show");
+  setAuthBusy(true);
+  var p=authMode==="signup"
+    ? fbAuth.createUserWithEmailAndPassword(email,pass)
+    : fbAuth.signInWithEmailAndPassword(email,pass);
+  p.then(function(){ setAuthBusy(false); $("loginPassword").value=""; })
+   .catch(function(err){ setAuthBusy(false); showLoginError(authErrorText(err)); });
+  return false;
+}
+function toggleAuthMode(){
+  authMode=(authMode==="login")?"signup":"login";
+  $("loginError").classList.remove("show"); $("loginOk").classList.remove("show");
+  if(authMode==="signup"){
+    $("loginTitle").textContent="Naya Account Banao";
+    $("loginSub").textContent="Apna email aur ek password set karo. Isi email/password se PC aur mobile dono par login hoga aur data sync rahega.";
+    $("authToggle").textContent="Account hai? Login karo";
+    $("forgotLink").style.display="none";
+    $("loginPassword").setAttribute("autocomplete","new-password");
+  }else{
+    $("loginTitle").textContent="Login Karo";
+    $("loginSub").textContent="Apna email aur password daalo. Data cloud me save hoga — PC aur mobile dono par wahi data dikhega.";
+    $("authToggle").textContent="Naya account banao";
+    $("forgotLink").style.display="";
+    $("loginPassword").setAttribute("autocomplete","current-password");
+  }
+  setAuthBusy(false);
+}
+function forgotPassword(){
+  if(!fbAuth) return;
+  var email=$("loginEmail").value.trim();
+  if(!email){ showLoginError("Pehle upar apna email daalo, phir Password bhool gaye par click karo."); $("loginEmail").focus(); return; }
+  fbAuth.sendPasswordResetEmail(email).then(function(){
+    showLoginOk("Password reset ka email "+email+" par bhej diya hai. Email kholke naya password set kar lo, phir yahan login karo.");
+  }).catch(function(err){ showLoginError(authErrorText(err)); });
+}
+function doLogout(){
+  if(!fbAuth) return;
+  confirmAction("Logout karein?","Logout ke baad software dobara kholne par email/password se login karna padega. Data cloud me safe rahega.",function(){
+    fbAuth.signOut().then(function(){ toast("Logout ho gaya. Data cloud me safe hai."); });
+  });
+}
+function initFirebase(){
+  if(typeof firebase==="undefined"){
+    $("loginLoading").innerHTML="Cloud (Firebase) load nahi ho paya — net check karke page refresh karo.<br><br><button class=\"btn primary\" onclick=\"location.reload()\">Page Refresh Karo</button>";
+    return;
+  }
+  firebase.initializeApp(firebaseConfig);
+  fbAuth=firebase.auth();
+  fbDb=firebase.firestore();
+  if(fbDb.enablePersistence) fbDb.enablePersistence({synchronizeTabs:true}).catch(function(){});
+  window.addEventListener("offline",function(){
+    if(currentUser) setSyncStatus("err","Net band ho gaya — data is device par safe hai, net aate hi cloud me save ho jayega.","⚠ Net nahi, data device par safe hai");
+  });
+  window.addEventListener("online",function(){
+    if(currentUser && cloudReady){ setSyncStatus("busy","Net aa gaya — cloud me save ho raha hai…","Save ho raha hai…"); cloudSaveNow(); }
+  });
+  fbAuth.onAuthStateChanged(function(user){
+    if(user) onLoggedIn(user); else onLoggedOut();
+  });
+}
+
+/* ================= init ================= */
+(function init(){
+  $("todayChip").textContent=new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  $("sItem").innerHTML=ITEMS.map(function(i){return '<option value="'+i.key+'">'+esc(i.name)+' ('+esc(i.hindi)+')</option>';}).join("");
+  fillSizeOptions("sItem","sSize");
+  $("stockFilter").innerHTML='<option value="all">Sab Items</option>'+ITEMS.map(function(i){return '<option value="'+i.key+'">'+esc(i.name)+'</option>';}).join("");
+  $("gShirt").innerHTML='<option value="">— Size —</option>'+itemMeta("shirt").sizes.map(function(s){return '<option>'+s+'</option>';}).join("");
+  $("gPant").innerHTML='<option value="">— Size —</option>'+itemMeta("pant").sizes.map(function(s){return '<option>'+s+'</option>';}).join("");
+  renderAll();
+  initFirebase();
+})();
+</script>
+</body>
+</html>
