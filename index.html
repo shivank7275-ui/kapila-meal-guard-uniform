@@ -184,6 +184,13 @@ td .who{white-space:nowrap}
 #guardTable td,#guardTable th{padding-left:8px;padding-right:8px}
 #txnTable td[data-label="Date"],#guardTable td[data-label="Size"],#guardTable td[data-label="Joining Date"],td .who-sub.mono{white-space:nowrap}
 .row-actions .btn.small{font-weight:600;color:var(--ink2)}
+.guard-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.selected-guard{font-size:13px;font-weight:600;color:var(--muted);background:var(--grey-bg);border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap;max-width:280px;overflow:hidden;text-overflow:ellipsis}
+.selected-guard.has{color:var(--green);background:var(--green-soft);border-color:#c8ddcf}
+#guardTable tbody tr{cursor:pointer}
+#guardTable tbody tr.selected td{background:var(--green-soft) !important}
+#guardTable tbody tr.selected .sno{color:var(--green);font-weight:700}
+#guardTable td.sno{color:var(--muted);font-weight:600}
 .row-actions .btn.small:hover{color:var(--green)}
 .chip-list{display:flex;gap:5px;flex-wrap:wrap}
 .chip{background:#f2f5f3;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12.5px;white-space:nowrap}
@@ -359,6 +366,10 @@ td .who{white-space:nowrap}
   table.responsive td[data-label=""]::before{display:none}
   table.responsive td[data-label=""]{text-align:left}
   table.responsive td[data-label="S.No"]{display:none}
+  #guardTable table.responsive td[data-label="S.No"]{display:flex}
+  .guard-actions{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .guard-actions .btn{width:100%}
+  .selected-guard{grid-column:1/-1;max-width:none;text-align:center}
   table.responsive .row-actions{justify-content:flex-start;width:100%}
   table.responsive .chip-list{justify-content:flex-end}
   table.responsive .row-actions .btn{flex:1}
@@ -516,7 +527,13 @@ td .who{white-space:nowrap}
           <div class="sub">Sab guards ka record — rank, naam, mobile, joining date, age, height, weight, availability, address aur size</div>
         </div>
         <div class="spacer"></div>
-        <button class="btn primary" onclick="openGuardForm()">New Guard <span class="kbd">F2</span></button>
+        <div class="guard-actions">
+          <span class="selected-guard" id="selectedGuardLabel">List me guard select karo</span>
+          <button class="btn primary" onclick="openGuardForm()">New Guard <span class="kbd">F2</span></button>
+          <button class="btn" onclick="guardAction('view')">Dekho</button>
+          <button class="btn" onclick="guardAction('edit')">Edit</button>
+          <button class="btn danger" onclick="guardAction('delete')">Delete</button>
+        </div>
       </div>
       <div class="panel">
         <div class="panel-body" style="padding-top:12px">
@@ -833,6 +850,7 @@ var STORE_KEY = "kapilaMealGuardUniformV1";
 
 function defaultState(){ return {company:"Kapila Meal", guards:[], stock:[], txns:[], seq:0}; }
 var state = load();
+var selectedGuardId = null;
 function load(){
   try{
     var raw = localStorage.getItem(STORE_KEY);
@@ -1043,6 +1061,8 @@ function renderGuards(){
     return (g.name+" "+guardRank(g)+" "+g.code+" "+(g.mobile||"")+" "+(g.address||"")+" "+(g.presentAddress||"")+" "+(g.availability||"")+" "+(g.prevExp||"")).toLowerCase().indexOf(q)>=0;
   }).sort(function(a,b){ return a.name.localeCompare(b.name); });
   $("guardCount").textContent = state.guards.length ? list.length+" / "+state.guards.length+" guards" : "";
+  if(selectedGuardId && !list.some(function(g){return g.id===selectedGuardId;})) selectedGuardId=null;
+  updateSelectedGuardLabel();
 
   if(!state.guards.length){
     $("guardTable").innerHTML='<div class="empty"><span class="empty-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8" r="3.4"/><path d="M3 20c.7-3.3 3-5 6-5s5.3 1.7 6 5"/><path d="M15.5 5.2a3.4 3.4 0 0 1 0 5.9M17.8 15.4c1.8.7 2.9 2.2 3.2 4.6"/></svg></span><div class="big">Abhi koi guard add nahi hua</div>Pehla guard add karo, phir use uniform issue kar sakoge.<br><button class="btn primary" onclick="openGuardForm()">+ Naya Guard Add Karo</button></div>';
@@ -1058,7 +1078,8 @@ function renderGuards(){
               : g.availability==="On Leave" ? '<span class="badge amber">On Leave</span>'
               : g.availability==="Not Available" ? '<span class="badge red">Not Available</span>' : '—';
     var physical=[g.age?g.age+" saal":"",g.height||"",g.weight||""].filter(Boolean).join(" · ");
-    return '<tr>'+
+    return '<tr class="'+(g.id===selectedGuardId?'selected':'')+'" tabindex="0" aria-selected="'+(g.id===selectedGuardId)+'" onclick="selectGuardRow(event,\''+g.id+'\')" onkeydown="guardRowKey(event,\''+g.id+'\')">'+
+      '<td data-label="S.No" class="num sno">'+(idx+1)+'</td>'+
       '<td data-label="">'+personCell(g.name,g.code||"—",true)+'</td>'+
       '<td data-label="Rank">'+rankBadge(g)+'</td>'+
       '<td data-label="Mobile">'+(g.mobile?'<a href="tel:'+esc(g.mobile)+'">'+esc(g.mobile)+'</a>':'—')+'</td>'+
@@ -1067,14 +1088,32 @@ function renderGuards(){
       '<td data-label="Age / Height / Weight">'+esc(physical||"—")+'</td>'+
       '<td data-label="Size">Shirt '+esc(g.shirtSize||"—")+' / Pant '+esc(g.pantSize||"—")+'</td>'+
       '<td data-label="Uniform Paas Me" class="num"><span><b class="mono">'+held+'</b> pcs</span></td>'+
-      '<td data-label="Status"><span>'+status+'</span></td>'+
-      '<td data-label=""><div class="row-actions">'+
-        '<button class="btn small" onclick="openGuardDetail(\''+g.id+'\')">Dekho</button>'+
-        '<button class="btn small" onclick="openGuardForm(\''+g.id+'\')">Edit</button>'+
-        '<button class="btn small" onclick="deleteGuard(\''+g.id+'\')" aria-label="Delete">Delete</button>'+
-      '</div></td></tr>';
+      '<td data-label="Status"><span>'+status+'</span></td></tr>';
   }).join("");
-  $("guardTable").innerHTML='<div class="table-wrap"><table class="responsive"><thead><tr><th>Guard</th><th>Rank</th><th>Mobile</th><th>Joining Date</th><th>Availability</th><th>Age / Height / Weight</th><th>Size</th><th class="num">Uniform Paas Me</th><th>Status</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+  $("guardTable").innerHTML='<div class="table-wrap"><table class="responsive"><thead><tr><th class="num">S.No</th><th>Guard</th><th>Rank</th><th>Mobile</th><th>Joining Date</th><th>Availability</th><th>Age / Height / Weight</th><th>Size</th><th class="num">Uniform Paas Me</th><th>Status</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
+
+/* ================= guard selection (top Dekho/Edit/Delete) ================= */
+function updateSelectedGuardLabel(){
+  var el=$("selectedGuardLabel"); if(!el) return;
+  var g=selectedGuardId?guardById(selectedGuardId):null;
+  el.textContent=g?("Selected: "+g.name):"List me guard select karo";
+  el.classList.toggle("has",!!g);
+}
+function selectGuardRow(ev,id){
+  if(ev && ev.target && ev.target.closest && ev.target.closest("a,button")) return;
+  selectedGuardId=id;
+  renderGuards();
+}
+function guardRowKey(ev,id){
+  if(ev.key==="Enter" || ev.key===" "){ ev.preventDefault(); selectedGuardId=id; renderGuards(); var r=document.querySelector("#guardTable tr.selected"); if(r) r.focus(); }
+}
+function guardAction(action){
+  var g=selectedGuardId?guardById(selectedGuardId):null;
+  if(!g){ toast("Pehle list me guard select karo"); return; }
+  if(action==="view") openGuardDetail(g.id);
+  else if(action==="edit") openGuardForm(g.id);
+  else if(action==="delete") deleteGuard(g.id);
 }
 
 /* ================= render: stock ================= */
@@ -1221,6 +1260,7 @@ function deleteGuard(id){
   var text=g.name+" ka record delete ho jayega."+(held?" Uske paas abhi "+held+" pcs uniform hai — pehle return/lost entry kar lo to hisaab saaf rahega.":"")+(hasTxns?" Uski purani issue/return entries register me rahengi.":"");
   confirmAction("Guard delete karein?",text,function(){
     state.guards=state.guards.filter(function(x){return x.id!==id;});
+    if(selectedGuardId===id) selectedGuardId=null;
     save(); renderAll(); toast(g.name+" delete ho gaya.");
   });
 }
