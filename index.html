@@ -28,22 +28,51 @@ a:hover{text-decoration:underline}
 
 /* ===== desktop app frame ===== */
 .app{display:flex;flex-direction:column;min-height:100vh}
-.titlebar{background:var(--navy2);color:#fff;display:flex;align-items:center;gap:14px;padding:9px 16px;border-bottom:2px solid #c9a227}
+.titlebar{background:var(--navy2);color:#fff;display:flex;align-items:center;gap:14px;padding:9px 16px;border-bottom:2px solid #c9a227;position:sticky;top:0;z-index:45}
 .titlebar .co{font-size:17px;font-weight:700;letter-spacing:.01em;white-space:nowrap}
 .titlebar .sep{color:#7e97ad}
 .titlebar .mod{font-size:13px;color:#c7d5e2;white-space:nowrap}
 .titlebar .spacer{flex:1}
 .titlebar .date{font-size:12px;color:#c7d5e2;white-space:nowrap}
-.menubar{background:#e8edf2;border-bottom:1px solid var(--line);display:flex;align-items:stretch;padding:5px 10px 0;gap:2px;flex-wrap:wrap}
-.menubar button{background:none;border:1px solid transparent;border-bottom:0;color:var(--ink2);padding:7px 16px 8px;font-size:13px;font-weight:700;border-radius:3px 3px 0 0;min-height:34px}
-.menubar button:hover{background:#dbe4ed;color:var(--ink)}
-.menubar button.active{background:#fff;border-color:var(--line);color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
-.menubar .count{font-weight:400;color:var(--muted);font-size:12px}
-.menubar .count.low{color:var(--red);font-weight:700}
-.toolbar-bar{background:#f2f5f8;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:7px 12px;flex-wrap:wrap}
-.toolbar-bar .tb-label{font-size:12px;color:var(--muted);font-weight:700;margin-right:2px}
-.toolbar-bar .spacer{flex:1}
-.toolbar-bar .tb-note{font-size:12px;color:var(--muted)}
+/* 3-line (hamburger) menu button + left drawer */
+.menu-btn{flex:0 0 auto;width:42px;height:36px;min-height:36px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:#274a6b;border:1px solid #7e97ad;border-radius:2px;padding:0}
+.menu-btn span{display:block;width:20px;height:2.5px;background:#fff;border-radius:2px}
+.menu-btn:hover{background:#31587e;border-color:#c9a227}
+.menu-btn:active{background:#1d3a56}
+.menu-btn:focus-visible{outline:2px solid #c9a227;outline-offset:2px}
+.drawer-scrim{position:fixed;inset:0;background:rgba(20,34,48,.5);display:none;z-index:70}
+.drawer-scrim.open{display:block;animation:scrimIn .2s ease}
+@keyframes scrimIn{from{opacity:0}to{opacity:1}}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:292px;max-width:86vw;background:#f2f5f8;border-right:1px solid #5f7488;box-shadow:4px 0 0 rgba(20,34,48,.25);z-index:80;transform:translateX(-102%);visibility:hidden;transition:transform .22s ease,visibility 0s .22s;display:flex;flex-direction:column;overflow-y:auto}
+.drawer.open{transform:translateX(0);visibility:visible;transition:transform .22s ease}
+.drawer-head{background:var(--navy2);color:#fff;padding:12px 16px;border-bottom:2px solid #c9a227;display:flex;align-items:flex-start;gap:10px}
+.drawer-head .co{font-size:16px;font-weight:700}
+.drawer-head .mod{font-size:12px;color:#c7d5e2;margin-top:1px}
+.drawer-head .x{margin-left:auto;border:1px solid #7e97ad;background:#274a6b;color:#fff;width:30px;height:26px;min-height:26px;font-size:12px;line-height:1;flex:0 0 30px}
+.drawer-head .x:hover{background:#a4261c;border-color:#a4261c}
+.drawer-body{padding:12px 12px 16px;flex:1}
+.drawer-label{font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:14px 2px 7px}
+.drawer-label:first-child{margin-top:2px}
+.drawer-nav{display:flex;flex-direction:column;border:1px solid var(--line);background:#fff}
+.drawer-nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line2);color:var(--ink2);padding:11px 12px;font-size:13.5px;font-weight:700;min-height:44px}
+.drawer-nav button:last-child{border-bottom:0}
+.drawer-nav button svg{width:19px;height:19px;flex:0 0 19px;color:var(--navy)}
+.drawer-nav button:hover{background:#e9f1f9;color:var(--ink)}
+.drawer-nav button.active{background:var(--navy);color:#fff;box-shadow:inset 3px 0 0 #c9a227}
+.drawer-nav button.active svg{color:#e8c877}
+.drawer-nav .count{margin-left:auto;font-weight:400;color:var(--muted);font-size:12px;white-space:nowrap}
+.drawer-nav button.active .count{color:#c7d5e2}
+.drawer-nav .count.low{color:var(--red);font-weight:700}
+.drawer-nav button.active .count.low{color:#f0a49c}
+.drawer-entry{display:flex;flex-direction:column;gap:7px}
+.drawer-entry .btn{width:100%;justify-content:flex-start;min-height:38px;font-size:13px;padding:8px 12px}
+.drawer-entry .btn .key{margin-left:auto;font-weight:400;font-size:11.5px;color:var(--muted)}
+.drawer-entry .btn.primary .key{color:#b9cbdc}
+.drawer-foot{border-top:1px solid var(--line);background:#e8edf2;padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:12px;color:var(--ink2)}
+.drawer-foot .who-mail{font-weight:700;word-break:break-all}
+.drawer-foot #syncStatus{display:block;margin:3px 0 10px;color:var(--muted)}
+.drawer-foot .btn{width:100%;min-height:36px}
+@media (prefers-reduced-motion:reduce){.drawer{transition:none}.drawer-scrim.open{animation:none}}
 .main{flex:1;width:100%;max-width:1280px;margin:0 auto;padding:14px 14px 52px}
 .statusbar{position:fixed;left:0;right:0;bottom:0;background:#e8edf2;border-top:1px solid var(--line);display:flex;font-size:12px;color:var(--ink2);z-index:40;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 .statusbar span{padding:5px 14px;border-right:1px solid var(--line2);white-space:nowrap}
@@ -177,7 +206,6 @@ td.num,th.num{text-align:right}
 /* ===== toast / mobile nav ===== */
 .toast{position:fixed;left:50%;bottom:calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);background:var(--navy2);border:1px solid #c9a227;color:#fff;font-weight:700;font-size:12.5px;padding:10px 18px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:90;max-width:min(92vw,520px);text-align:center}
 .toast.show{opacity:1}
-.bottom-nav{display:none}
 .settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
 .settings-grid .panel{margin-bottom:0}
 .file-label{display:inline-flex}
@@ -217,11 +245,8 @@ td.num,th.num{text-align:right}
   .titlebar .mod{display:none}
   .titlebar .sep{display:none}
   .titlebar .date{font-size:11px}
-  .menubar{display:none}
   .statusbar{display:none}
-  .toolbar-bar{padding:7px 10px}
-  .toolbar-bar .tb-note{display:none}
-  .toolbar-bar .tb-label{display:none}
+  .menu-btn{width:44px;height:40px}
   .dash-grid{grid-template-columns:minmax(0,1fr)}
   #dashItems table{font-size:12px}
   #dashItems th,#dashItems td{padding:6px 5px;white-space:normal}
@@ -229,8 +254,7 @@ td.num,th.num{text-align:right}
   #dashItems .who-sub{display:none}
   #dashItems .badge{font-size:10.5px;padding:1px 4px}
   #dashStats td{padding:7px 10px}
-  .toolbar-bar .btn{flex:1;min-width:calc(50% - 6px)}
-  .main{padding:12px 10px calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .main{padding:12px 10px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .settings-grid{grid-template-columns:1fr}
   .form-grid{grid-template-columns:1fr}
   .detail-grid{grid-template-columns:1fr 1fr}
@@ -239,10 +263,6 @@ td.num,th.num{text-align:right}
   .txn-row{grid-template-columns:1.4fr 1fr 58px 30px}
   .toolbar .grow{max-width:none}
   .toolbar-count{margin-left:0}
-  .bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;background:var(--navy2);border-top:2px solid #c9a227;z-index:50;padding:4px 4px calc(4px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  .bottom-nav button{background:none;border:0;color:#a9bfd2;font-size:10.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;min-height:50px}
-  .bottom-nav button svg{width:19px;height:19px}
-  .bottom-nav button.active{color:#fff;background:#274a6b;box-shadow:inset 0 2px 0 #c9a227}
   table.responsive thead{display:none}
   table.responsive,table.responsive tbody,table.responsive tr,table.responsive td{display:block;width:100%}
   table.responsive tr{border-bottom:2px solid var(--line);padding:6px 0}
@@ -254,11 +274,11 @@ td.num,th.num{text-align:right}
   .modal-body{padding:14px 12px}
   .modal-foot .btn{flex:1}
   .slip{padding:16px 14px}
-  .toast{bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .toast{bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 }
 @media print{
   body{background:#fff}
-  .app,.bottom-nav,.overlay,.toast{display:none !important}
+  .app,.drawer,.drawer-scrim,.overlay,.toast{display:none !important}
   #printArea{display:block;padding:10px}
 }
 </style>
@@ -298,6 +318,7 @@ td.num,th.num{text-align:right}
 
 <div class="app">
   <header class="titlebar">
+    <button class="menu-btn" id="menuBtn" onclick="toggleMenu()" aria-label="Menu kholo" aria-controls="sideDrawer" aria-expanded="false"><span></span><span></span><span></span></button>
     <span class="co" data-company>Kapila Meal</span>
     <span class="sep">|</span>
     <span class="mod">Guard &amp; Uniform Management</span>
@@ -305,24 +326,38 @@ td.num,th.num{text-align:right}
     <span class="sync-chip" id="syncChip"></span>
     <span class="date" id="todayChip"></span>
   </header>
-  <nav class="menubar" id="sideNav">
-    <button data-view="dashboard" class="active">Dashboard</button>
-    <button data-view="guards">Guard Master <span class="count" id="navGuardCount">(0)</span></button>
-    <button data-view="stock">Stock Register <span class="count low" id="navLowCount" style="display:none"></span></button>
-    <button data-view="txns">Issue / Return Register</button>
-    <button data-view="settings">Settings &amp; Backup</button>
-  </nav>
-  <div class="toolbar-bar">
-    <span class="tb-label">Entry:</span>
-    <button class="btn" onclick="openGuardForm()">New Guard (F2)</button>
-    <button class="btn primary" onclick="openTxnForm('issue')">Uniform Issue (F3)</button>
-    <button class="btn" onclick="openTxnForm('return')">Uniform Return</button>
-    <button class="btn" onclick="openStockForm()">Stock Add (F4)</button>
-    <span class="spacer"></span>
-    <span class="tb-note" id="syncStatus"></span>
-    <span class="tb-note" id="userEmail"></span>
-    <button class="btn small" id="logoutBtn" onclick="doLogout()" style="display:none">Logout</button>
-  </div>
+  <div class="drawer-scrim" id="drawerScrim" onclick="closeMenu()"></div>
+  <aside class="drawer" id="sideDrawer" aria-label="Menu" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <div class="co" data-company>Kapila Meal</div>
+        <div class="mod">Guard &amp; Uniform Management</div>
+      </div>
+      <button class="x" onclick="closeMenu()" aria-label="Menu band karo">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-label">Menu</div>
+      <nav class="drawer-nav" id="sideNav">
+        <button data-view="dashboard" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.5" y="3.5" width="7" height="9" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="5.5" rx="1.5"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.5"/><rect x="3.5" y="15" width="7" height="5.5" rx="1.5"/></svg>Dashboard</button>
+        <button data-view="guards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8" r="3.4"/><path d="M3 20c.7-3.3 3-5 6-5s5.3 1.7 6 5"/><path d="M15.5 5.2a3.4 3.4 0 0 1 0 5.9M17.8 15.4c1.8.7 2.9 2.2 3.2 4.6"/></svg>Guard Master<span class="count" id="navGuardCount">(0)</span></button>
+        <button data-view="stock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3.5 7.5L12 3.5l8.5 4v9L12 20.5l-8.5-4v-9z"/><path d="M3.5 7.5L12 11.5l8.5-4M12 11.5v9"/></svg>Stock Register<span class="count low" id="navLowCount" style="display:none"></span></button>
+        <button data-view="txns"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13M13.5 3.5L17 7l-3.5 3.5M20 17H7M10.5 13.5L7 17l3.5 3.5"/></svg>Issue / Return Register</button>
+        <button data-view="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>Settings &amp; Backup</button>
+      </nav>
+      <div class="drawer-label">Entry</div>
+      <div class="drawer-entry">
+        <button class="btn" onclick="closeMenu();openGuardForm()">New Guard<span class="key">F2</span></button>
+        <button class="btn primary" onclick="closeMenu();openTxnForm('issue')">Uniform Issue<span class="key">F3</span></button>
+        <button class="btn" onclick="closeMenu();openTxnForm('return')">Uniform Return</button>
+        <button class="btn" onclick="closeMenu();openStockForm()">Stock Add<span class="key">F4</span></button>
+      </div>
+    </div>
+    <div class="drawer-foot">
+      <div class="who-mail" id="userEmail"></div>
+      <span id="syncStatus"></span>
+      <button class="btn" id="logoutBtn" onclick="closeMenu();doLogout()" style="display:none">Logout</button>
+    </div>
+  </aside>
   <main class="main">
 
 
@@ -508,14 +543,6 @@ td.num,th.num{text-align:right}
 <footer class="statusbar" id="statusBar"></footer>
 </div>
 
-<!-- Mobile bottom nav -->
-<nav class="bottom-nav" id="bottomNav">
-  <button data-view="dashboard" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.5" y="3.5" width="7" height="9" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="5.5" rx="1.5"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.5"/><rect x="3.5" y="15" width="7" height="5.5" rx="1.5"/></svg>Dashboard</button>
-  <button data-view="guards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8" r="3.4"/><path d="M3 20c.7-3.3 3-5 6-5s5.3 1.7 6 5"/><path d="M15.5 5.2a3.4 3.4 0 0 1 0 5.9M17.8 15.4c1.8.7 2.9 2.2 3.2 4.6"/></svg>Guards</button>
-  <button data-view="stock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3.5 7.5L12 3.5l8.5 4v9L12 20.5l-8.5-4v-9z"/><path d="M3.5 7.5L12 11.5l8.5-4M12 11.5v9"/></svg>Stock</button>
-  <button data-view="txns"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13M13.5 3.5L17 7l-3.5 3.5M20 17H7M10.5 13.5L7 17l3.5 3.5"/></svg>Issue/Return</button>
-  <button data-view="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>Settings</button>
-</nav>
 
 <!-- ============ GUARD FORM ============ -->
 <div class="overlay" id="guardOverlay" role="dialog" aria-modal="true" aria-labelledby="guardFormTitle">
@@ -778,7 +805,7 @@ document.querySelectorAll(".overlay").forEach(function(o){
   o.addEventListener("click",function(e){ if(e.target===o) o.classList.remove("open"); });
 });
 document.addEventListener("keydown",function(e){
-  if(e.key==="Escape") document.querySelectorAll(".overlay.open").forEach(function(o){o.classList.remove("open");});
+  if(e.key==="Escape"){ document.querySelectorAll(".overlay.open").forEach(function(o){o.classList.remove("open");}); closeMenu(); }
   if(document.querySelector(".overlay.open")) return;
   if(e.key==="F2"){ e.preventDefault(); openGuardForm(); }
   else if(e.key==="F3"){ e.preventDefault(); openTxnForm("issue"); }
@@ -786,12 +813,27 @@ document.addEventListener("keydown",function(e){
 });
 
 /* ================= navigation ================= */
+function openMenu(){
+  $("sideDrawer").classList.add("open"); $("sideDrawer").setAttribute("aria-hidden","false");
+  $("drawerScrim").classList.add("open");
+  $("menuBtn").setAttribute("aria-expanded","true"); $("menuBtn").setAttribute("aria-label","Menu band karo");
+  document.body.style.overflow="hidden";
+}
+function closeMenu(){
+  var d=$("sideDrawer"); if(!d || !d.classList.contains("open")) return;
+  d.classList.remove("open"); d.setAttribute("aria-hidden","true");
+  $("drawerScrim").classList.remove("open");
+  $("menuBtn").setAttribute("aria-expanded","false"); $("menuBtn").setAttribute("aria-label","Menu kholo");
+  document.body.style.overflow="";
+}
+function toggleMenu(){ $("sideDrawer").classList.contains("open") ? closeMenu() : openMenu(); }
 function showView(name){
   document.querySelectorAll(".view").forEach(function(v){ v.classList.toggle("active", v.id==="view-"+name); });
-  document.querySelectorAll("#sideNav button,#bottomNav button").forEach(function(b){ b.classList.toggle("active", b.dataset.view===name); });
+  document.querySelectorAll("#sideNav button").forEach(function(b){ b.classList.toggle("active", b.dataset.view===name); });
+  closeMenu();
   window.scrollTo({top:0});
 }
-document.querySelectorAll("#sideNav button,#bottomNav button").forEach(function(b){
+document.querySelectorAll("#sideNav button").forEach(function(b){
   b.addEventListener("click",function(){ showView(b.dataset.view); });
 });
 
@@ -813,7 +855,7 @@ function renderDashboard(){
 
   if(state.guards.length===0 && state.stock.length===0){
     $("onboard").innerHTML =
-      '<div class="info-bar"><b>Shuruaat:</b><span>1. Stock Add (F4) se store ka uniform daalo &nbsp;&rarr;&nbsp; 2. New Guard (F2) se guard banao &nbsp;&rarr;&nbsp; 3. Uniform Issue (F3) se set issue karo. Isi order me hisaab pehle din se saaf rahega.</span></div>';
+      '<div class="info-bar"><b>Shuruaat:</b><span>Upar left side ke 3 line wale menu button se: 1. Stock Add (F4) se store ka uniform daalo &nbsp;&rarr;&nbsp; 2. New Guard (F2) se guard banao &nbsp;&rarr;&nbsp; 3. Uniform Issue (F3) se set issue karo. Isi order me hisaab pehle din se saaf rahega.</span></div>';
   } else $("onboard").innerHTML="";
 
   var sumRow=function(label,value,note,bad){
