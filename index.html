@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<title>Kapila Security — Guard &amp; Uniform Management</title>
+<title>Kapila Meal — Guard &amp; Uniform Management</title>
 <style>
 :root{
   --ink:#171233; --ink2:#3d3866; --muted:#7a76a3;
@@ -882,7 +882,7 @@ body:not(.authed){overflow:hidden}
 <div id="loginScreen">
   <div class="login-brand">
     <div class="brand"><span class="logo-mark on-dark"><svg viewBox="0 0 24 24" fill="#f5c542" aria-hidden="true"><path d="M12 21c0-6 1-11 5-15-6 0-11 2-13.5 7C2 16.5 4 20 7.5 21c-.6-4 .8-8 4-10.5C9.6 13.5 9 17 9.6 21H12z"/><path d="M13.5 21c.3-5 2.4-9.4 7-12.5.3 6-2 10.4-7 12.5z" opacity=".75"/></svg><svg style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.6v5.2c0 4.6-3 8-7 9.7-4-1.7-7-5.1-7-9.7V5.6L12 3z"/><path d="M12 7.2l1.1 2.3 2.5.35-1.8 1.75.45 2.5L12 13l-2.25 1.2.45-2.5-1.8-1.75 2.5-.35L12 7.2z" fill="#e3b959" stroke="none"/></svg></span>
-      <div><div class="co" data-company>Kapila Security</div><div class="mod">Guard &amp; Uniform Management</div></div>
+      <div><div class="co" data-company>Kapila Meal</div><div class="mod">Guard &amp; Uniform Management</div></div>
     </div>
     <h2>Guard aur uniform ka poora hisaab, ek hi jagah.</h2>
     <p class="lede">Guard ka record, size-wise uniform stock aur issue-return register &mdash; saaf, surakshit aur hamesha haath me.</p>
@@ -955,7 +955,7 @@ body:not(.authed){overflow:hidden}
   <aside class="drawer" id="sideDrawer" aria-label="Menu">
     <div class="drawer-head">
       <span class="logo-mark on-dark"><svg viewBox="0 0 24 24" fill="#f5c542" aria-hidden="true"><path d="M12 21c0-6 1-11 5-15-6 0-11 2-13.5 7C2 16.5 4 20 7.5 21c-.6-4 .8-8 4-10.5C9.6 13.5 9 17 9.6 21H12z"/><path d="M13.5 21c.3-5 2.4-9.4 7-12.5.3 6-2 10.4-7 12.5z" opacity=".75"/></svg></span>
-      <div><div class="co" data-company>Kapila Security</div><div class="mod">Guard &amp; Uniform Management</div></div>
+      <div><div class="co" data-company>Kapila Meal</div><div class="mod">Guard &amp; Uniform Management</div></div>
       <button class="x" onclick="closeMenu()" aria-label="Menu band karo">✕</button>
     </div>
     <div class="drawer-body">
@@ -1150,7 +1150,7 @@ body:not(.authed){overflow:hidden}
           <div class="panel-body">
             <div class="field" style="margin-bottom:14px">
               <label for="companyInput">Company ka naam <span class="hint">(slip aur screen par yahi dikhega)</span></label>
-              <input type="text" id="companyInput" value="Kapila Security" maxlength="60">
+              <input type="text" id="companyInput" value="Kapila Meal" maxlength="60">
             </div>
             <button class="btn primary" onclick="saveCompany()">Naam Save Karo</button>
           </div>
@@ -1369,7 +1369,7 @@ var TYPE_LABEL = {issue:"Issue", "return":"Return", lost:"Lost", damage:"Damage"
 var TYPE_BADGE = {issue:"blue", "return":"green", lost:"red", damage:"amber"};
 var STORE_KEY = "kapilaMealGuardUniformV1";
 
-function defaultState(){ return {company:"Kapila Security", guards:[], stock:[], txns:[], seq:0}; }
+function defaultState(){ return {company:"Kapila Meal", guards:[], stock:[], txns:[], seq:0}; }
 /* backup/cloud/local data ko saaf-suthra karo — aadhi-adhuri file se software crash na ho */
 function normalizeState(d){
   if(!d || !Array.isArray(d.guards)) return null;
@@ -1401,7 +1401,7 @@ function normalizeState(d){
   }).filter(function(t){return t.items.length;});
   var seq=typeof d.seq==="number"?d.seq:0;
   txns.forEach(function(t){ var m=String(t.slip).match(/(\d+)\s*$/); if(m) seq=Math.max(seq,parseInt(m[1],10)); });
-  var co=str(d.company).trim(); if(!co||/^kapila\s+meal$/i.test(co)) co="Kapila Security"; /* 2026-12-30 rename: purana stored naam ab Kapila Security dikhega */
+  var co=str(d.company).trim(); if(!co||/^kapila\s+meal$/i.test(co)) co="Kapila Meal"; /* 2026-12-30 rename: purana stored naam ab Kapila Meal dikhega */
   return {company:co, guards:guards, stock:stock, txns:txns, seq:seq};
 }
 var state = load();
@@ -2125,7 +2125,7 @@ function renderAll(){
   document.querySelectorAll("[data-company]").forEach(function(el){ el.textContent=state.company; });
   var hc=$("heroCompany");
   if(hc){
-    var parts=String(state.company||"Kapila Security").trim().split(/\s+/);
+    var parts=String(state.company||"Kapila Meal").trim().split(/\s+/);
     hc.innerHTML=parts.length>1
       ? esc(parts.slice(0,-1).join(" "))+' <span class="gold">'+esc(parts[parts.length-1])+'</span>'
       : esc(state.company);
