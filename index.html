@@ -281,7 +281,7 @@ td .who{white-space:nowrap}
 /* stock bars + chart + quick actions */
 .stock-bars{padding:2px 22px 16px}
 .stock-bars-head{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--ink2);background:#f1f0fb;border-radius:8px;padding:7px 12px;margin-bottom:6px}
-.bar-row{display:flex;align-items:center;gap:12px;padding:7px 4px}
+.bar-row{display:flex;align-items:center;gap:12px;padding:5.5px 4px}
 .bar-row .bar-item{display:flex;align-items:center;gap:9px;width:118px;flex:0 0 118px;font-weight:700;font-size:13.5px}
 .bar-row .bar-item svg{width:20px;height:20px;color:var(--ink2);flex:0 0 20px}
 .bar-track{flex:1;height:9px;border-radius:99px;background:#e9e7f8;overflow:hidden}
@@ -745,9 +745,9 @@ tfoot td{background:rgba(34,211,238,.10);border-top:1px solid rgba(45,212,238,.3
 .chart-legend{color:var(--ink2)}
 .chart-legend i{box-shadow:0 0 9px currentColor}
 .donut-wrap{display:flex;align-items:center;gap:6px;padding:2px 14px 16px}
-.donut-svg{flex:0 0 164px;width:164px;height:164px}
-.donut-legend{flex:1;min-width:0;display:flex;flex-direction:column;gap:9px}
-.donut-row{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink2);font-weight:600}
+.donut-svg{flex:0 0 176px;width:176px;height:176px}
+.donut-legend{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.donut-row{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink2);font-weight:600}
 .donut-row i{flex:0 0 11px;width:11px;height:11px;border-radius:50%}
 .donut-row .dn-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .donut-row .dn-val{margin-left:auto;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -888,7 +888,7 @@ body:not(.authed){overflow:hidden}
     <p class="lede">Guard ka record, size-wise uniform stock aur issue-return register &mdash; saaf, surakshit aur hamesha haath me.</p>
     <div class="feat-list">
       <div class="feat"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><div><b>Guard record</b><span>Age, height, weight, availability, address aur previous experience ke saath</span></div></div>
-      <div class="feat"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><div><b>Size-wise stock</b><span>Shirt, pant, seeti, dori, topi, badge, belt, star &mdash; low-stock alert ke saath</span></div></div>
+      <div class="feat"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><div><b>Size-wise stock</b><span>Shirt, pant, seeti, dori, topi, badge, belt, star, jacket, joote &mdash; low-stock alert ke saath</span></div></div>
       <div class="feat"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><div><b>Issue / return slip</b><span>Har entry ki signature wali slip, print ya download</span></div></div>
       <div class="feat"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><div><b>Cloud sync</b><span>PC aur mobile dono par wahi data, apne aap save</span></div></div>
     </div>
@@ -1342,7 +1342,9 @@ var ITEMS = [
   {key:"topi",  name:"Topi",   hindi:"Cap",          sizes:["Free Size","S","M","L","XL"]},
   {key:"badge", name:"Badge",  hindi:"Baich",        sizes:["Free Size"]},
   {key:"belt",  name:"Belt",   hindi:"Belt",         sizes:["Free Size","32","34","36","38","40","42","44"]},
-  {key:"star",  name:"Star",   hindi:"Star",         sizes:["1 Star","2 Star","3 Star","Free Size"]}
+  {key:"star",  name:"Star",   hindi:"Star",         sizes:["1 Star","2 Star","3 Star","Free Size"]},
+  {key:"jacket",name:"Jacket", hindi:"Jacket",       sizes:["S","M","L","XL","XXL","Free Size"]},
+  {key:"joote", name:"Joote",  hindi:"Shoes",        sizes:["6","7","8","9","10","11","Free Size"]}
 ];
 var ITEM_ICONS = {
   shirt:'<path d="M8.5 4L3.5 6.8l1.8 3.7L7.5 9.4V20h9V9.4l2.2 1.1 1.8-3.7L15.5 4a3.6 3.6 0 0 1-7 0z"/><path d="M12 7.5V20"/>',
@@ -1352,7 +1354,9 @@ var ITEM_ICONS = {
   topi:'<path d="M5 15.5v-1.8a7 7 0 0 1 14 0v1.8"/><path d="M3 18.2c6-1.9 12-1.9 18 0"/><path d="M12 6.7v8.8"/>',
   badge:'<circle cx="12" cy="9.5" r="5.2"/><path d="M12 6.8l.9 1.8 2 .3-1.45 1.4.35 2L12 11.4l-1.8.9.35-2L9.1 8.9l2-.3L12 6.8z" fill="currentColor" stroke="none"/><path d="M8.8 13.8L7 20.5l5-2.7 5 2.7-1.8-6.7"/>',
   belt:'<rect x="3" y="9" width="18" height="6" rx="1"/><rect x="10" y="10.4" width="4" height="3.2" rx=".6"/><path d="M6.5 12h.01M17.5 12h.01" stroke-width="2.4"/>',
-  star:'<path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8L12 3.6z"/>'
+  star:'<path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8L12 3.6z"/>',
+  jacket:'<path d="M9.2 3.8L5 5.6 3.2 15l2.8.7 1-4.2v9h10v-9l1 4.2 2.8-.7L19 5.6l-4.2-1.8a3 3 0 0 1-5.6 0z"/><path d="M12 6.5v14"/><path d="M9.2 15.8h1.9M12.9 15.8h1.9"/>',
+  joote:'<path d="M3 16.8V14c3-.4 5-1.5 6.6-3.5l1.5-1.9c.5-.6 1.3-.6 1.9-.1l2 1.6c1.7 1.3 3.8 2 6 2.3v4.4H3z"/><path d="M3 19.6h18"/><path d="M10.6 10.9l1.9 1.5M12.9 12.3l1.9 1.4"/>'
 };
 function itemIcon(key){
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ITEM_ICONS[key]||"")+'</svg>';
@@ -1560,7 +1564,7 @@ syncMenuState();
 var PAGE_TITLES={
   dashboard:["Dashboard","Guard strength, uniform stock aur pending kaam ka summary"],
   guards:["Guard Master","Sab guards ka record — rank, naam, mobile, joining, address aur size"],
-  stock:["Stock Register","Shirt, pant, seeti, dori, topi, badge, belt, star — size ke hisab se stock"],
+  stock:["Stock Register","Shirt, pant, seeti, dori, topi, badge, belt, star, jacket, joote — size ke hisab se stock"],
   txns:["Issue / Return Register","Kis guard ko kab, kya diya — return, lost aur damage ka bhi record"],
   reports:["Reports","Guard list, stock aur issue/return ki Excel (CSV) report download karo"],
   settings:["Settings & Backup","Company naam, Excel/CSV report aur data backup"]
@@ -1607,7 +1611,7 @@ function showView(name){
   if(name==="stock"){
     if(window.__stockVia==="register"){ $("pageTitle").textContent="Stock Register"; $("pageSub").textContent="Size-wise stock — store me kitna, guards ke paas kitna"; }
     else if(stockMode==="item"){ $("pageTitle").textContent="Uniform Stock — Item Wise"; $("pageSub").textContent="Har item ka kul stock — store me aur guards ke paas"; }
-    else { $("pageTitle").textContent="Uniform Stock — Size Wise"; $("pageSub").textContent="Shirt, pant, seeti, dori, topi, badge, belt, star — size ke hisab se stock"; }
+    else { $("pageTitle").textContent="Uniform Stock — Size Wise"; $("pageSub").textContent="Shirt, pant, seeti, dori, topi, badge, belt, star, jacket, joote — size ke hisab se stock"; }
     updateStockTabs();
   }
   closeMenu(); closeDropdowns();
@@ -1627,7 +1631,8 @@ document.addEventListener("click",function(e){
    aur uniform item — har shabd match hona chahiye, order matter nahi karta. */
 var ITEM_ALIASES={shirt:"shirt uniform",pant:"pant trouser uniform",seeti:"seeti whistle uniform",
   dori:"dori cord lanyard uniform",topi:"topi cap uniform",badge:"badge baich uniform",
-  belt:"belt uniform",star:"star uniform"};
+  belt:"belt uniform",star:"star uniform",jacket:"jacket coat uniform",
+  joote:"joote jute shoes shoe footwear uniform"};
 var searchResultList=[], searchActiveIdx=-1;
 function searchNorm(v){ return String(v==null?"":v).toLowerCase().replace(/[-_\/.,]+/g," ").replace(/\s+/g," ").trim(); }
 function searchMatch(hay,tokens){
@@ -1674,7 +1679,7 @@ function globalSearchInput(){
     var g=guardById(t.guardId);
     html+='<button type="button" role="option" data-sr="'+idx+'" onclick="searchChoose('+idx+')" onmouseenter="searchHighlight('+idx+')"><span class="initials-chip">'+esc(t.slip.replace(/^KM-?/i,""))+'</span><span class="sr-main"><span class="sr-name">Slip '+esc(t.slip)+'</span><span class="sr-sub">'+esc(TYPE_LABEL[t.type])+' \u00b7 '+esc(g?g.name:"")+' \u00b7 '+fmtDate(t.date)+'</span></span><span class="sr-tag">Slip</span></button>';
   });
-  box.innerHTML=html||'<div class="sr-empty"><b>Koi guard/item/slip nahi mila</b>Naam, guard code (jaise G001), slip no (jaise KM-0023), mobile, address ya item (shirt, topi, belt\u2026) likh ke dekho.</div>';
+  box.innerHTML=html||'<div class="sr-empty"><b>Koi guard/item/slip nahi mila</b>Naam, guard code (jaise G001), slip no (jaise KM-0023), mobile, address ya item (shirt, jacket, joote, shoes\u2026) likh ke dekho.</div>';
   box.classList.add("open");
   input.setAttribute("aria-expanded","true");
 }
@@ -1850,12 +1855,15 @@ function renderDashboard(){
   /* donut: Uniform Issue by Item — guards ke paas wala asli count */
   var donutCats=[
     {name:"Shirt",keys:["shirt"],color:"#a855f7"},
-    {name:"Pant",keys:["pant"],color:"#0ea5e9"},
-    {name:"Topi (Cap)",keys:["topi"],color:"#f59e0b"},
+    {name:"Pant",keys:["pant"],color:"#3b82f6"},
+    {name:"Topi (Cap)",keys:["topi"],color:"#f97316"},
     {name:"Badge",keys:["badge"],color:"#22c55e"},
     {name:"Belt",keys:["belt"],color:"#ef4444"},
     {name:"Dori (Lanyard)",keys:["dori"],color:"#94a3b8"},
-    {name:"Others",keys:["seeti","star"],color:"#38bdf8"}
+    {name:"Seeti (Whistle)",keys:["seeti"],color:"#22d3ee"},
+    {name:"Star",keys:["star"],color:"#facc15"},
+    {name:"Jacket",keys:["jacket"],color:"#d946ef"},
+    {name:"Joote (Shoes)",keys:["joote"],color:"#a3e635"}
   ];
   donutCats.forEach(function(c){
     c.count=c.keys.reduce(function(n,k){return n+itemTotals(k).held;},0);
@@ -2032,7 +2040,7 @@ function renderStock(){
   var list=state.stock.filter(function(e){
     if(f!=="all" && e.item!==f) return false;
     if(!q) return true;
-    return searchMatch(itemMeta(e.item).name+" "+itemMeta(e.item).hindi+" "+e.size, q.split(/\s+/));
+    return searchMatch(itemMeta(e.item).name+" "+itemMeta(e.item).hindi+" "+(ITEM_ALIASES[e.item]||"")+" "+e.size, q.split(/\s+/));
   }).sort(function(a,b){
     var ia=ITEMS.findIndex(function(i){return i.key===a.item;}), ib=ITEMS.findIndex(function(i){return i.key===b.item;});
     return ia-ib || String(a.size).localeCompare(String(b.size),undefined,{numeric:true});
@@ -2051,7 +2059,7 @@ function renderStock(){
     return;
   }
   if(!state.stock.length){
-    $("stockTable").innerHTML='<div class="empty"><span class="empty-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3.5 7.5L12 3.5l8.5 4v9L12 20.5l-8.5-4v-9z"/><path d="M3.5 7.5L12 11.5l8.5-4M12 11.5v9"/></svg></span><div class="big">Stock abhi khaali hai</div>Shirt, pant, seeti, dori, topi, badge, belt, star — jo bhi store me hai, size ke hisab se add karo.<br><button class="btn primary" onclick="openStockForm()">Stock Add <span class="kbd">F5</span></button></div>';
+    $("stockTable").innerHTML='<div class="empty"><span class="empty-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3.5 7.5L12 3.5l8.5 4v9L12 20.5l-8.5-4v-9z"/><path d="M3.5 7.5L12 11.5l8.5-4M12 11.5v9"/></svg></span><div class="big">Stock abhi khaali hai</div>Shirt, pant, seeti, dori, topi, badge, belt, star, jacket, joote — jo bhi store me hai, size ke hisab se add karo.<br><button class="btn primary" onclick="openStockForm()">Stock Add <span class="kbd">F5</span></button></div>';
     return;
   }
   if(!list.length){ $("stockTable").innerHTML='<div class="empty"><div class="big">Kuch nahi mila</div>Search ya filter badal ke dekho.</div>'; return; }
@@ -2085,7 +2093,7 @@ function renderTxns(){
     if(!q) return true;
     var g=guardById(t.guardId);
     var hay=(g?g.name+" "+g.code:"")+" "+t.slip+" "+TYPE_LABEL[t.type]+" "+
-      t.items.map(function(i){return itemMeta(i.item).name+" "+i.size;}).join(" ");
+      t.items.map(function(i){return itemMeta(i.item).name+" "+itemMeta(i.item).hindi+" "+(ITEM_ALIASES[i.item]||"")+" "+i.size;}).join(" ");
     return searchMatch(hay, q.split(/\s+/));
   }).sort(function(a,b){ return (b.date+b.id).localeCompare(a.date+a.id); });
 
@@ -2206,7 +2214,11 @@ function deleteGuard(id){
 function openGuardDetail(id){
   var g=guardById(id); if(!g) return;
   var held=heldMap(id);
-  var heldRows=Object.keys(held).map(function(k){
+  var heldRows=Object.keys(held).sort(function(a,b){
+    var ia=ITEMS.findIndex(function(i){return i.key===a.split("|")[0];});
+    var ib=ITEMS.findIndex(function(i){return i.key===b.split("|")[0];});
+    return ia-ib || a.localeCompare(b,undefined,{numeric:true});
+  }).map(function(k){
     var p=k.split("|");
     return '<tr><td>'+itemCell(p[0])+'</td><td>'+esc(p[1]||"— (size nahi likha)")+'</td><td class="mono"><b>'+held[k]+'</b> pcs</td></tr>';
   }).join("");
@@ -2317,7 +2329,7 @@ function openTxnForm(type,guardId){
   $("tNote").value="";
   $("txnRows").innerHTML="";
   /* poora set ready karke do taaki ek click me entry ho */
-  ["shirt","pant","seeti","dori","topi","badge","belt","star"].forEach(function(k){ addTxnRow(k); });
+  ["shirt","pant","seeti","dori","topi","badge","belt","star","jacket","joote"].forEach(function(k){ addTxnRow(k); });
   onTxnTypeChange();
   openOverlay("txnOverlay");
 }
@@ -2355,7 +2367,7 @@ function syncTxnQtyDefaults(){
 function addTxnRow(presetItem){
   var row=document.createElement("div");
   row.className="txn-row";
-  var itemOpts=ITEMS.map(function(i){return '<option value="'+i.key+'">'+esc(i.key==="topi"?"Topi (Cap)":i.name)+'</option>';}).join("");
+  var itemOpts=ITEMS.map(function(i){return '<option value="'+i.key+'">'+esc(i.key==="topi"?"Topi (Cap)":i.key==="joote"?"Joote (Shoes)":i.name)+'</option>';}).join("");
   row.innerHTML=
     '<div><select class="r-item" aria-label="Item">'+itemOpts+'</select><div class="avail"></div></div>'+
     '<div><select class="r-size" aria-label="Size"></select></div>'+
@@ -2391,7 +2403,19 @@ function fillRowSizes(row){
     var label=sz===""?"Size nahi likha":(sz==="Free Size"?"Free":sz);
     return '<option value="'+esc(sz)+'">'+esc(label)+'</option>';
   }).join("");
-  if(sizes.indexOf(prev)>=0) sel.value=prev;
+  /* issue me blank size default mat rakho (purana record guard ke paas ho tab bhi);
+     return/lost/damage me guard ke paas jo size hai (blank bhi) wahi select karo,
+     warna qty 0 dikhega aur return atke ga */
+  var chosen=(prev && sizes.indexOf(prev)>=0)?prev:meta.sizes[0];
+  if(gid && txnType()!=="issue"){
+    var held=heldMap(gid);
+    if(!(held[item+"|"+chosen]>0)){
+      for(var si=0;si<sizes.length;si++){
+        if(held[item+"|"+sizes[si]]>0){ chosen=sizes[si]; break; }
+      }
+    }
+  }
+  sel.value=chosen;
 }
 function applyGuardSize(row){
   var g=guardById($("tGuard").value); if(!g) return;
